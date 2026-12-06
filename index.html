@@ -224,3 +224,72 @@ renderCursos();bienvenida();if(typeof nivelIngles!=="undefined")setNivelIngles(n
 </script>
 </body>
 </html>
+function addChat(q,m){let c=document.getElementById('chat');c.innerHTML+=`<div style="margin-top:10px"><b class="${q=='tutor'?'tutor':'yo'}">${q=='tutor'?'🤖 Tutor:':'🧑 '+getNombre()+': '}</b> ${m}</div>`;c.scrollTop=c.scrollHeight;}
+// MOTOR DE VOZ DEL PRIMER CÓDIGO - Toca 1 vez, luego habla y escucha solo
+function hablar(texto,luegoEscuchar=false){
+try{synth.cancel()}catch(e){}
+document.getElementById('estado').textContent="🗣️ Tutor hablando... escúchalo";
+document.getElementById('btnMic').classList.add('hablando');
+let partes=texto.match(/.{1,170}(\s|$)/g)||[texto];let i=0;
+function next(){if(i>=partes.length){document.getElementById('btnMic').classList.remove('hablando');if(luegoEscuchar)escucharSolo();return;}let u=new SpeechSynthesisUtterance(partes[i]);u.lang=esIngles()?'en-US':'es-PE';u.rate=esIngles()&&nivelIngles!=="principiante"?1.0:0.95;u.onend=()=>{i++;next();};u.onerror=()=>{i++;next();};synth.speak(u);}next();
+}
+let silencioTimer=null, ultimaFrase="";
+function escucharSolo(){
+if(!SR){let r=prompt("Tu tutor te pregunta, escribe tu respuesta:");if(r)procesarRespuesta(r);return;}
+if(escuchando)return;escuchando=true;
+try{rec=new SR()}catch(e){escuchando=false;return}
+rec.lang=esIngles()?'en-US':'es-PE';rec.continuous=false;rec.interimResults=true;
+document.getElementById('estado').textContent="🎤 Te escucho solo... habla, si te callas 5 segundos tomo tu respuesta";
+rec.onresult=(e)=>{ultimaFrase=e.results[0][0].transcript;document.getElementById('escuchando').textContent="Te escucho: "+ultimaFrase;clearTimeout(silencioTimer);silencioTimer=setTimeout(()=>{try{rec.stop()}catch(e){}},5000);};
+rec.onerror=()=>{escuchando=false;document.getElementById('estado').textContent="Toca el micrófono 1 vez y di: Hola tutor";};
+rec.onend=()=>{escuchando=false;if(ultimaFrase.trim()){let t=ultimaFrase;ultimaFrase="";addChat('yo',t);document.getElementById('escuchando').textContent="Tu respuesta: "+t;procesarRespuesta(t);}else{document.getElementById('estado').textContent="Te espero... di: Hola tutor";}};
+rec.start();setTimeout(()=>{try{rec.stop()}catch(e){}},15000);
+}
+function mostrarClase(){
+let d=contenido(temaActual);document.getElementById('contenidoClase').style.display='block';
+let nivelTexto = esIngles() ? " - Inglés " + nivelIngles.toUpperCase() + (debeTraducir()?" - Con traducción":" - Sin traducción") : " - " + nivelActual.toUpperCase();
+document.getElementById('tituloClase').textContent="📖 "+temaActual+nivelTexto;document.getElementById('t-intro').textContent=d.intro||d.introEN||"";document.getElementById('tr-intro').innerHTML=(d.introES&&debeTraducir()&&esIngles())?`<div class="trad"><b>Traducción:</b> ${d.introES}</div>`:"";document.getElementById('t-teoria').textContent=d.teoria||d.teoriaEN||"";document.getElementById('tr-teoria').innerHTML=(d.teoriaES&&debeTraducir()&&esIngles())?`<div class="trad"><b>Traducción teoría:</b> ${d.teoriaES}</div>`:"";document.getElementById('t-pasos').innerHTML=d.pasos.map(p=>`<li>${p}</li>`).join('');document.getElementById('t-ejemplos').innerHTML=d.ejemplos.map(e=>`<div class="ex"><b>${e.t}</b><p>${e.x}</p></div>`).join('');document.getElementById('galeria').innerHTML=d.imgs.map(im=>`<div><img src="${im[0]}"><p style="font-size:12px">${im[1]}</p></div>`).join('');window._quiz=d.quiz;qIndex=0;aciertos=0;mostrarPregunta();
+}
+function iniciarEnVivo(){
+if(!nombreUsuario){alert("Primero pon tu nombre arriba y dale Guardar");document.getElementById('nombreInput').focus();return}
+temaActual=document.getElementById('tema').value||"Competencias Digitales";let b=buscarCurso(temaActual);if(b){nivelActual=b.nivel;temaActual=b.curso.name}paso=0;enVivo=true;mostrarClase();renderCursos();
+let saludo="";
+if(esIngles()){
+if(nivelIngles==="principiante") saludo=`Hello ${getNombre()}, welcome to your live English class of ${temaActual}. I am your tutor. We will speak in English, and I will translate to Spanish so you understand. Are you ready? Say yes, I am ready.`;
+else if(nivelIngles==="intermedio") saludo=`Hello ${getNombre()}, welcome to your Intermediate English class. No translation today. We will speak only in English. Are you ready? Say yes, I am ready.`;
+else saludo=`Hello ${getNombre()}, welcome to your Advanced English class. No translation. We will debate, do academic writing and advanced listening. Are you ready? Say yes, I am ready.`;
+}else{saludo=`Hola ${getNombre()}, bienvenido a tu clase en vivo de ${temaActual}. Yo soy tu tutor y hoy vamos a aprender hablando tú y yo. ¿Estás listo? Dime sí, listo, o dime Hola tutor.`;}
+addChat('tutor',saludo);hablar(saludo,true);
+}
+function procesarRespuesta(txt){
+let t=txt.toLowerCase();
+if(t.includes("hola tutor")){paso=0;hablar(esIngles()&&nivelIngles!=="principiante"?`Yes ${getNombre()}, I hear you. We are in ${temaActual}. Are you ready? Say yes, I am ready.`:`Sí ${getNombre()}, te escucho. Estamos en ${temaActual}. ¿Estás listo? Dime sí, listo.`,true);return;}
+if(t.includes("no entendi")||t.includes("no entendí")||t.includes("i don't understand")||t.includes("dont understand")){
+if(esIngles()&&nivelIngles!=="principiante"){hablar(`Okay ${getNombre()}, I will repeat slower, in English only. Listen again, slowly. ${pregunta1()}`,true);}else{hablar(`Tranquilo ${getNombre()}, te lo repito más lento. ${pregunta1()}`,true);}return;}
+if(paso==0){
+if(t.includes('si')||t.includes('listo')||t.includes('ya')||t.includes('yes')||t.includes('ready')){paso=1;xp+=10;document.getElementById('xp').textContent=xp;let d=contenido(temaActual);let preg=pregunta1();hablar(esIngles()&&nivelIngles!=="principiante"?`Perfect ${getNombre()}, great attitude. Let's start. ${d.introEN} Now a question. ${preg} Think and answer with your voice.`:`Perfecto ${getNombre()}, me gusta esa actitud. Empezamos. ${d.intro||d.introEN} Ahora te hago una pregunta. ${preg}. Piensa y respóndeme con tu voz, te espero 5 segundos.`,true);}
+else{hablar(esIngles()&&nivelIngles!=="principiante"?`Take your time ${getNombre()}. When you are ready say, yes, I am ready, or say Hello tutor.`:`Tranquilo ${getNombre()}, no pasa nada. Cuando estés listo dime, sí listo, o di Hola tutor. Te espero.`,true);}return;
+}
+if(paso==1){let bien=evaluar1(t);paso=2;if(bien){xp+=20;document.getElementById('xp').textContent=xp;hablar(esIngles()&&nivelIngles!=="principiante"?`Excellent ${getNombre()}! Very good, that is correct. You earned 20 points. Now a real example. ${ejemploReal()} Now tell me, where would you use this in your life?`:`¡Excelente ${getNombre()}! Muy bien, eso es correcto. Ganaste 20 puntos. Ahora un ejemplo real con imagen. ${ejemploReal()} Ahora dime tú, ¿dónde usarías esto en tu vida? Te espero.`,true);}else{hablar(esIngles()&&nivelIngles!=="principiante"?`Almost ${getNombre()}, don't worry, that's how we learn. The correct is: ${respCorrecta1()}. Let me help you: ${ejemploReal()} Tell me, did you understand? Say yes, I understood.`:`Casi ${getNombre()}, no te preocupes, así se aprende. La correcta es: ${respCorrecta1()}. Te lo complemento: ${ejemploReal()} Dime, ¿ya lo entendiste? Dime sí, entendí.`,true);}return;}
+if(paso==2){paso=3;xp+=20;document.getElementById('xp').textContent=xp;hablar(esIngles()&&nivelIngles!=="principiante"?`Great ${getNombre()}! Last question for more points. ${pregunta2()}. Answer with your voice, you can do it.`:`¡Eso ${getNombre()}! Muy bien. Última pregunta para ganar más puntos. ${pregunta2()}. Respóndeme con tu voz, tú puedes, te espero 5 segundos.`,true);return;}
+if(paso==3){paso=4;xp+=20;document.getElementById('xp').textContent=xp;hablar(esIngles()&&nivelIngles!=="principiante"?`Very good ${getNombre()}! You finished your live class of ${temaActual}. You earned ${xp} points. I am proud of you. Now do the practice below with images. Do you want another topic or repeat?`:`¡Muy bien ${getNombre()}! Terminaste tu clase en vivo de ${temaActual}. Ganaste ${xp} puntos. Estoy orgulloso de ti. Ahora haz la práctica de abajo con imágenes. ¿Quieres otro tema o repetimos? Dime otro tema o repitamos.`,true);return;}
+if(paso==4){if(t.includes('otro')||t.includes('geometr')||t.includes('matem')||t.includes('historia')||t.includes('biolog')||t.includes('competencias')||t.includes('ingles')||t.includes('english')){document.getElementById('tema').value=txt;iniciarEnVivo();}else{hablar(`Perfecto ${getNombre()}, repetimos. ${pregunta1()}`,true);paso=1;}return;}
+}
+function pregunta1(){let n=temaActual.toLowerCase();if(n.includes('competencias'))return "¿Qué es una contraseña segura? Dime un ejemplo de contraseña buena y una mala.";if(n.includes('geometr'))return "Si un cuadrado tiene lado 5 centímetros, ¿cuánto es su perímetro? Dime el número.";if(esIngles()){if(nivelIngles==="principiante")return "How do you say in English: Yo me llamo "+getNombre()+"? Say it. Recuerda, yo te traduzco.";if(nivelIngles==="intermedio")return "Tell me about your day yesterday in English, using past simple. Speak 3 sentences.";return "Give me your opinion in English: What are the advantages and disadvantages of Artificial Intelligence? Speak 3 sentences.";}return `¿Qué es lo primero que se te viene a la mente cuando escuchas ${temaActual}? Dímelo con tus palabras.`;}
+function respCorrecta1(){let n=temaActual.toLowerCase();if(n.includes('competencias'))return "Una contraseña segura tiene mayúscula, número y símbolo, como MiPerro_Tobi2026. Nunca uses 123456.";if(n.includes('geometr'))return "El perímetro es 20, porque 5 más 5 más 5 más 5 es 20.";if(esIngles())return "Hello, my name is "+getNombre();return "Es entender el tema, no memorizarlo.";}
+function evaluar1(t){let n=temaActual.toLowerCase();if(n.includes('competencias'))return t.includes('2026')||t.includes('mayuscula')||t.includes('simbolo')||t.includes('perro')||t.includes('segura')||t.includes('tobi');if(n.includes('geometr'))return t.includes('20')||t.includes('veinte');if(esIngles()){if(nivelIngles==="principiante")return t.includes(getNombre().toLowerCase())||t.includes('my name is');if(nivelIngles==="intermedio")return t.length>15&& (t.includes('yesterday')||t.includes('went')||t.includes('was')||t.includes('did'));return t.length>20;}return t.length>5;}
+function ejemploReal(){let n=temaActual.toLowerCase();if(n.includes('competencias'))return "Te llega un mensaje que dice ganaste 500 soles y te pide tu contraseña. Eso es estafa. No le das nada, lo borras y lo reportas. Mira la imagen de seguridad.";if(n.includes('geometr'))return "Tu cuarto mide 4 metros por 3 metros. Su área es 12 metros cuadrados. Eso es geometría en tu casa. Mira la imagen.";if(esIngles())return nivelIngles==="principiante"?"In English: I go to school every day. Repeat with me. En español: Yo voy al colegio todos los días.":"In English: I went to school yesterday and I studied English. Practice past simple.";return "Esto lo usas todos los días, en tu casa, en tu colegio y en tu celular. Mira la imagen para entenderlo mejor.";}
+function pregunta2(){let n=temaActual.toLowerCase();if(n.includes('competencias'))return "Si te llega un premio falso que te pide tu DNI, ¿qué haces? Dime qué harías tú.";if(n.includes('geometr'))return "Un rectángulo tiene base 8 y altura 4, ¿cuánto es su área?";if(esIngles()){if(nivelIngles==="principiante")return "How do you say: Yo tengo 10 años? Say it in English.";if(nivelIngles==="intermedio")return "Tell me 3 sentences about your day in English, using present perfect.";return "Debate: Do you think AI will replace teachers? Give me 2 arguments in English.";}return `¿Para qué te sirve aprender ${temaActual} en tu vida diaria?`;}
+function mostrarPregunta(){let q=window._quiz[qIndex];if(!q)return;document.getElementById('qprog').textContent=`Ejercicio ${qIndex+1} de 10 - Aciertos: ${aciertos} - Nivel: ${esIngles()?nivelIngles:nivelActual}`;document.getElementById('qtext').textContent=q.q;qSel=null;document.getElementById('feedback').textContent='';document.getElementById('btnSig').style.display='none';document.getElementById('qopts').innerHTML=q.o.map((o,i)=>`<button class="opt" onclick="selOpt(${i},this)">${o}</button>`).join('');}
+function selOpt(i,el){qSel=i;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');}
+function evaluar(){if(qSel===null){alert("Elige una respuesta primero");return;}let q=window._quiz[qIndex];if(qSel===q.c){aciertos++;xp+=10;document.getElementById('xp').textContent=xp;document.getElementById('feedback').textContent="✅ ¡Correcto! +10 XP";hablar(esIngles()&&nivelIngles!=="principiante"?"Correct, very good "+getNombre()+", you earned ten points.":"Correcto, muy bien "+getNombre()+", ganaste diez puntos.");}else{document.getElementById('feedback').textContent="❌ Casi. La correcta era: "+q.o[q.c];hablar(esIngles()&&nivelIngles!=="principiante"?"Almost "+getNombre()+", don't give up. The correct was "+q.o[q.c]+". You can do it.":"Casi "+getNombre()+", no te rindas. La correcta era "+q.o[q.c]+". Tú puedes.");}document.getElementById('btnSig').style.display='block';}
+function siguiente(){qIndex++;if(qIndex>=10){alert(`¡Terminaste ${getNombre()}! Aciertos: ${aciertos}/10, XP: ${xp}`);hablar(esIngles()&&nivelIngles!=="principiante"?`You finished ${getNombre()}. You got ${aciertos} correct answers out of ten. I am proud of you.`:`Terminaste ${getNombre()}. Tuviste ${aciertos} aciertos de diez. Estoy orgulloso de ti.`);qIndex=0;aciertos=0;}mostrarPregunta();}
+function pausar(){synth.pause();document.getElementById('estado').textContent="⏸ Pausado. Toca el micrófono para seguir";}
+function detenerTodo(){enVivo=false;synth.cancel();try{rec.stop()}catch(e){}document.getElementById('estado').textContent="Detenido. Toca el micrófono y di: Hola tutor";}
+function repetirClase(){iniciarEnVivo();}
+function elegir(t){document.getElementById('tema').value=t;iniciarEnVivo();}
+document.getElementById('estado').textContent="Toca 1 vez el micrófono, luego solo di: Hola tutor";
+renderCursos();bienvenida();if(typeof nivelIngles!=="undefined")setNivelIngles(nivelIngles);
+</script>
+</body>
+</html>q
