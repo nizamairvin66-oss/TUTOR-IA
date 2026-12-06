@@ -6,17 +6,25 @@
 <title>TUTOR IA - PROFESOR VIRTUAL</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-#diapositiva { background: white !important; color: #111 !important; border-radius: 12px; padding: 16px; min-height: 140px; }
-#diapositiva h3, #diapositiva p { color: #111 !important; }
-select, input { color: #111 !important; background: white !important; }
-#feedback { color: #facc15 !important; }
+body{ background: linear-gradient(180deg,#4c1d95,#1e3a8a,#0f172a) !important; }
+#diapositiva{ background: linear-gradient(135deg,#fef08a,#fde68a,#fff7cc) !important; color:#1e1b4b !important; border:4px solid #f59e0b; border-radius:16px; padding:16px; min-height:140px; box-shadow:0 4px 20px rgba(0,0,0,.4); }
+#diapositiva h3{ color:#7c3aed !important; font-size:20px; }
+#diapositiva p{ color:#1e1b4b !important; }
+#etapaSelect{ background:#fde047 !important; font-weight:bold; border:3px solid #eab308; color:#111 !important; }
+#gradoSelect{ background:#86efac !important; font-weight:bold; border:3px solid #22c55e; color:#111 !important; }
+#cursoSelect{ background:#93c5fd !important; font-weight:bold; border:3px solid #3b82f6; color:#111 !important; }
+#temaSelect{ background:#fda4af !important; font-weight:bold; border:3px solid #ec4899; color:#111 !important; }
+#nivelSelect{ background:#c4b5fd !important; font-weight:bold; border:3px solid #8b5cf6; color:#111 !important; }
+#respuestaInput{ background:#ffffff !important; color:#111 !important; border:3px solid #f97316; }
+#feedback{ color:#facc15 !important; font-weight:bold; }
+#estadoClase{ color:#a5f3fc !important; }
+#vozEstado{ color:#4ade80 !important; font-weight:bold; }
 </style>
 </head>
 <body class="bg-slate-950 text-white p-3 max-w-2xl mx-auto">
 <h1 class="text-center font-bold text-xl text-teal-300">🎓 TUTOR IA - PROFESOR VIRTUAL</h1>
 <p class="text-center text-xs text-slate-400">MINEDU / SUNEDU - Imagen - Voz - Cerebro</p>
 
-<!-- SELECTORES -->
 <div class="bg-slate-900 p-3 rounded-xl mt-3 space-y-2">
 <p class="font-bold text-sm">1. Etapa:</p>
 <select id="etapaSelect" onchange="cambiarEtapa(this.value)" class="w-full p-2 rounded">
@@ -44,15 +52,14 @@ select, input { color: #111 !important; background: white !important; }
 </select>
 </div>
 
-<!-- PANTALLA -->
 <div id="diapositiva" class="mt-3">👋 ¡Hola! Elige tu grado, curso y tema, y presiona Iniciar Clase.</div>
 
 <p id="estadoClase" class="text-xs mt-2 text-slate-300">Grado: 1° y 2° Primaria | Curso: Comunicación | Tema: Comprensión lectora</p>
 <p id="xpTexto" class="font-bold text-yellow-300">⭐ 0 XP</p>
 <p id="nivelActualTexto" class="text-xs text-teal-300">Nivel adaptado: principiante</p>
 <p id="feedback" class="text-sm mt-1 min-h-[20px]"></p>
+<p id="vozEstado" class="text-sm mt-1">🎤 Voz en vivo: APAGADA - Presiona Hola Tutor para encender</p>
 
-<!-- BOTONES -->
 <div class="grid grid-cols-2 gap-2 mt-3">
 <button onclick="iniciarClaseMagistral()" class="bg-teal-500 p-3 rounded-xl font-bold">▶ Iniciar Clase</button>
 <button onclick="siguienteSincronizado()" class="bg-slate-700 p-3 rounded-xl font-bold">Siguiente ➡</button>
@@ -89,8 +96,8 @@ let CURSOS_POR_GRADO = {
 "3° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Arte","Educación Física"],
 "4° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Educación para el Trabajo"],
 "5° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Educación para el Trabajo"],
-"Administración": ["Administración General","Contabilidad Básica","Marketing","Recursos Humanos","Economía"],
-"Contabilidad": ["Contabilidad General","Costos","Tributación","Finanzas","Auditoría"],
+"Administración": ["Administración General","Marketing","Finanzas","Recursos Humanos","Economía"],
+"Contabilidad": ["Contabilidad General","Costos","Finanzas","Auditoría","Tributación"],
 "Enfermería Técnica": ["Anatomía","Primeros Auxilios","Farmacología","Salud Comunitaria"],
 "Computación e Informática": ["Programación","Base de Datos","Redes","Ofimática","Diseño Web"],
 "Electricidad": ["Electricidad Básica","Circuitos","Instalaciones Eléctricas","Electrónica"],
@@ -98,8 +105,6 @@ let CURSOS_POR_GRADO = {
 "Gastronomía": ["Cocina Peruana","Repostería","Nutrición","Administración de Restaurantes"],
 "Derecho": ["Derecho Civil","Derecho Penal","Derecho Constitucional","Derecho Laboral","Derecho Comercial"],
 "Ingeniería de Sistemas": ["Programación","Base de Datos","Redes","Ecuaciones Lineales","Cálculo","Inteligencia Artificial"],
-"Administración": ["Administración General","Marketing","Finanzas","Recursos Humanos","Economía"],
-"Contabilidad": ["Contabilidad General","Costos","Finanzas","Auditoría","Tributación"],
 "Medicina": ["Anatomía","Fisiología","Bioquímica","Farmacología","Patología"],
 "Enfermería": ["Anatomía","Fisiología","Primeros Auxilios","Salud Comunitaria","Farmacología"],
 "Educación": ["Psicología Educativa","Didáctica","Comunicación","Matemática","Gestión Educativa"],
@@ -107,13 +112,9 @@ let CURSOS_POR_GRADO = {
 "Ingeniería Civil": ["Cálculo","Física","Resistencia de Materiales","Topografía","Construcción"],
 "Arquitectura": ["Dibujo Arquitectónico","Historia de la Arquitectura","Diseño","Construcción","Urbanismo"]
 };
-
-// Para compatibilidad con versión anterior
 let MALLA = CURSOS_POR_GRADO;
-let MALLA_SEC = CURSOS_POR_GRADO;
-let MALLA_SUP = CURSOS_POR_GRADO;
 
-// ============ TEMAS POR CURSO ============
+// ============ TEMAS ============
 let TEMAS = {
 "Comunicación": ["Comprensión lectora","La oración","El cuento","La descripción","El sustantivo","El verbo","Signos de puntuación"],
 "Matemática": ["Suma y resta","Multiplicación","División","Fracciones","Geometría","Problemas de la vida real","Ecuaciones Lineales","Porcentajes"],
@@ -140,7 +141,7 @@ if(TEMAS[curso]) return TEMAS[curso];
 return ["Tema 1: Introducción","Tema 2: Conceptos básicos","Tema 3: Ejemplos de la vida real","Tema 4: Práctica","Tema 5: Repaso"];
 }
 
-// ============ TEXTOS DE COMPRENSIÓN ============
+// ============ TEXTOS COMPRENSIÓN ============
 let TEXTOS_COMUNICACION = [
 {titulo:"El cóndor de Tumbes", texto:"En Tumbes vive un cóndor muy grande. El cóndor vuela alto sobre los manglares y busca su comida. El cóndor es un ave muy fuerte y protege a su familia.", pregunta:"¿Dónde vive el cóndor?", respuesta:"tumbes"},
 {titulo:"El mercado de mi barrio", texto:"En el mercado venden frutas, verduras y pan. Mi mamá compra mangos y plátanos. El señor de la tienda siempre sonríe y saluda a todos.", pregunta:"¿Qué compra la mamá?", respuesta:"mangos"},
@@ -153,7 +154,7 @@ let t = TEXTOS_COMUNICACION[indiceTexto % TEXTOS_COMUNICACION.length];
 indiceTexto++;
 return t;
 }
-// ============ ESTADO GENERAL ============
+// ============ ESTADO ============
 let etapaActual = "Primaria";
 let gradoActual = "1° y 2° Primaria";
 let cursoActual = "Comunicación";
@@ -161,83 +162,213 @@ let temaActual = "Comprensión lectora";
 let nivelAprendizaje = "principiante";
 let xp = 0;
 let textoActual = null;
+let preguntaActual = "";
+let respuestaEsperada = "";
 
 function mostrar(html){ document.getElementById("diapositiva").innerHTML = html; }
-function hablar(t){ try{ let v = new SpeechSynthesisUtterance(t); v.lang = "es-PE"; speechSynthesis.cancel(); speechSynthesis.speak(v); }catch(e){} }
-function sumarXP(n){ xp += n; let el = document.getElementById("xpTexto"); if(el) el.innerText = "⭐ " + xp + " XP"; }
+function sumarXP(n){
+xp += n;
+document.getElementById("xpTexto").innerText = "⭐ " + xp + " XP";
+}
 function actualizarEstado(){
-let el = document.getElementById("estadoClase");
-if(el) el.innerText = "Grado: " + gradoActual + " | Curso: " + cursoActual + " | Tema: " + temaActual;
+document.getElementById("estadoClase").innerText = "Grado: " + gradoActual + " | Curso: " + cursoActual + " | Tema: " + temaActual;
+document.getElementById("nivelActualTexto").innerText = "Nivel adaptado: " + nivelAprendizaje;
+}
+function cambiarNivel(v){
+if(v.includes("Principiante")) nivelAprendizaje = "principiante";
+else if(v.includes("Básico")) nivelAprendizaje = "básico";
+else if(v.includes("Intermedio")) nivelAprendizaje = "intermedio";
+else if(v.includes("Avanzado")) nivelAprendizaje = "avanzado";
+else nivelAprendizaje = "principiante";
+actualizarEstado();
+document.getElementById("feedback").innerText = "Nivel cambiado a: " + nivelAprendizaje;
+hablar("Listo, ahora vamos en nivel " + nivelAprendizaje + ". ¿Estás listo? Dime sí para empezar");
 }
 
+// ============ VOZ INTERACTIVA TODO EL TIEMPO - CLASE DINÁMICA Y DIVERTIDA ============
+let vozActiva = false;
+let recVivo = null;
+let hablandoTutor = false;
+let palabraActual = "";
+let modoPronunciacion = false;
+let contadorSinRespuesta = 0;
+
+let FRASES_ANIMO = ["¡Muy bien! ¡Eres un genio!","¡Excelente! Sigue así, campeón","¡Wow! ¡Qué inteligente!","¡Perfecto! Me sorprendes cada vez más","¡Eso! ¡Tú puedes con todo!"];
+let FRASES_PREGUNTA = ["¿Entendiste? Dime sí o no","¿Quieres que te lo explique otra vez? Dime sí o repite","¿Te gustó? Dime si quieres otro ejemplo","¿Seguimos o repasamos? Tú mandas"];
+let FRASES_CHISTE = ["¿Sabías que el cóndor de Tumbes también estudia con nosotros?","Si las matemáticas fueran comida, serían mangos, dulces y fáciles","Oye, ¿tú también te distraes con el celular como yo? Ja ja, broma, yo no tengo celular"];
+function fraseRandom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function animarTutor(){
+let d = document.getElementById("diapositiva");
+if(d){ d.style.transform = "scale(1.02)"; setTimeout(function(){ d.style.transform = "scale(1)"; },300); }
+}
+
+function hablar(t){
+try{
+hablandoTutor = true; animarTutor();
+if(recVivo && vozActiva){ try{ recVivo.stop(); }catch(e){} }
+let v = new SpeechSynthesisUtterance(t); v.lang = "es-PE"; v.rate = 1.0;
+v.onend = function(){ hablandoTutor = false; if(vozActiva) iniciarVozViva(); };
+v.onerror = function(){ hablandoTutor = false; if(vozActiva) iniciarVozViva(); };
+speechSynthesis.cancel(); speechSynthesis.speak(v);
+}catch(e){ hablandoTutor = false; }
+}
+function hablarIngles(t){
+try{
+hablandoTutor = true;
+let v = new SpeechSynthesisUtterance(t); v.lang = "en-US";
+v.onend = function(){ hablandoTutor = false; if(vozActiva) iniciarVozViva(); };
+v.onerror = function(){ hablandoTutor = false; if(vozActiva) iniciarVozViva(); };
+speechSynthesis.cancel(); speechSynthesis.speak(v);
+}catch(e){ hablandoTutor = false; }
+}
+
+function iniciarVozViva(){
+try{
+let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!Rec) return;
+if(recVivo){ try{ recVivo.stop(); }catch(e){} }
+recVivo = new Rec();
+recVivo.lang = "es-PE";
+recVivo.continuous = true;
+recVivo.interimResults = false;
+recVivo.onresult = function(e){
+if(hablandoTutor) return;
+let texto = e.results[e.results.length-1][0].transcript.trim();
+if(!texto) return;
+contadorSinRespuesta = 0;
+document.getElementById("respuestaInput").value = texto;
+// MODO PRONUNCIACIÓN
+if(modoPronunciacion && palabraActual){
+let dicho = texto.toLowerCase(); let esperado = palabraActual.toLowerCase();
+if(dicho.includes(esperado) || esperado.includes(dicho)){
+document.getElementById("feedback").innerText = "✅ ¡PERFECTO! Dijiste: " + texto + " +10 XP";
+hablar(fraseRandom(FRASES_ANIMO) + ". ¿Quieres otra palabra? Dime sí o otra");
+sumarXP(10); modoPronunciacion = false;
+} else {
+document.getElementById("feedback").innerText = "🔄 Te escuché: " + texto + ". Intenta otra vez: " + palabraActual;
+hablar("Casi, casi. Te escuché " + texto + ". Intenta otra vez, tú puedes. Di: " + palabraActual);
+}
+return;
+}
+// RESPUESTAS RÁPIDAS DE CONVERSACIÓN
+let r = texto.toLowerCase();
+if(r === "sí" || r === "si" || r.includes("sí,") || r === "si quiero" || r.includes("dale") || r.includes("seguimos")){
+hablar("¡Genial! Me encanta tu energía. Vamos con lo siguiente. " + fraseRandom(FRASES_PREGUNTA));
+iniciarClaseMagistral(); return;
+}
+if(r === "no" || r.includes("no entendi") || r.includes("no entendí") || r.includes("otra vez")){
+hablar("Tranquilo, no pasa nada. Te lo explico más fácil, con un ejemplo de Tumbes. Escucha bien.");
+explicarConMetodo("vida"); return;
+}
+if(r.includes("chiste") || r.includes("aburrido") || r.includes("divertido")){
+hablar(fraseRandom(FRASES_CHISTE) + ". Ahora dime, ¿seguimos aprendiendo?");
+return;
+}
+if(r.includes("hola") && r.length < 10){
+hablar("¡Hola! ¡Qué bueno verte de nuevo! ¿Qué quieres aprender hoy? Dime un tema o di, enséñame matemáticas");
+return;
+}
+// SI NO, ES RESPUESTA NORMAL DE CLASE
+responderTextoInteligente();
+};
+recVivo.onend = function(){
+if(vozActiva && !hablandoTutor){
+setTimeout(function(){ try{ recVivo.start(); }catch(e){} }, 300);
+}
+};
+recVivo.onerror = function(){
+if(vozActiva && !hablandoTutor){
+setTimeout(function(){ try{ recVivo.start(); }catch(e){} }, 500);
+}
+};
+recVivo.start();
+let ve = document.getElementById("vozEstado");
+if(ve) ve.innerText = "🟢 Voz en vivo: ENCENDIDA - Habla nomás, te escucho sin tocar nada";
+}catch(e){}
+}
+
+function activarHolaTutor(){
+if(vozActiva){
+vozActiva = false; modoPronunciacion = false;
+try{ recVivo.stop(); }catch(e){}
+document.getElementById("vozEstado").innerText = "🔴 Voz en vivo: APAGADA";
+mostrar("<h3>🎙️ Hola Tutor</h3><p>Voz apagada. Presiona de nuevo para encender.</p>");
+return;
+}
+vozActiva = true;
+mostrar("<h3>🎙️ Hola Tutor</h3><p>¡Hola! Ya te escucho en vivo. Habla sin tocar ningún botón. Puedes decir: sí, no entendi, chiste, enséñame matemáticas, o dime otro ejemplo.</p>");
+hablar("¡Hola! ¡Qué alegría escucharte! Ya estoy en vivo. ¿Cómo estás hoy? ¿Qué quieres aprender? Puedes decirme, enséñame matemáticas, o dime un chiste");
+iniciarVozViva();
+}
+// Si el usuario se queda callado 25 segundos, el tutor lo anima
+setInterval(function(){
+if(vozActiva && !hablandoTutor){
+contadorSinRespuesta++;
+if(contadorSinRespuesta === 5){
+hablar("¿Sigues ahí? No te duermas, ja ja. ¿Entendiste o te lo repito? Dime sí o no");
+contadorSinRespuesta = 0;
+}
+}
+}, 5000);
 // ============ CAMBIAR ETAPA / GRADO / CURSO / TEMA ============
-function llenarSelect(id, lista, valorActual){
+function llenarSelect(id, lista, seleccionado){
 let s = document.getElementById(id);
-if(!s) return;
 s.innerHTML = "";
-lista.forEach(function(item){
+lista.forEach(function(x){
 let o = document.createElement("option");
-o.text = item; o.value = item;
-if(item === valorActual) o.selected = true;
+o.text = x; o.value = x;
+if(x === seleccionado) o.selected = true;
 s.appendChild(o);
 });
 }
-function cambiarEtapa(e){
-etapaActual = e;
-let grados = GRADOS_POR_ETAPA[etapaActual] || ["1° y 2° Primaria"];
+function cambiarEtapa(v){
+etapaActual = v;
+let grados = GRADOS_POR_ETAPA[v] || ["1° y 2° Primaria"];
 gradoActual = grados[0];
+llenarSelect("gradoSelect", grados, gradoActual);
 cambiarGrado(gradoActual);
+hablar("Listo, ahora estamos en " + v + ", en " + gradoActual + ". ¿Qué curso quieres? Dime el curso");
 }
-function cambiarGrado(g){
-gradoActual = g;
-let cursos = CURSOS_POR_GRADO[gradoActual] || ["Comunicación"];
+function cambiarGrado(v){
+gradoActual = v;
+let cursos = CURSOS_POR_GRADO[v] || ["Comunicación"];
 cursoActual = cursos[0];
-llenarSelect("gradoSelect", GRADOS_POR_ETAPA[etapaActual] || [g], gradoActual);
 llenarSelect("cursoSelect", cursos, cursoActual);
 cambiarCurso(cursoActual);
 }
-function cambiarCurso(c){
-cursoActual = c;
-let temas = obtenerTemas(cursoActual);
+function cambiarCurso(v){
+cursoActual = v;
+let temas = obtenerTemas(v);
 temaActual = temas[0];
-llenarSelect("cursoSelect", CURSOS_POR_GRADO[gradoActual] || [c], cursoActual);
 llenarSelect("temaSelect", temas, temaActual);
 actualizarEstado();
 }
-function cambiarTema(t){
-temaActual = t;
+function cambiarTema(v){
+temaActual = v;
 actualizarEstado();
+document.getElementById("feedback").innerText = "Tema elegido: " + v;
+hablar("Buena elección. Vamos con " + v + ". ¿Empezamos? Dime sí");
 }
 
-// ============ PARCHE NIVEL - YA NO SALE UNDEFINED ============
-function cambiarNivel(n){
-let limpio = (n || "").toLowerCase();
-if(limpio.includes("principiante") || limpio.includes("fácil") || limpio.includes("facil")) nivelAprendizaje = "principiante";
-else if(limpio.includes("básico") || limpio.includes("basico") || limpio.includes("medio")) nivelAprendizaje = "basico";
-else if(limpio.includes("intermedio")) nivelAprendizaje = "intermedio";
-else if(limpio.includes("avanzado") || limpio.includes("difícil") || limpio.includes("dificil")) nivelAprendizaje = "avanzado";
-else nivelAprendizaje = "principiante";
-let el = document.getElementById("nivelActualTexto");
-if(el) el.innerText = "Nivel adaptado: " + nivelAprendizaje;
-hablar("Nivel cambiado a " + nivelAprendizaje);
-}
-// ============ CLASE MAGISTRAL ============
+// ============ CLASE MAGISTRAL - DINÁMICA Y CON VOZ ============
 function iniciarClaseMagistral(){
 actualizarEstado();
 if(cursoActual === "Comunicación"){
 textoActual = siguienteTextoComunicacion();
-mostrar("<h3 class='font-bold'>📖 " + textoActual.titulo + "</h3><p class='mt-2'>" + textoActual.texto + "</p><p class='mt-3 font-bold text-blue-700'>❓ " + textoActual.pregunta + "</p><p class='text-sm'>Escribe tu respuesta abajo y presiona Responder.</p>");
-hablar(textoActual.texto + ". Pregunta: " + textoActual.pregunta);
+preguntaActual = textoActual.pregunta;
+respuestaEsperada = textoActual.respuesta;
+mostrar("<h3 class='font-bold'>📖 " + textoActual.titulo + "</h3><p class='mt-2'>" + textoActual.texto + "</p><p class='mt-3 font-bold text-blue-700'>❓ " + textoActual.pregunta + "</p><p class='text-sm'>Dime tu respuesta hablando o escríbela abajo.</p>");
+hablar("Escucha bien este cuento. " + textoActual.texto + ". Ahora dime, " + textoActual.pregunta + ". Te escucho.");
 } else {
-mostrar("<h3 class='font-bold'>📚 " + temaActual + "</h3><p class='mt-2'>Hoy vamos a aprender <b>" + temaActual + "</b> de " + cursoActual + ".</p><p class='mt-2'>Ejemplo de la vida real: Si vas al mercado de Tumbes con 10 soles y compras 2 mangos a 2 soles cada uno, gastas 4 soles y te quedan 6 soles. Así se usa " + temaActual + " todos los días.</p><p class='mt-2 text-sm'>Nivel: " + nivelAprendizaje + " | Escribe tu pregunta o presiona Ejercicio Diferente.</p>");
-hablar("Vamos a aprender " + temaActual + " de " + cursoActual);
+mostrar("<h3 class='font-bold'>📚 " + temaActual + "</h3><p class='mt-2'>Hoy vamos a aprender <b>" + temaActual + "</b> de " + cursoActual + ".</p><p class='mt-2'>Ejemplo de la vida real: Si vas al mercado de Tumbes con 10 soles y compras 2 mangos a 2 soles cada uno, gastas 4 soles y te quedan 6 soles. Así se usa " + temaActual + " todos los días.</p><p class='mt-2 text-sm'>Nivel: " + nivelAprendizaje + " | Dime si entendiste o si quieres otro ejemplo.</p>");
+hablar("Vamos a aprender " + temaActual + " de " + cursoActual + ". Escucha este ejemplo de Tumbes. Si vas al mercado con 10 soles y compras 2 mangos a 2 soles cada uno, gastas 4 y te quedan 6. Así se usa " + temaActual + " todos los días. ¿Entendiste? Dime sí o no, o dime otro ejemplo");
 }
 sumarXP(5);
 }
 function siguienteSincronizado(){
+hablar("¡Vamos con lo siguiente! Prepárate.");
 iniciarClaseMagistral();
 }
-
 // ============ RESPONDER INTELIGENTE - CORREGIDO ============
 function responderTextoInteligente(){
 let input = document.getElementById("respuestaInput");
@@ -246,13 +377,13 @@ let r = original.toLowerCase();
 if(!r){ document.getElementById("feedback").innerText = "Escribe primero tu respuesta 🙂"; return; }
 
 // SI PIDE TEMA NUEVO, NO ES RESPUESTA
-if(r.includes("enseñame") || r.includes("enséñame") || r.includes("explicame") || r.includes("explícame") || r.includes("quiero aprender") || r.includes("dame clase") || r.includes("que es") || r.includes("qué es") || r.includes("como se") || r.includes("cómo se")){
-temaActual = original.replace(/enseñame|enséñame|explicame|explícame|quiero aprender|dame clase/gi,"").trim();
-if(!temaActual) temaActual = original;
+if(r.includes("enseñame") || r.includes("enséñame") || r.includes("explicame") || r.includes("explícame") || r.includes("quiero aprender") || r.includes("dame clase") || r.includes("que es") || r.includes("qué es") || r.includes("como se") || r.includes("cómo se") || r.includes("otro ejemplo") || r.includes("otro")){
+temaActual = original.replace(/enseñame|enséñame|explicame|explícame|quiero aprender|dame clase|otro ejemplo|otro/gi,"").trim();
+if(!temaActual || temaActual.length < 2) temaActual = cursoActual + " - " + temaActual;
 actualizarEstado();
 document.getElementById("feedback").innerText = "🧠 Entendido, vamos con: " + temaActual;
-mostrar("<h3 class='font-bold'>📚 " + temaActual + "</h3><p class='mt-2'>¡Buena pregunta! <b>" + temaActual + "</b> es muy importante.</p><p class='mt-2'>Te lo explico fácil: Piensa en algo de tu vida diaria. Por ejemplo, si tienes 2 manzanas y te dan 2 más, tienes 4. Así, paso a paso, se entiende " + temaActual + ".</p><p class='text-xs mt-2'>Presiona Siguiente o Ejercicio Diferente para practicar.</p>");
-hablar("Entendido, vamos a aprender " + temaActual);
+mostrar("<h3 class='font-bold'>📚 " + temaActual + "</h3><p class='mt-2'>¡Buena pregunta! <b>" + temaActual + "</b> es muy importante.</p><p class='mt-2'>Te lo explico fácil: Piensa en algo de tu vida diaria. Por ejemplo, si tienes 2 manzanas y te dan 2 más, tienes 4. Así, paso a paso, se entiende " + temaActual + ".</p><p class='text-xs mt-2'>¿Entendiste? Dime sí o no, o dime otro ejemplo.</p>");
+hablar("Entendido, vamos con " + temaActual + ". Te lo explico fácil. Piensa en tu vida diaria. Si tienes 2 manzanas y te dan 2 más, tienes 4. Así, paso a paso, se entiende " + temaActual + ". ¿Entendiste? Dime sí o no");
 textoActual = null;
 input.value = "";
 return;
@@ -262,82 +393,88 @@ return;
 if(textoActual && textoActual.respuesta){
 if(r.includes(textoActual.respuesta) || textoActual.respuesta.includes(r)){
 document.getElementById("feedback").innerText = "✅ ¡Correcto! Muy bien, ganaste 10 XP";
-hablar("Correcto, muy bien");
+hablar(fraseRandom(FRASES_ANIMO) + " ¡Correcto! Ganaste 10 XP. ¿Quieres otro cuento? Dime sí");
 sumarXP(10);
 }else{
 document.getElementById("feedback").innerText = "Casi... vuelve a leer el texto. La respuesta es: " + textoActual.respuesta;
-hablar("Casi, vuelve a intentarlo");
+hablar("Casi, casi, tú puedes. Vuelve a leer. ¿Quieres que te lo repita? Dime sí");
 }
 }else{
 document.getElementById("feedback").innerText = "🤖 Entendido: " + original + ". Sigue así, estás aprendiendo " + temaActual;
-hablar("Entendido, sigue así");
+hablar("Entendido, " + original + ". Sigue así, lo estás haciendo genial. ¿Seguimos? Dime sí");
 sumarXP(5);
 }
 input.value = "";
 }
 
-// ============ MÉTODOS + EJERCICIO + CEREBRO ============
+// ============ MÉTODOS + EJERCICIO ============
 function explicarConMetodo(metodo){
-if(metodo === "visual") mostrar("<h3 class='font-bold'>👁️ Método Visual - " + temaActual + "</h3><p class='mt-2'>Imagina dibujos: 🍎🍎 + 🍎🍎 = 🍎🍎🍎🍎. Así ves " + temaActual + " con imágenes, no solo con números.</p>");
-if(metodo === "juego") mostrar("<h3 class='font-bold'>🎮 Método Juego - " + temaActual + "</h3><p class='mt-2'>¡Reto! Si respondes bien ganas 10 XP. ¿Cuánto es 3 + 4? Escribe tu respuesta abajo.</p>");
-if(metodo === "vida") mostrar("<h3 class='font-bold'>🏠 Vida Real - " + temaActual + "</h3><p class='mt-2'>En el mercado, en tu casa, en la calle, usas " + temaActual + " todos los días sin darte cuenta. Por ejemplo, al contar tu vuelto.</p>");
-hablar("Te explico " + temaActual + " con el método " + metodo);
+if(metodo === "visual") mostrar("<h3 class='font-bold'>👁️ Método Visual - " + temaActual + "</h3><p class='mt-2'>Imagina dibujos: 🍎🍎 + 🍎🍎 = 🍎🍎🍎🍎. Así ves " + temaActual + " con imágenes, no solo con números.</p><p>¿Entendiste? Dime sí o no</p>");
+if(metodo === "juego") mostrar("<h3 class='font-bold'>🎮 Método Juego - " + temaActual + "</h3><p class='mt-2'>¡Reto! Si respondes bien ganas 10 XP. ¿Cuánto es 3 + 4? Dime tu respuesta hablando.</p>");
+if(metodo === "vida") mostrar("<h3 class='font-bold'>🏠 Vida Real - " + temaActual + "</h3><p class='mt-2'>En el mercado, en tu casa, en la calle, usas " + temaActual + " todos los días sin darte cuenta. Por ejemplo, al contar tu vuelto.</p><p>¿Entendiste? Dime sí o no</p>");
+hablar("Te explico " + temaActual + " con el método " + metodo + ". ¿Entendiste? Dime sí o no");
 }
 function darEjercicioVariado(){
 let ejercicios = [
-"¿Cuánto es 5 + 3? Escribe tu respuesta.",
-"¿Cuánto es 10 - 4? Escribe tu respuesta.",
+"¿Cuánto es 5 + 3? Dime tu respuesta hablando.",
+"¿Cuánto es 10 - 4? Dime tu respuesta hablando.",
 "Si tienes 3 mangos y te dan 2 más, ¿cuántos tienes?",
 "¿Cómo se escribe 'familia' en inglés?",
 "¿Cuál es la capital del Perú?"
 ];
 let e = ejercicios[Math.floor(Math.random()*ejercicios.length)];
 mostrar("<h3 class='font-bold'>🎲 Ejercicio Diferente</h3><p class='mt-2 text-lg'>" + e + "</p>");
-hablar(e);
+hablar("¡Nuevo reto! " + e + " Te escucho, dime tu respuesta");
 textoActual = null;
 }
-// ============ HOLA TUTOR + PRONUNCIACIÓN + CEREBRO + DORMIR ============
-function activarHolaTutor(){
-mostrar("<h3 class='font-bold'>🎙️ Hola Tutor</h3><p class='mt-2'>¡Hola! Soy tu tutor. Dime qué quieres aprender hoy. Puedes escribirlo abajo o hablarme.</p>");
-hablar("Hola, soy tu tutor. ¿Qué quieres aprender hoy?");
-try{
-let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-if(Rec){
-let rec = new Rec(); rec.lang = "es-PE";
-rec.onresult = function(e){
-let texto = e.results[0][0].transcript;
-document.getElementById("respuestaInput").value = texto;
-responderTextoInteligente();
-};
-rec.start();
-}
-}catch(e){}
-}
+// ============ PRONUNCIACIÓN EN INGLÉS ============
 function practicarPronunciacion(){
-let palabras = ["Hello","Apple","Family","School","Water","Friend"];
+let palabras = [
+{en:"apple", es:"manzana"},
+{en:"dog", es:"perro"},
+{en:"cat", es:"gato"},
+{en:"family", es:"familia"},
+{en:"school", es:"escuela"},
+{en:"water", es:"agua"},
+{en:"hello", es:"hola"},
+{en:"thank you", es:"gracias"}
+];
 let p = palabras[Math.floor(Math.random()*palabras.length)];
-mostrar("<h3 class='font-bold'>🗣️ Pronunciación</h3><p class='mt-2 text-2xl font-bold'>" + p + "</p><p class='text-sm'>Repítela en voz alta. Escúchala de nuevo presionando el botón.</p>");
-try{
-let v = new SpeechSynthesisUtterance(p); v.lang = "en-US"; speechSynthesis.speak(v);
-}catch(e){}
-sumarXP(5);
-}
-function aprenderTemaNuevoConCerebro(){
-let temas = obtenerTemas(cursoActual);
-let siguiente = temas[Math.floor(Math.random()*temas.length)];
-temaActual = siguiente;
-actualizarEstado();
-mostrar("<h3 class='font-bold'>🧠 Tema Nuevo</h3><p class='mt-2'>Tu cerebro eligió un tema nuevo para ti: <b>" + siguiente + "</b>. Presiona Iniciar Clase para empezar.</p>");
-hablar("Tu nuevo tema es " + siguiente);
-}
-function irAReposoManual(){
-mostrar("<p class='text-center text-2xl'>😴</p><p class='text-center mt-2'>El tutor está durmiendo... Presiona Iniciar Clase para despertarlo.</p>");
-hablar("Hasta luego, que descanses");
-try{ speechSynthesis.cancel(); }catch(e){}
+palabraActual = p.en;
+modoPronunciacion = true;
+mostrar("<h3 class='font-bold'>🗣️ Pronunciación en Inglés</h3><p class='mt-2 text-2xl font-bold text-blue-700'>" + p.en + "</p><p class='text-sm'>Significa: " + p.es + "</p><p class='mt-2'>Escucha y repite en voz alta. Te escucho.</p>");
+document.getElementById("feedback").innerText = "🎤 Di: " + p.en;
+hablarIngles(p.en);
+setTimeout(function(){ hablar("Ahora tú. Repite: " + p.en + ". Significa " + p.es); }, 1500);
 }
 
-// ============ INICIO ============
-cambiarEtapa("Primaria");
+// ============ APRENDER TEMA NUEVO + DORMIR ============
+function aprenderTemaNuevoConCerebro(){
+let t = document.getElementById("respuestaInput").value.trim();
+if(!t){
+mostrar("<h3 class='font-bold'>🧠 Aprender Tema Nuevo</h3><p class='mt-2'>Escribe en el cuadrito qué quieres aprender. Ejemplo: Enséñame ecuaciones lineales, y presiona Responder.</p>");
+hablar("Dime qué tema nuevo quieres aprender. Escríbelo o dímelo hablando. Por ejemplo, enséñame ecuaciones lineales");
+return;
+}
+document.getElementById("respuestaInput").value = t;
+responderTextoInteligente();
+}
+function irAReposoManual(){
+vozActiva = false; modoPronunciacion = false;
+try{ if(recVivo) recVivo.stop(); }catch(e){}
+try{ speechSynthesis.cancel(); }catch(e){}
+document.getElementById("vozEstado").innerText = "😴 Tutor dormido";
+mostrar("<h3>😴 Tutor en reposo</h3><p>Estoy durmiendo. Presiona Hola Tutor o Iniciar Clase para despertarme.</p>");
+document.getElementById("feedback").innerText = "Tutor dormido. Presiona Iniciar Clase para despertar.";
+}
+
+// ============ INICIO AUTOMÁTICO ============
+window.onload = function(){
+llenarSelect("gradoSelect", GRADOS_POR_ETAPA["Primaria"], gradoActual);
+llenarSelect("cursoSelect", CURSOS_POR_GRADO[gradoActual], cursoActual);
+llenarSelect("temaSelect", obtenerTemas(cursoActual), temaActual);
+actualizarEstado();
+};
 </script>
 </body>
 </html>
