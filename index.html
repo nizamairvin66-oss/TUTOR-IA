@@ -1,1 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUTOR IA EN VIVO</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#09090B;color:#fff;padding:16px;padding-bottom:140px}
+.top{position:sticky;top:0;background:#09090B;padding:12px;display:flex;justify-content:space-between;color:#FACC15;font-weight:900;border-bottom:1px solid #FACC15}
+.yellow{background:linear-gradient(145deg,#FACC15,#EAB308);color:#111;border-radius:20px;padding:20px}
+.yellow input{width:100%;padding:12px;border-radius:12px;border:2px solid #111;margin:10px 0;font-weight:700}
+.btn{background:#F97316;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;width:100%;cursor:pointer;font-size:16px}
+.btn2{background:#111;color:#FACC15;border:2px solid #FACC15;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;margin:4px}
+.card{background:#1C1C22;border-radius:14px;padding:14px;margin:12px 0}
+.chat{background:#141418;border:1px solid #FACC15;border-radius:16px;padding:14px;min-height:180px;margin:12px 0}
+.yo{color:#FACC15}.tutor{color:#fff}
+.vivo{width:80px;height:80px;border-radius:50%;border:4px solid #FACC15;background:linear-gradient(135deg,#FACC15,#F97316);font-size:35px;cursor:pointer;margin:10px auto;display:block}
+.vivo.hablando{box-shadow:0 0 30px #F97316;animation:latido 1s infinite}
+@keyframes latido{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.estado{text-align:center;color:#FACC15;font-weight:800}
+.opt{display:block;width:100%;text-align:left;background:#1C1C22;color:#fff;border:1px solid #333;padding:11px;border-radius:12px;margin:6px 0;cursor:pointer}
+.opt.sel{background:rgba(250,204,21,.2);border-color:#FACC15}
+.ex{background:#FACC15;color:#111;border-radius:14px;padding:12px;margin-top:10px}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.galeria img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="top"><span>TUTOR IA 🎓 EN VIVO</span><span>⚡ <span id="xp">0</span> XP | 🔥 1d</span></div>
+<div class="yellow">
+<h1>🎓 Tutor IA - Habla Conmigo En Vivo</h1>
+<p>Elige un tema y dale a INICIAR. El tutor te habla y te escucha como un profesor real.</p>
+<input id="tema" value="Competencias Digitales" placeholder="Ej: Competencias Digitales, Geometría...">
+<button class="btn" onclick="iniciarEnVivo()">🎙️ INICIAR CLASE EN VIVO</button>
+<div style="text-align:center;margin-top:10px">
+<button class="btn2" onclick="pausar()">⏸ Pausar</button>
+<button class="btn2" onclick="detenerTodo()">⏹ Detener</button>
+<button class="btn2" onclick="repetirClase()">🔁 Repetir Clase</button>
+</div>
+</div>
 
+<div style="text-align:center;margin:16px 0">
+<button id="btnMic" class="vivo" onclick="iniciarEnVivo()">🎙️</button>
+<div class="estado" id="estado">Toca el micrófono para hablar con tu tutor</div>
+<div id="escuchando" style="font-size:13px;color:#94A3B8;margin-top:6px"></div>
+</div>
+
+<div class="chat" id="chat">
+<div><b class="tutor">🤖 Tutor:</b> Hola, soy tu Tutor IA en vivo. Dime qué tema quieres aprender y empezamos hablando.</div>
+</div>
+
+<div class="card">
+<h3 style="color:#FACC15">📚 Elige rápido:</h3>
+<button class="btn2" onclick="elegir('Competencias Digitales')">Competencias Digitales</button>
+<button class="btn2" onclick="elegir('Geometría Básica y Medición')">Geometría</button>
+<button class="btn2" onclick="elegir('Matemática Básica')">Matemática</button>
+<button class="btn2" onclick="elegir('Historia del Perú')">Historia del Perú</button>
+<button class="btn2" onclick="elegir('Biología')">Biología</button>
+</div>
+
+<div class="card" id="contenidoClase" style="display:none">
+<h2 style="color:#FACC15" id="tituloClase"></h2>
+<p id="t-intro" style="margin:10px 0;line-height:1.6"></p>
+<h3 style="color:#FACC15">Teoría completa</h3>
+<p id="t-teoria" style="line-height:1.6;margin:8px 0"></p>
+<h3 style="color:#FACC15">Pasos</h3>
+<ol id="t-pasos" style="padding-left:20px;line-height:1.6"></ol>
+<h3 style="color:#FACC15;margin-top:10px">Ejemplos</h3>
+<div id="t-ejemplos"></div>
+<div class="galeria" id="galeria"></div>
+<h3 style="color:#FACC15;margin-top:14px">Práctica - 10 ejercicios</h3>
+<p id="qprog"></p><h4 id="qtext" style="margin:10px 0"></h4><div id="qopts"></div>
+<button class="btn" onclick="evaluar()">Evaluar Respuesta</button>
+<button class="btn" id="btnSig" style="display:none;margin-top:8px" onclick="siguiente()">Siguiente →</button>
+<p id="feedback" style="margin-top:10px"></p>
+</div>
+<script>
+let synth=window.speechSynthesis, rec=null, paso=0, temaActual="Competencias Digitales", xp=0, qIndex=0, qSel=null, aciertos=0, escuchando=false, enVivo=false;
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+function contenido(nombre){
+let n=nombre.toLowerCase();
+if(n.includes('competencias')){
+return{intro:"Bienvenido a tu clase completa de Competencias Digitales. Hoy vas a aprender qué es ser competente en el mundo digital: buscar, crear, protegerte, comunicarte y usar la IA con responsabilidad.",
+teoria:"Tiene 5 áreas: 1) Información: buscar y verificar si una noticia es falsa. 2) Comunicación: usar WhatsApp, correo y Meet con respeto. 3) Creación: Word, Canva, Excel y videos. 4) Seguridad: contraseñas fuertes, no compartir ubicación, no caer en estafas, verificación en dos pasos. 5) Resolución de problemas: buscar solución y usar la IA como ayuda, no como copia. Además ciudadanía digital: lo que publicas queda para siempre.",
+pasos:["Identifica qué necesitas: buscar, crear o proteger.","Busca en fuentes confiables, no en el primer TikTok.","Verifica: ¿Quién lo publicó? ¿Cuándo? ¿Tiene fuente?","Crea tu trabajo con tus palabras en Word, Canva o Excel.","Protege: contraseña fuerte y privacidad.","Comparte con respeto y cita la fuente."],
+ejemplos:[{t:"FÁCIL",x:"Contraseña segura: MiPerro_Tobi2026! Tiene mayúscula, número y símbolo. Nunca uses 123456."},{t:"MEDIO",x:"Te llega: Gana 500 soles gratis. ¿Pide tu DNI? Es estafa. No entras, lo reportas y lo borras."},{t:"DIFÍCIL",x:"Hacer presupuesto en Excel: usas IA para aprender =SUMA, tú la escribes, verificas y haces gráfico."}],
+imgs:[["https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600","Aprender con tecnología"],["https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600","Seguridad digital"]],
+quiz:[
+{q:"¿Qué es una contraseña segura?",o:["123456","MiPerro_Tobi2026!","Tu nombre","111111"],c:1},{q:"Si te llega premio falso que pide DNI, ¿qué haces?",o:["Lo envío","No lo envío, lo reporto y borro","Lo paso a todos","Entro al link"],c:1},{q:"¿Para qué verificar una noticia?",o:["Perder tiempo","No compartir noticias falsas","Aburrirse","Para nada"],c:1},{q:"¿Buen uso de la IA?",o:["Copiar todo","Aprender, verificar y hacer tu trabajo","Hacer trampa","No usarla"],c:1},{q:"¿Qué es ciudadanía digital?",o:["Publicar lo que sea","Comportarte con respeto en internet","No usar internet","Hackear"],c:1},{q:"¿Antes de publicar una foto?",o:["Publicar sin pensar","Pensar si me afecta a mí o a otros","Publicar todo","Borrar internet"],c:1},{q:"En Excel para sumar se usa?",o:["=SUMA","=RESTA","=TEXTO","=FOTO"],c:0},{q:"¿Qué es phishing?",o:["Pescar peces","Engaño para robar tu contraseña","Un juego","Una red social"],c:1},{q:"¿Qué debes activar para proteger tu cuenta?",o:["Verificación en dos pasos","Modo avión","Borrar cuenta","Nada"],c:0},{q:"¿Dónde buscas información confiable?",o:["Primer TikTok","Fuentes oficiales y libros","Cualquier meme","Solo WhatsApp"],c:1}]};
+}
+if(n.includes('geometr')){
+return{intro:"Bienvenido a Geometría Básica y Medición. Hoy aprenderás punto, línea, ángulo, cuadrado, rectángulo y triángulo con ejemplos de tu casa.",
+teoria:"Punto no tiene tamaño. Línea es infinita. Ángulo se mide en grados. Triángulo tiene 3 lados, cuadrado 4 lados iguales. Perímetro es sumar todos los lados, como dar la vuelta. Área es lo que cabe dentro. Cuadrado: lado por lado. Rectángulo: base por altura. Triángulo: base por altura entre 2. Medimos en cm, m y km.",
+pasos:["Identifica la figura: ¿cuadrado, rectángulo o triángulo?","Anota los datos: ¿cuánto mide cada lado?","Elige fórmula: perímetro sumar, área multiplicar.","Resuelve paso a paso.","Verifica: ¿tiene sentido? ¿pusiste cm o m?"],
+ejemplos:[{t:"FÁCIL",x:"Cuadrado lado 5 cm. Perímetro = 5+5+5+5 = 20 cm."},{t:"MEDIO",x:"Rectángulo base 8 cm altura 4 cm. Área = 8 x 4 = 32 cm cuadrados."},{t:"DIFÍCIL",x:"Tu cuarto 4m por 3m. Área = 12 m2. Necesitas 12 baldosas de 1 m2."}],
+imgs:[["https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=600","Figuras geométricas"],["https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600","Matemática en la vida real"]],
+quiz:[
+{q:"¿Cuántos lados tiene un triángulo?",o:["4","3","5","6"],c:1},{q:"Perímetro cuadrado lado 5 cm",o:["10 cm","20 cm","25 cm","15 cm"],c:1},{q:"Área rectángulo 8 x 4",o:["12","32","20","16"],c:1},{q:"¿En qué se mide un ángulo?",o:["Metros","Grados","Kilos","Litros"],c:1},{q:"Área cuadrado lado 6",o:["24","36","12","18"],c:1},{q:"Perímetro es...",o:["Suma de lados","Multiplicar todo","Dividir","Restar"],c:0},{q:"Triángulo base 10 altura 6, área?",o:["60","30","16","40"],c:1},{q:"¿Lados iguales tiene un cuadrado?",o:["2","4","3","1"],c:1},{q:"Unidad de longitud",o:["Kilo","Metro","Litro","Hora"],c:1},{q:"Rectángulo 4m x 3m, área",o:["7 m2","12 m2","14 m2","9 m2"],c:1}]};
+}
+return{intro:`Bienvenido a tu clase completa de ${nombre}. Hoy vamos a aprender desde cero, paso a paso, con teoría, ejemplos y preguntas en vivo.`,
+teoria:`Para dominar ${nombre}, primero entendemos qué es, para qué sirve y dónde lo usamos en la vida real. Luego sus conceptos clave y reglas. Después lo aplicamos paso a paso. Lo importante no es memorizar, es entender. Repite conmigo: primero entiendo, luego aplico, luego verifico.`,
+pasos:[`Lee bien qué te piden de ${nombre}.`,`Identifica datos y regla de ${nombre}.`,`Aplica paso a paso.`,`Verifica: ¿tiene sentido?`,`Practica con otro ejemplo.`],
+ejemplos:[{t:"FÁCIL",x:`Aplicamos regla básica de ${nombre} con números simples.`},{t:"MEDIO",x:`Combinamos dos pasos de ${nombre} con verificación.`},{t:"DIFÍCIL",x:`Caso completo de ${nombre}, revisamos y cerramos con lógica.`}],
+imgs:[["https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600",`Aprendiendo ${nombre}`],["https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600","Estudio y práctica"]],
+quiz:Array.from({length:10},(_,i)=>({q:`Pregunta ${i+1} de ${nombre}: ¿Mejor forma de aprender ${nombre}?`,o:["Memorizar sin entender","Entender, practicar y verificar","Copiar sin leer","No practicar"],c:1}))};
+}
+  function addChat(q,m){let c=document.getElementById('chat');c.innerHTML+=`<div style="margin-top:10px"><b class="${q=='tutor'?'tutor':'yo'}">${q=='tutor'?'🤖 Tutor:':'🧑 Tú:'}</b> ${m}</div>`;c.scrollTop=c.scrollHeight;}
+function hablar(texto,luegoEscuchar=false){
+synth.cancel();document.getElementById('estado').textContent="🗣️ Tutor hablando... escúchalo";document.getElementById('btnMic').classList.add('hablando');
+let partes=texto.match(/.{1,170}(\s|$)/g)||[texto];let i=0;
+function next(){if(i>=partes.length){document.getElementById('btnMic').classList.remove('hablando');if(luegoEscuchar)escuchar();return;}let u=new SpeechSynthesisUtterance(partes[i]);u.lang='es-PE';u.rate=0.95;u.onend=()=>{i++;next();};u.onerror=()=>{i++;next();};synth.speak(u);}next();
+}
+function escuchar(){
+if(!SR){let r=prompt("Tu tutor te pregunta: escribe tu respuesta:");if(r)procesarRespuesta(r);return;}
+if(escuchando)return;escuchando=true;rec=new SR();rec.lang='es-PE';rec.continuous=false;
+document.getElementById('estado').textContent="🎤 Te estoy escuchando... habla ahora";document.getElementById('escuchando').textContent="Di tu respuesta en voz alta...";
+rec.onresult=(e)=>{let txt=e.results[0][0].transcript;escuchando=false;addChat('yo',txt);document.getElementById('escuchando').textContent="Te escuché: "+txt;procesarRespuesta(txt);};
+rec.onerror=()=>{escuchando=false;document.getElementById('estado').textContent="No te escuché bien, dale otra vez al micrófono";};
+rec.onend=()=>{escuchando=false;};rec.start();setTimeout(()=>{try{rec.stop()}catch(e){}},8000);
+}
+function elegir(t){document.getElementById('tema').value=t;iniciarEnVivo();}
+function mostrarClase(){
+let d=contenido(temaActual);document.getElementById('contenidoClase').style.display='block';document.getElementById('tituloClase').textContent="📖 "+temaActual;document.getElementById('t-intro').textContent=d.intro;document.getElementById('t-teoria').textContent=d.teoria;document.getElementById('t-pasos').innerHTML=d.pasos.map(p=>`<li>${p}</li>`).join('');document.getElementById('t-ejemplos').innerHTML=d.ejemplos.map(e=>`<div class="ex"><b>${e.t}</b><p>${e.x}</p></div>`).join('');document.getElementById('galeria').innerHTML=d.imgs.map(im=>`<div><img src="${im[0]}"><p style="font-size:12px">${im[1]}</p></div>`).join('');window._quiz=d.quiz;qIndex=0;aciertos=0;mostrarPregunta();
+}
+function iniciarEnVivo(){
+temaActual=document.getElementById('tema').value||"Competencias Digitales";paso=0;enVivo=true;mostrarClase();
+addChat('tutor',`Vamos a aprender ${temaActual} en vivo. Te voy a hablar y tú me respondes con tu voz.`);
+hablar(`Hola Irvin, bienvenido a tu clase en vivo de ${temaActual}. Yo soy tu tutor y hoy vamos a aprender hablando tú y yo. ¿Estás listo para empezar? Dime sí, listo.`,true);
+}
+function procesarRespuesta(txt){
+let t=txt.toLowerCase();
+if(paso==0){
+if(t.includes('si')||t.includes('listo')||t.includes('ya')||t.includes('claro')){paso=1;xp+=10;document.getElementById('xp').textContent=xp;let d=contenido(temaActual);hablar(`Perfecto, me gusta esa actitud. Empezamos. ${d.intro} Ahora te hago una pregunta. ${pregunta1()}. Piensa y respóndeme con tu voz.`,true);}
+else{hablar(`Tranquilo, no pasa nada. Cuando estés listo dime, sí listo. Te espero.`,true);}return;
+}
+if(paso==1){
+let bien=evaluar1(t);paso=2;
+if(bien){xp+=20;document.getElementById('xp').textContent=xp;hablar(`¡Excelente! Muy bien, eso es correcto. Ganaste 20 puntos. Ahora un ejemplo real. ${ejemploReal()} Ahora dime tú, ¿dónde usarías esto en tu vida?`,true);}
+else{hablar(`Casi, no te preocupes, así se aprende. La correcta es: ${respCorrecta1()}. Dime, ¿ya lo entendiste? Dime sí, entendí.`,true);}return;
+}
+if(paso==2){paso=3;xp+=20;document.getElementById('xp').textContent=xp;hablar(`¡Eso! Muy bien. Última pregunta para ganar más puntos. ${pregunta2()}. Respóndeme con tu voz, tú puedes.`,true);return;}
+if(paso==3){paso=4;xp+=20;document.getElementById('xp').textContent=xp;hablar(`¡Muy bien! Terminaste tu clase en vivo de ${temaActual}. Ganaste ${xp} puntos. Estoy orgulloso de ti. Ahora haz la práctica de abajo. ¿Quieres otro tema o repetimos? Dime otro tema o repitamos.`,false);return;}
+if(paso==4){if(t.includes('otro')||t.includes('geometr')||t.includes('matem')||t.includes('historia')||t.includes('biolog')||t.includes('competencias')){document.getElementById('tema').value=txt;iniciarEnVivo();}else{hablar(`Perfecto, repetimos. ${pregunta1()}`,true);paso=1;}return;}
+}
+function pregunta1(){let n=temaActual.toLowerCase();if(n.includes('competencias'))return "¿Qué es una contraseña segura? Dime un ejemplo de contraseña buena y una mala.";if(n.includes('geometr'))return "Si un cuadrado tiene lado 5 centímetros, ¿cuánto es su perímetro? Dime el número.";if(n.includes('matem'))return "Si tienes 8 más 7, ¿cuánto es? Dime tu respuesta.";return `¿Qué es lo primero que se te viene a la mente cuando escuchas ${temaActual}? Dímelo con tus palabras.`;}
+function respCorrecta1(){let n=temaActual.toLowerCase();if(n.includes('competencias'))return "Una contraseña segura tiene mayúscula, número y símbolo, como MiPerro_Tobi2026. Nunca uses 123456.";if(n.includes('geometr'))return "El perímetro es 20, porque 5 más 5 más 5 más 5 es 20.";if(n.includes('matem'))return "8 más 7 es 15.";return "Es entender el tema, no memorizarlo.";}
+function evaluar1(t){let n=temaActual.toLowerCase();if(n.includes('competencias'))return t.includes('2026')||t.includes('mayuscula')||t.includes('simbolo')||t.includes('perro')||t.includes('segura')||t.includes('tobi');if(n.includes('geometr'))return t.includes('20')||t.includes('veinte');if(n.includes('matem'))return t.includes('15')||t.includes('quince');return t.length>5;}
+function ejemploReal(){let n=temaActual.toLowerCase();if(n.includes('competencias'))return "Te llega un mensaje que dice ganaste 500 soles y te pide tu contraseña. Eso es estafa. No le das nada, lo borras y lo reportas.";if(n.includes('geometr'))return "Tu cuarto mide 4 metros por 3 metros. Su área es 12 metros cuadrados. Eso es geometría en tu casa.";return "Esto lo usas todos los días, en tu casa, en tu colegio y en tu celular.";}
+function pregunta2(){let n=temaActual.toLowerCase();if(n.includes('competencias'))return "Si te llega un premio falso que te pide tu DNI, ¿qué haces? Dime qué harías tú.";if(n.includes('geometr'))return "Un rectángulo tiene base 8 y altura 4, ¿cuánto es su área?";return `¿Para qué te sirve aprender ${temaActual} en tu vida diaria?`;}
+function mostrarPregunta(){let q=window._quiz[qIndex];document.getElementById('qprog').textContent=`Ejercicio ${qIndex+1} de 10 - Aciertos: ${aciertos}`;document.getElementById('qtext').textContent=q.q;qSel=null;document.getElementById('feedback').textContent='';document.getElementById('btnSig').style.display='none';document.getElementById('qopts').innerHTML=q.o.map((o,i)=>`<button class="opt" onclick="selOpt(${i},this)">${o}</button>`).join('');}
+function selOpt(i,el){qSel=i;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');}
+function evaluar(){if(qSel===null){alert("Elige una respuesta primero");return;}let q=window._quiz[qIndex];if(qSel===q.c){aciertos++;xp+=10;document.getElementById('xp').textContent=xp;document.getElementById('feedback').textContent="✅ ¡Correcto! +10 XP";hablar("Correcto, muy bien, ganaste diez puntos.");}else{document.getElementById('feedback').textContent="❌ Casi. La correcta era: "+q.o[q.c];hablar("Casi, no te rindas. La correcta era "+q.o[q.c]);}document.getElementById('btnSig').style.display='block';}
+function siguiente(){qIndex++;if(qIndex>=10){alert(`¡Terminaste! Aciertos: ${aciertos}/10, XP: ${xp}`);hablar(`Terminaste. Tuviste ${aciertos} aciertos de diez. Estoy orgulloso de ti.`);qIndex=0;aciertos=0;}mostrarPregunta();}
+function pausar(){synth.pause();document.getElementById('estado').textContent="⏸ Pausado";}
+function detenerTodo(){enVivo=false;synth.cancel();try{rec.stop()}catch(e){}document.getElementById('estado').textContent="Detenido. Dale al micrófono para volver a empezar";}
+function repetirClase(){iniciarEnVivo();}
+</script>
+</body>
+</html>
