@@ -3,229 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tutor IA - Profesor Virtual</title>
+<title>TUTOR IA - PROFESOR VIRTUAL</title>
 <script src="https://cdn.tailwindcss.com"></script>
+<style>
+#diapositiva { background: white !important; color: #111 !important; border-radius: 12px; padding: 16px; min-height: 140px; }
+#diapositiva h3, #diapositiva p { color: #111 !important; }
+select, input { color: #111 !important; background: white !important; }
+#feedback { color: #facc15 !important; }
+</style>
 </head>
-<body class="bg-slate-950 text-white p-3">
-<div class="max-w-3xl mx-auto">
-<h1 class="text-2xl font-bold text-center text-teal-300">🎓 TUTOR IA - PROFESOR VIRTUAL</h1>
-<p class="text-center text-sm text-slate-400">MINEDU + SUNEDU • Imagen + Voz + Cerebro Gemini</p>
-<div class="bg-slate-900 p-3 rounded-xl mt-3 grid grid-cols-2 gap-2">
-<select id="nivelSel" onchange="cambiarNivel()" class="bg-slate-800 p-2 rounded">
-<option value="primaria">Primaria</option>
-<option value="secundaria">Secundaria</option>
-<option value="tecnica">Superior Técnica</option>
-<option value="universidad">Universidad</option>
-</select>
-<select id="gradoSel" onchange="cambiarGrado()" class="bg-slate-800 p-2 rounded"></select>
-<select id="cursoSel" onchange="cambiarCurso()" class="bg-slate-800 p-2 rounded"></select>
-<select id="temaSel" onchange="cambiarTema()" class="bg-slate-800 p-2 rounded"></select>
-<select id="nivelAprendizajeSel" onchange="adaptarNivel()" class="bg-slate-800 p-2 rounded col-span-2 border border-teal-500">
-<option value="principiante">📗 Nivel: Principiante / Fácil</option>
-<option value="basico">📘 Nivel: Básico / Medio</option>
-<option value="intermedio">📙 Nivel: Intermedio</option>
-<option value="avanzado">📕 Nivel: Avanzado / Difícil</option>
+<body class="bg-slate-950 text-white p-3 max-w-2xl mx-auto">
+<h1 class="text-center font-bold text-xl text-teal-300">🎓 TUTOR IA - PROFESOR VIRTUAL</h1>
+<p class="text-center text-xs text-slate-400">MINEDU / SUNEDU - Imagen - Voz - Cerebro</p>
+
+<!-- SELECTORES -->
+<div class="bg-slate-900 p-3 rounded-xl mt-3 space-y-2">
+<p class="font-bold text-sm">1. Etapa:</p>
+<select id="etapaSelect" onchange="cambiarEtapa(this.value)" class="w-full p-2 rounded">
+<option>Primaria</option>
+<option>Secundaria</option>
+<option>Superior Técnica</option>
+<option>Universidad</option>
 </select>
 
-<div id="inglesBox" class="col-span-2 hidden bg-blue-900/40 p-2 rounded">
-<p class="text-sm font-bold">🇺🇸 English Level - ¿En qué nivel de inglés estás?</p>
-<select id="inglesNivelSel" onchange="cambiarNivelIngles()" class="bg-slate-800 p-2 rounded w-full mt-1">
-<option value="principiante">A1 - Principiante: Hello, Apple, Dog</option>
-<option value="basico">A2 - Básico: My family, My house</option>
-<option value="intermedio">B1 - Intermedio: Conversación, Pasado</option>
-<option value="avanzado">B2 - Avanzado: Debate, Opinión</option>
+<p class="font-bold text-sm">2. Grado / Carrera:</p>
+<select id="gradoSelect" onchange="cambiarGrado(this.value)" class="w-full p-2 rounded"></select>
+
+<p class="font-bold text-sm">3. Curso:</p>
+<select id="cursoSelect" onchange="cambiarCurso(this.value)" class="w-full p-2 rounded"></select>
+
+<p class="font-bold text-sm">4. Tema:</p>
+<select id="temaSelect" onchange="cambiarTema(this.value)" class="w-full p-2 rounded"></select>
+
+<p class="font-bold text-sm">5. Nivel:</p>
+<select id="nivelSelect" onchange="cambiarNivel(this.value)" class="w-full p-2 rounded">
+<option>Nivel: Principiante / Fácil</option>
+<option>Nivel: Básico / Medio</option>
+<option>Nivel: Intermedio</option>
+<option>Nivel: Avanzado / Difícil</option>
 </select>
-<p class="text-xs mt-1">🎤 En inglés te evalúo pronunciación. Repite después de mí.</p>
-</div>
-</div>
-<div class="bg-slate-900 p-4 rounded-xl mt-3 min-h-[260px]">
-<div id="diapositiva"><p class="text-center">Elige tu nivel y curso para empezar.</p></div>
-<p id="estadoClase" class="text-xs text-slate-400 mt-2"></p>
-<p id="feedback" class="text-sm text-yellow-300 mt-2"></p>
-<p id="xpTexto" class="font-bold text-yellow-400">⭐ 0 XP</p>
-<p id="nivelActualTexto" class="text-xs text-teal-300">Nivel adaptado: Principiante</p>
 </div>
 
+<!-- PANTALLA -->
+<div id="diapositiva" class="mt-3">👋 ¡Hola! Elige tu grado, curso y tema, y presiona Iniciar Clase.</div>
+
+<p id="estadoClase" class="text-xs mt-2 text-slate-300">Grado: 1° y 2° Primaria | Curso: Comunicación | Tema: Comprensión lectora</p>
+<p id="xpTexto" class="font-bold text-yellow-300">⭐ 0 XP</p>
+<p id="nivelActualTexto" class="text-xs text-teal-300">Nivel adaptado: principiante</p>
+<p id="feedback" class="text-sm mt-1 min-h-[20px]"></p>
+
+<!-- BOTONES -->
 <div class="grid grid-cols-2 gap-2 mt-3">
-<button onclick="iniciarClaseMagistral()" class="bg-teal-500 p-2 rounded font-bold">▶ Iniciar Clase</button>
-<button onclick="siguienteSincronizado()" class="bg-slate-700 p-2 rounded">Siguiente ➡</button>
-<button onclick="activarHolaTutor()" class="bg-purple-600 p-2 rounded">🎙️ Hola Tutor</button>
-<button onclick="darEjercicioVariado()" class="bg-yellow-500 text-black p-2 rounded">🎲 Ejercicio Diferente</button>
-<button onclick="explicarConMetodo('visual')" class="bg-blue-600 p-2 rounded">👁️ Método Visual</button>
-<button onclick="explicarConMetodo('juego')" class="bg-pink-600 p-2 rounded">🎮 Método Juego</button>
-<button onclick="explicarConMetodo('vidaReal')" class="bg-green-600 p-2 rounded">🏠 Método Vida Real</button>
-<button onclick="practicarPronunciacion()" class="bg-orange-500 p-2 rounded col-span-2">🗣️ Practicar Pronunciación en Inglés</button>
-<button onclick="aprenderTemaNuevoConCerebro()" class="bg-fuchsia-600 p-2 rounded col-span-2">🧠 Aprender Tema Nuevo con Cerebro</button>
+<button onclick="iniciarClaseMagistral()" class="bg-teal-500 p-3 rounded-xl font-bold">▶ Iniciar Clase</button>
+<button onclick="siguienteSincronizado()" class="bg-slate-700 p-3 rounded-xl font-bold">Siguiente ➡</button>
+<button onclick="activarHolaTutor()" class="bg-purple-600 p-3 rounded-xl font-bold">🎙️ Hola Tutor</button>
+<button onclick="darEjercicioVariado()" class="bg-yellow-500 text-black p-3 rounded-xl font-bold">🎲 Ejercicio Diferente</button>
+<button onclick="explicarConMetodo('visual')" class="bg-blue-600 p-3 rounded-xl font-bold">👁️ Método Visual</button>
+<button onclick="explicarConMetodo('juego')" class="bg-pink-600 p-3 rounded-xl font-bold">🎮 Método Juego</button>
+<button onclick="explicarConMetodo('vida')" class="bg-green-600 p-3 rounded-xl font-bold">🏠 Método Vida Real</button>
+<button onclick="practicarPronunciacion()" class="bg-orange-500 p-3 rounded-xl font-bold col-span-2">🗣️ Practicar Pronunciación en Inglés</button>
+<button onclick="aprenderTemaNuevoConCerebro()" class="bg-fuchsia-600 p-3 rounded-xl font-bold col-span-2">🧠 Aprender Tema Nuevo con Cerebro</button>
 </div>
 
 <div class="flex gap-2 mt-3">
-<input id="respuestaInput" class="flex-1 bg-slate-800 p-2 rounded" placeholder="Escribe tu respuesta o pregunta... Ej: Explícame qué es la fotosíntesis">
-<button onclick="responderTextoInteligente()" class="bg-teal-500 p-2 rounded font-bold">Responder</button>
+<input id="respuestaInput" placeholder="Escribe tu respuesta o pregunta. Ej: Enséñame ecuaciones lineales" class="flex-1 p-3 rounded-xl">
+<button onclick="responderTextoInteligente()" class="bg-red-500 px-4 rounded-xl font-bold">Responder</button>
 </div>
-<button onclick="irAReposoManual()" class="w-full mt-2 bg-slate-800 p-2 rounded text-sm">😴 Dormir Tutor</button>
-</div>
+<button onclick="irAReposoManual()" class="w-full bg-slate-800 p-3 rounded-xl mt-2">😴 Dormir Tutor</button>
+
 <script>
-// ============ MALLA MINEDU + SUNEDU ============
-let MALLA = {
-"1° y 2° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Arte y Cultura","Educación Física","Educación Religiosa","Inglés"],
-"3° y 4° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Arte y Cultura","Educación Física","Educación Religiosa","Inglés"],
-"5° y 6° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Arte y Cultura","Educación Física","Educación Religiosa","Inglés","Educación Financiera y Tributaria"]
+// ============ MALLA COMPLETA ============
+let GRADOS_POR_ETAPA = {
+"Primaria": ["1° y 2° Primaria","3° y 4° Primaria","5° y 6° Primaria"],
+"Secundaria": ["1° Secundaria","2° Secundaria","3° Secundaria","4° Secundaria","5° Secundaria"],
+"Superior Técnica": ["Administración","Contabilidad","Enfermería Técnica","Computación e Informática","Electricidad","Mecánica","Gastronomía"],
+"Universidad": ["Derecho","Ingeniería de Sistemas","Administración","Contabilidad","Medicina","Enfermería","Educación","Psicología","Ingeniería Civil","Arquitectura"]
 };
-let MALLA_SEC = {
-"1° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Desarrollo Personal Ciudadanía y Cívica","Arte y Cultura","Educación Física","Educación Religiosa","Inglés","Educación para el Trabajo"],
-"2° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Desarrollo Personal Ciudadanía y Cívica","Arte y Cultura","Educación Física","Educación Religiosa","Inglés","Educación para el Trabajo"],
-"3° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Desarrollo Personal Ciudadanía y Cívica","Arte y Cultura","Educación Física","Educación Religiosa","Inglés","Educación para el Trabajo"],
-"4° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Desarrollo Personal Ciudadanía y Cívica","Arte y Cultura","Educación Física","Educación Religiosa","Inglés","Educación para el Trabajo"],
-"5° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Desarrollo Personal Ciudadanía y Cívica","Arte y Cultura","Educación Física","Educación Religiosa","Inglés","Educación para el Trabajo"]
+
+let CURSOS_POR_GRADO = {
+"1° y 2° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Inglés","Arte"],
+"3° y 4° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Inglés","Arte"],
+"5° y 6° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Inglés","Arte","Educación Física"],
+"1° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Arte","Educación Física"],
+"2° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Arte","Educación Física"],
+"3° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Arte","Educación Física"],
+"4° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Educación para el Trabajo"],
+"5° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Educación para el Trabajo"],
+"Administración": ["Administración General","Contabilidad Básica","Marketing","Recursos Humanos","Economía"],
+"Contabilidad": ["Contabilidad General","Costos","Tributación","Finanzas","Auditoría"],
+"Enfermería Técnica": ["Anatomía","Primeros Auxilios","Farmacología","Salud Comunitaria"],
+"Computación e Informática": ["Programación","Base de Datos","Redes","Ofimática","Diseño Web"],
+"Electricidad": ["Electricidad Básica","Circuitos","Instalaciones Eléctricas","Electrónica"],
+"Mecánica": ["Mecánica Básica","Motores","Mantenimiento","Dibujo Técnico"],
+"Gastronomía": ["Cocina Peruana","Repostería","Nutrición","Administración de Restaurantes"],
+"Derecho": ["Derecho Civil","Derecho Penal","Derecho Constitucional","Derecho Laboral","Derecho Comercial"],
+"Ingeniería de Sistemas": ["Programación","Base de Datos","Redes","Ecuaciones Lineales","Cálculo","Inteligencia Artificial"],
+"Administración": ["Administración General","Marketing","Finanzas","Recursos Humanos","Economía"],
+"Contabilidad": ["Contabilidad General","Costos","Finanzas","Auditoría","Tributación"],
+"Medicina": ["Anatomía","Fisiología","Bioquímica","Farmacología","Patología"],
+"Enfermería": ["Anatomía","Fisiología","Primeros Auxilios","Salud Comunitaria","Farmacología"],
+"Educación": ["Psicología Educativa","Didáctica","Comunicación","Matemática","Gestión Educativa"],
+"Psicología": ["Psicología General","Psicología del Desarrollo","Psicología Clínica","Psicología Educativa"],
+"Ingeniería Civil": ["Cálculo","Física","Resistencia de Materiales","Topografía","Construcción"],
+"Arquitectura": ["Dibujo Arquitectónico","Historia de la Arquitectura","Diseño","Construcción","Urbanismo"]
 };
-let MALLA_SUP = {
-"Técnica 1er Ciclo": ["Matemática Aplicada","Comunicación","Computación","Contabilidad","Administración"],
-"Universidad - Estudios Generales": ["Lenguaje","Matemática Básica","Filosofía","Historia","Inglés","Investigación"],
-"Universidad - Derecho": ["Introducción al Derecho","Derecho Civil","Derecho Penal","Inglés Jurídico"],
-"Universidad - Educación": ["Psicología Educativa","Didáctica","Currículo","Inglés"],
-"Universidad - Ingeniería": ["Cálculo","Física","Programación","Inglés Técnico"]
-};
-// ============ COMUNICACIÓN DIVERSA - NO SE REPITE ============
-let textosComunicacion = [
-{ titulo: "El cóndor de Tumbes", texto: "En las alturas de Tumbes vive un cóndor que cuida el bosque. Cada mañana vuela alto y saluda al sol. Un día encontró un pajarito perdido y lo ayudó a volver a su nido.", pregunta: "¿A quién ayudó el cóndor?", respuesta: "al pajarito" },
-{ titulo: "La niña y el río", texto: "Lucía vive cerca de un río en Piura. Todos los días riega sus plantas con agua limpia. Ella sabe que el agua es vida y no hay que ensuciarla.", pregunta: "¿Por qué Lucía cuida el río?", respuesta: "porque el agua es vida" },
-{ titulo: "El mercado de mi barrio", texto: "En el mercado venden frutas, verduras y pan. Mi mamá compra mangos y plátanos. El señor de la tienda siempre sonríe y saluda a todos.", pregunta: "¿Qué compra la mamá?", respuesta: "mangos y plátanos" },
-{ titulo: "Mi perro Toby", texto: "Toby es un perro marrón y juguetón. Le gusta correr en el parque y perseguir su pelota roja. Cuando tiene hambre, mueve su colita.", pregunta: "¿De qué color es la pelota de Toby?", respuesta: "roja" },
-{ titulo: "La fiesta del pueblo", texto: "En mi pueblo hay una fiesta con música, baile y comida rica. Los niños juegan con globos y los abuelos cuentan historias de antes.", pregunta: "¿Qué cuentan los abuelos?", respuesta: "historias" }
-];
-let indiceTexto = 0;
-function siguienteTextoComunicacion(){
-let t = textosComunicacion[indiceTexto % textosComunicacion.length];
-indiceTexto++;
-return t;
-}
-// ============ MÁS TEXTOS - SE SUMAN A LOS ANTERIORES ============
-textosComunicacion.push(
-{ titulo: "La tortuga marina", texto: "En la playa de Tumbes vive una tortuga marina. Ella nada despacio y come algas. Los niños la cuidan y no le tiran basura.", pregunta: "¿Qué come la tortuga?", respuesta: "algas" },
-{ titulo: "El niño astronauta", texto: "Mateo sueña con ser astronauta. Cada noche mira las estrellas con su telescopio. Quiere viajar a la Luna y ver la Tierra desde lejos.", pregunta: "¿Qué quiere ser Mateo?", respuesta: "astronauta" },
-{ titulo: "La abuela cocinera", texto: "Mi abuela cocina el mejor arroz con pollo. Le pone zanahoria, alverjitas y mucho cariño. Todos en mi casa esperan felices el domingo para comer juntos.", pregunta: "¿Qué cocina la abuela?", respuesta: "arroz con pollo" },
-{ titulo: "El árbol de mango", texto: "En el patio de mi casa hay un árbol de mango. En verano da muchos mangos dulces. Yo los comparto con mis amigos del barrio.", pregunta: "¿Cuándo da mangos el árbol?", respuesta: "en verano" },
-{ titulo: "El tren de los sueños", texto: "Un tren mágico pasa por las montañas llevando libros y juguetes. Los niños suben y leen cuentos mientras viajan a un pueblo de colores.", pregunta: "¿Qué lleva el tren mágico?", respuesta: "libros y juguetes" }
-);
-textosComunicacion.push(
-{ titulo: "La lluvia en la selva", texto: "En la selva llueve mucho y los árboles crecen grandes. Los monos saltan de rama en rama y los loros cantan en la mañana.", pregunta: "¿Quiénes saltan de rama en rama?", respuesta: "los monos" },
-{ titulo: "Mi bicicleta nueva", texto: "Papá me regaló una bicicleta azul. Yo aprendí a manejar sin rueditas. Ahora voy al parque con mi casco y mi botella de agua.", pregunta: "¿De qué color es la bicicleta?", respuesta: "azul" },
-{ titulo: "El doctor de los animales", texto: "El doctor Juan cuida a los animales enfermos. Cura a los perros, gatos y conejos. Todos los animales lo quieren mucho.", pregunta: "¿A quién cuida el doctor Juan?", respuesta: "a los animales" },
-{ titulo: "La escuela alegre", texto: "En mi escuela hay muchos amigos. La profesora nos enseña a leer, sumar y cantar. En el recreo jugamos fútbol y saltamos la soga.", pregunta: "¿Qué hacen en el recreo?", respuesta: "juegan fútbol" },
-{ titulo: "El faro del mar", texto: "En el mar hay un faro alto que prende su luz de noche. Los barcos lo ven y saben por dónde ir sin perderse.", pregunta: "¿Para qué prende su luz el faro?", respuesta: "para guiar a los barcos" }
-);
+
+// Para compatibilidad con versión anterior
+let MALLA = CURSOS_POR_GRADO;
+let MALLA_SEC = CURSOS_POR_GRADO;
+let MALLA_SUP = CURSOS_POR_GRADO;
+
 // ============ TEMAS POR CURSO ============
 let TEMAS = {
-"Comunicación": ["Comprensión lectora","La oración","El cuento","La descripción","El sustantivo","El verbo"],
-"Matemática": ["Suma y resta","Multiplicación","División","Fracciones","Geometría","Problemas de la vida real"],
-"Ciencia y Tecnología": ["Fotosíntesis","El cuerpo humano","El agua","Los animales","El sistema solar","La energía"],
+"Comunicación": ["Comprensión lectora","La oración","El cuento","La descripción","El sustantivo","El verbo","Signos de puntuación"],
+"Matemática": ["Suma y resta","Multiplicación","División","Fracciones","Geometría","Problemas de la vida real","Ecuaciones Lineales","Porcentajes"],
+"Ciencia y Tecnología": ["Fotosíntesis","El cuerpo humano","El agua","Los animales","El sistema solar","La energía","La célula","La química","La física","El ecosistema"],
 "Personal Social": ["Mi familia","Mi comunidad","El Perú","Nuestros héroes","El cuidado del ambiente"],
-"Inglés": ["Hello and Goodbye","My family","Colors and Animals","My house","Daily routines"],
-"Ciencias Sociales": ["La historia del Perú","La geografía","La economía","Ciudadanía"],
-"Ciencia y Tecnología Sec": ["La célula","La química","La física","El ecosistema"]
+"Ciencias Sociales": ["La historia del Perú","La geografía","La economía","Ciudadanía","La cultura peruana"],
+"Inglés": ["Hello and Goodbye","My family","Colors and Animals","My house","Daily routines","Numbers"],
+"Arte": ["Los colores","El dibujo","La música","El teatro"],
+"Educación Física": ["El cuerpo en movimiento","Los juegos","Deportes","Vida saludable"],
+"Educación para el Trabajo": ["Emprendimiento","Proyectos","Oficios","Trabajo en equipo"],
+"Programación": ["Variables","Condicionales","Bucles","Funciones","Ecuaciones Lineales"],
+"Base de Datos": ["Qué es una base de datos","Tablas","Consultas SQL","Diseño"],
+"Redes": ["Qué es una red","Internet","Seguridad","WiFi"],
+"Cálculo": ["Límites","Derivadas","Integrales","Funciones"],
+"Ecuaciones Lineales": ["Qué es una ecuación","Resolver x + 3 = 7","Ecuaciones con dos variables","Problemas de la vida real"],
+"Inteligencia Artificial": ["Qué es la IA","Cómo aprende una IA","Chatbots","Usos en la vida real"],
+"Derecho Civil": ["La persona","La familia","Contratos","Propiedad"],
+"Derecho Penal": ["El delito","La pena","El proceso penal"],
+"Anatomía": ["El cuerpo humano","Los huesos","Los músculos","Los órganos"],
+"Marketing": ["Qué es marketing","El cliente","Publicidad","Ventas"]
 };
 function obtenerTemas(curso){
 if(TEMAS[curso]) return TEMAS[curso];
 return ["Tema 1: Introducción","Tema 2: Conceptos básicos","Tema 3: Ejemplos de la vida real","Tema 4: Práctica","Tema 5: Repaso"];
 }
-// ============ ESTADO + VOZ + XP ============
-let xp = 0;
-let nivelAprendizaje = "principiante";
-let nivelIngles = "principiante";
+
+// ============ TEXTOS DE COMPRENSIÓN ============
+let TEXTOS_COMUNICACION = [
+{titulo:"El cóndor de Tumbes", texto:"En Tumbes vive un cóndor muy grande. El cóndor vuela alto sobre los manglares y busca su comida. El cóndor es un ave muy fuerte y protege a su familia.", pregunta:"¿Dónde vive el cóndor?", respuesta:"tumbes"},
+{titulo:"El mercado de mi barrio", texto:"En el mercado venden frutas, verduras y pan. Mi mamá compra mangos y plátanos. El señor de la tienda siempre sonríe y saluda a todos.", pregunta:"¿Qué compra la mamá?", respuesta:"mangos"},
+{titulo:"El agua es vida", texto:"El agua es muy importante para todos. Sin agua no pueden vivir las plantas, los animales ni las personas. Por eso debemos cuidar el agua y no desperdiciarla.", pregunta:"¿Por qué es importante el agua?", respuesta:"porque el agua es vida"},
+{titulo:"Mi amigo el perro", texto:"Mi perro se llama Max. Max es marrón y le gusta jugar con la pelota. Todos los días lo saco a pasear al parque y le doy su comida.", pregunta:"¿Cómo se llama el perro?", respuesta:"max"}
+];
+let indiceTexto = 0;
+function siguienteTextoComunicacion(){
+let t = TEXTOS_COMUNICACION[indiceTexto % TEXTOS_COMUNICACION.length];
+indiceTexto++;
+return t;
+}
+// ============ ESTADO GENERAL ============
+let etapaActual = "Primaria";
 let gradoActual = "1° y 2° Primaria";
 let cursoActual = "Comunicación";
 let temaActual = "Comprensión lectora";
-let pasoClase = 0;
+let nivelAprendizaje = "principiante";
+let xp = 0;
+let textoActual = null;
 
-function hablar(texto){
-try{
-speechSynthesis.cancel();
-let v = new SpeechSynthesisUtterance(texto);
-v.lang = "es-PE"; v.rate = 0.95;
-speechSynthesis.speak(v);
-}catch(e){}
+function mostrar(html){ document.getElementById("diapositiva").innerHTML = html; }
+function hablar(t){ try{ let v = new SpeechSynthesisUtterance(t); v.lang = "es-PE"; speechSynthesis.cancel(); speechSynthesis.speak(v); }catch(e){} }
+function sumarXP(n){ xp += n; let el = document.getElementById("xpTexto"); if(el) el.innerText = "⭐ " + xp + " XP"; }
+function actualizarEstado(){
+let el = document.getElementById("estadoClase");
+if(el) el.innerText = "Grado: " + gradoActual + " | Curso: " + cursoActual + " | Tema: " + temaActual;
 }
-function sumarXP(n){
-xp += n;
-document.getElementById("xpTexto").innerText = "⭐ " + xp + " XP";
+
+// ============ CAMBIAR ETAPA / GRADO / CURSO / TEMA ============
+function llenarSelect(id, lista, valorActual){
+let s = document.getElementById(id);
+if(!s) return;
+s.innerHTML = "";
+lista.forEach(function(item){
+let o = document.createElement("option");
+o.text = item; o.value = item;
+if(item === valorActual) o.selected = true;
+s.appendChild(o);
+});
 }
-function mostrar(html){
-document.getElementById("diapositiva").innerHTML = html;
-}
-// ============ SELECTORES ============
-function cambiarNivel(n){
-nivelAprendizaje = n;
-document.getElementById("nivelActualTexto").innerText = "Nivel adaptado: " + n;
-hablar("Nivel cambiado a " + n);
+function cambiarEtapa(e){
+etapaActual = e;
+let grados = GRADOS_POR_ETAPA[etapaActual] || ["1° y 2° Primaria"];
+gradoActual = grados[0];
+cambiarGrado(gradoActual);
 }
 function cambiarGrado(g){
 gradoActual = g;
-let cursos = [];
-if(MALLA[g]) cursos = MALLA[g];
-else if(MALLA_SEC[g]) cursos = MALLA_SEC[g];
-else if(MALLA_SUP[g]) cursos = MALLA_SUP[g];
-else cursos = ["Comunicación","Matemática","Inglés"];
+let cursos = CURSOS_POR_GRADO[gradoActual] || ["Comunicación"];
 cursoActual = cursos[0];
-let sel = document.getElementById("cursoSelect");
-if(sel){ sel.innerHTML = ""; cursos.forEach(c=>{ let o=document.createElement("option"); o.value=c; o.innerText=c; sel.appendChild(o); }); }
+llenarSelect("gradoSelect", GRADOS_POR_ETAPA[etapaActual] || [g], gradoActual);
+llenarSelect("cursoSelect", cursos, cursoActual);
 cambiarCurso(cursoActual);
 }
 function cambiarCurso(c){
 cursoActual = c;
-let temas = obtenerTemas(c);
+let temas = obtenerTemas(cursoActual);
 temaActual = temas[0];
-let sel = document.getElementById("temaSelect");
-if(sel){ sel.innerHTML = ""; temas.forEach(t=>{ let o=document.createElement("option"); o.value=t; o.innerText=t; sel.appendChild(o); }); }
-document.getElementById("estadoClase").innerText = "Grado: " + gradoActual + " | Curso: " + cursoActual + " | Tema: " + temaActual;
+llenarSelect("cursoSelect", CURSOS_POR_GRADO[gradoActual] || [c], cursoActual);
+llenarSelect("temaSelect", temas, temaActual);
+actualizarEstado();
 }
 function cambiarTema(t){
 temaActual = t;
-document.getElementById("estadoClase").innerText = "Grado: " + gradoActual + " | Curso: " + cursoActual + " | Tema: " + temaActual;
+actualizarEstado();
+}
+
+// ============ PARCHE NIVEL - YA NO SALE UNDEFINED ============
+function cambiarNivel(n){
+let limpio = (n || "").toLowerCase();
+if(limpio.includes("principiante") || limpio.includes("fácil") || limpio.includes("facil")) nivelAprendizaje = "principiante";
+else if(limpio.includes("básico") || limpio.includes("basico") || limpio.includes("medio")) nivelAprendizaje = "basico";
+else if(limpio.includes("intermedio")) nivelAprendizaje = "intermedio";
+else if(limpio.includes("avanzado") || limpio.includes("difícil") || limpio.includes("dificil")) nivelAprendizaje = "avanzado";
+else nivelAprendizaje = "principiante";
+let el = document.getElementById("nivelActualTexto");
+if(el) el.innerText = "Nivel adaptado: " + nivelAprendizaje;
+hablar("Nivel cambiado a " + nivelAprendizaje);
 }
 // ============ CLASE MAGISTRAL ============
-let textoActual = null;
 function iniciarClaseMagistral(){
-pasoClase = 0;
-document.getElementById("feedback").innerText = "";
-siguienteSincronizado();
+actualizarEstado();
+if(cursoActual === "Comunicación"){
+textoActual = siguienteTextoComunicacion();
+mostrar("<h3 class='font-bold'>📖 " + textoActual.titulo + "</h3><p class='mt-2'>" + textoActual.texto + "</p><p class='mt-3 font-bold text-blue-700'>❓ " + textoActual.pregunta + "</p><p class='text-sm'>Escribe tu respuesta abajo y presiona Responder.</p>");
+hablar(textoActual.texto + ". Pregunta: " + textoActual.pregunta);
+} else {
+mostrar("<h3 class='font-bold'>📚 " + temaActual + "</h3><p class='mt-2'>Hoy vamos a aprender <b>" + temaActual + "</b> de " + cursoActual + ".</p><p class='mt-2'>Ejemplo de la vida real: Si vas al mercado de Tumbes con 10 soles y compras 2 mangos a 2 soles cada uno, gastas 4 soles y te quedan 6 soles. Así se usa " + temaActual + " todos los días.</p><p class='mt-2 text-sm'>Nivel: " + nivelAprendizaje + " | Escribe tu pregunta o presiona Ejercicio Diferente.</p>");
+hablar("Vamos a aprender " + temaActual + " de " + cursoActual);
+}
+sumarXP(5);
 }
 function siguienteSincronizado(){
-pasoClase++;
-if(cursoActual === "Comunicación" && temaActual === "Comprensión lectora"){
-if(pasoClase === 1){
-textoActual = siguienteTextoComunicacion();
-mostrar("<h3 class='font-bold text-lg'>📖 " + textoActual.titulo + "</h3><p class='mt-2'>" + textoActual.texto + "</p><p class='text-xs text-slate-400 mt-2'>Lee con calma y presiona Siguiente</p>");
-hablar(textoActual.texto);
-return;
+iniciarClaseMagistral();
 }
-if(pasoClase === 2){
-mostrar("<h3 class='font-bold'>❓ Pregunta</h3><p class='mt-2'>" + textoActual.pregunta + "</p><p class='text-xs text-slate-400'>Escribe tu respuesta abajo y presiona Responder</p>");
-hablar(textoActual.pregunta);
-return;
-}
-mostrar("<h3 class='font-bold text-green-400'>🎉 ¡Clase terminada!</h3><p>Presiona Iniciar Clase para otro texto nuevo.</p>");
-sumarXP(10);
-return;
-}
-// OTROS CURSOS
-if(pasoClase === 1){
-mostrar("<h3 class='font-bold text-lg'>📚 " + cursoActual + " - " + temaActual + "</h3><p class='mt-2'>Hoy vamos a aprender <b>" + temaActual + "</b> de una forma fácil y con ejemplos de la vida real en Tumbes.</p><p class='text-xs text-slate-400 mt-2'>Presiona Siguiente para continuar</p>");
-hablar("Hoy vamos a aprender " + temaActual);
-return;
-}
-if(pasoClase === 2){
-mostrar("<h3 class='font-bold'>💡 Ejemplo</h3><p class='mt-2'>Piensa en " + temaActual + " como algo que usas todos los días. Por ejemplo, cuando vas al mercado, cuando juegas o cuando ayudas en casa, estás usando esto sin darte cuenta.</p>");
-hablar("Piensa en un ejemplo de tu vida diaria");
-return;
-}
-mostrar("<h3 class='font-bold text-green-400'>🎉 ¡Muy bien!</h3><p>Ya entendiste lo básico de " + temaActual + ". Ahora presiona Ejercicio Diferente para practicar.</p>");
-sumarXP(10);
-}
-// ============ RESPONDER + EJERCICIO + MÉTODOS ============
+
+// ============ RESPONDER INTELIGENTE - CORREGIDO ============
 function responderTextoInteligente(){
 let input = document.getElementById("respuestaInput");
-let r = input.value.toLowerCase().trim();
+let original = input.value.trim();
+let r = original.toLowerCase();
 if(!r){ document.getElementById("feedback").innerText = "Escribe primero tu respuesta 🙂"; return; }
+
+// SI PIDE TEMA NUEVO, NO ES RESPUESTA
+if(r.includes("enseñame") || r.includes("enséñame") || r.includes("explicame") || r.includes("explícame") || r.includes("quiero aprender") || r.includes("dame clase") || r.includes("que es") || r.includes("qué es") || r.includes("como se") || r.includes("cómo se")){
+temaActual = original.replace(/enseñame|enséñame|explicame|explícame|quiero aprender|dame clase/gi,"").trim();
+if(!temaActual) temaActual = original;
+actualizarEstado();
+document.getElementById("feedback").innerText = "🧠 Entendido, vamos con: " + temaActual;
+mostrar("<h3 class='font-bold'>📚 " + temaActual + "</h3><p class='mt-2'>¡Buena pregunta! <b>" + temaActual + "</b> es muy importante.</p><p class='mt-2'>Te lo explico fácil: Piensa en algo de tu vida diaria. Por ejemplo, si tienes 2 manzanas y te dan 2 más, tienes 4. Así, paso a paso, se entiende " + temaActual + ".</p><p class='text-xs mt-2'>Presiona Siguiente o Ejercicio Diferente para practicar.</p>");
+hablar("Entendido, vamos a aprender " + temaActual);
+textoActual = null;
+input.value = "";
+return;
+}
+
+// SI ES RESPUESTA AL CUENTO
 if(textoActual && textoActual.respuesta){
 if(r.includes(textoActual.respuesta) || textoActual.respuesta.includes(r)){
 document.getElementById("feedback").innerText = "✅ ¡Correcto! Muy bien, ganaste 10 XP";
@@ -236,35 +269,32 @@ document.getElementById("feedback").innerText = "Casi... vuelve a leer el texto.
 hablar("Casi, vuelve a intentarlo");
 }
 }else{
-document.getElementById("feedback").innerText = "🤖 Entendido: " + input.value + ". Sigue así, estás aprendiendo " + temaActual;
+document.getElementById("feedback").innerText = "🤖 Entendido: " + original + ". Sigue así, estás aprendiendo " + temaActual;
 hablar("Entendido, sigue así");
 sumarXP(5);
 }
 input.value = "";
 }
-let contadorEjercicio = 0;
-function darEjercicioVariado(){
-contadorEjercicio++;
-let ejercicios = [
-"✏️ Escribe 3 ejemplos de " + temaActual + " que veas en tu casa.",
-"🧩 Inventa una pregunta sobre " + temaActual + " y respóndela tú mismo.",
-"🎨 Dibuja algo que represente " + temaActual + " y explícamelo.",
-"🗣️ Explícame con tus palabras qué es " + temaActual + ".",
-"🏠 Busca en tu casa algo relacionado con " + temaActual + " y cuéntame qué es."
-];
-let e = ejercicios[contadorEjercicio % ejercicios.length];
-mostrar("<h3 class='font-bold'>🎲 Ejercicio Diferente</h3><p class='mt-2'>" + e + "</p>");
-hablar(e);
-}
+
+// ============ MÉTODOS + EJERCICIO + CEREBRO ============
 function explicarConMetodo(metodo){
-if(metodo === "visual"){
-mostrar("<h3 class='font-bold'>👁️ Método Visual</h3><p class='mt-2'>Imagina " + temaActual + " como un dibujo grande y de colores. Cierra los ojos e imagina un ejemplo. ¿Qué ves?</p>");
-}else if(metodo === "juego"){
-mostrar("<h3 class='font-bold'>🎮 Método Juego</h3><p class='mt-2'>¡Vamos a jugar! Yo digo una palabra de " + temaActual + " y tú dices otra. Empiezo yo: " + temaActual + " ¡Tu turno!</p>");
-}else{
-mostrar("<h3 class='font-bold'>🏠 Método Vida Real</h3><p class='mt-2'>En Tumbes usamos " + temaActual + " todos los días: en el mercado, en la casa y en la escuela. Dime un lugar donde tú lo usas.</p>");
+if(metodo === "visual") mostrar("<h3 class='font-bold'>👁️ Método Visual - " + temaActual + "</h3><p class='mt-2'>Imagina dibujos: 🍎🍎 + 🍎🍎 = 🍎🍎🍎🍎. Así ves " + temaActual + " con imágenes, no solo con números.</p>");
+if(metodo === "juego") mostrar("<h3 class='font-bold'>🎮 Método Juego - " + temaActual + "</h3><p class='mt-2'>¡Reto! Si respondes bien ganas 10 XP. ¿Cuánto es 3 + 4? Escribe tu respuesta abajo.</p>");
+if(metodo === "vida") mostrar("<h3 class='font-bold'>🏠 Vida Real - " + temaActual + "</h3><p class='mt-2'>En el mercado, en tu casa, en la calle, usas " + temaActual + " todos los días sin darte cuenta. Por ejemplo, al contar tu vuelto.</p>");
+hablar("Te explico " + temaActual + " con el método " + metodo);
 }
-hablar("Vamos a aprender con el método " + metodo);
+function darEjercicioVariado(){
+let ejercicios = [
+"¿Cuánto es 5 + 3? Escribe tu respuesta.",
+"¿Cuánto es 10 - 4? Escribe tu respuesta.",
+"Si tienes 3 mangos y te dan 2 más, ¿cuántos tienes?",
+"¿Cómo se escribe 'familia' en inglés?",
+"¿Cuál es la capital del Perú?"
+];
+let e = ejercicios[Math.floor(Math.random()*ejercicios.length)];
+mostrar("<h3 class='font-bold'>🎲 Ejercicio Diferente</h3><p class='mt-2 text-lg'>" + e + "</p>");
+hablar(e);
+textoActual = null;
 }
 // ============ HOLA TUTOR + PRONUNCIACIÓN + CEREBRO + DORMIR ============
 function activarHolaTutor(){
@@ -296,7 +326,7 @@ function aprenderTemaNuevoConCerebro(){
 let temas = obtenerTemas(cursoActual);
 let siguiente = temas[Math.floor(Math.random()*temas.length)];
 temaActual = siguiente;
-document.getElementById("estadoClase").innerText = "Grado: " + gradoActual + " | Curso: " + cursoActual + " | Tema: " + temaActual;
+actualizarEstado();
 mostrar("<h3 class='font-bold'>🧠 Tema Nuevo</h3><p class='mt-2'>Tu cerebro eligió un tema nuevo para ti: <b>" + siguiente + "</b>. Presiona Iniciar Clase para empezar.</p>");
 hablar("Tu nuevo tema es " + siguiente);
 }
@@ -305,8 +335,9 @@ mostrar("<p class='text-center text-2xl'>😴</p><p class='text-center mt-2'>El 
 hablar("Hasta luego, que descanses");
 try{ speechSynthesis.cancel(); }catch(e){}
 }
-// INICIO
-cambiarGrado("1° y 2° Primaria");
+
+// ============ INICIO ============
+cambiarEtapa("Primaria");
 </script>
 </body>
 </html>
