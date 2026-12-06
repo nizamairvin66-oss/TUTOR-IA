@@ -2,210 +2,135 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tutor IA - 81 Cursos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUTOR IA EN VIVO - 81 CURSOS</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#09090B;color:#FAFABC;font-family:Arial;padding:0 0 110px}
-header{position:sticky;top:0;background:#111;padding:12px;display:flex;justify-content:space-between;z-index:9}
-.container{max-width:980px;margin:auto;padding:14px}
-.yellow{background:linear-gradient(145deg,#FAC115,#EA580C);color:#111;border-radius:18px;padding:18px}
-.yellow input,.namebox input{width:100%;padding:11px;border-radius:10px;border:none;margin:7px 0;font-size:15px}
-button{border:none;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer}
-.b-orange{background:#F97316;color:#fff}.b-dark{background:#18181B;color:#FAC115}
-.namebox{background:#111;border:2px solid #FAC115;border-radius:12px;padding:12px;margin:12px 0}
-.namebox label{color:#FAC115;font-weight:800;font-size:14px}
-.panel{background:#141418;border:1px solid rgba(250,204,21,.3);border-radius:16px;padding:14px;margin-top:14px}
-.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
-.tab{background:#1C1C22;color:#fff;border:1px solid #333;border-radius:999px;padding:8px 12px}
-.tab.active{background:#FAC115;color:#111}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}
-.card{background:#1C1C22;border:1px solid #333;border-radius:12px;padding:11px;cursor:pointer}
-.card.sel{border-color:#F97316;background:rgba(249,115,22,.15)}
-.card b{font-size:14px}.card small{color:#A1A1AA}
-.block{background:#141418;border-radius:16px;padding:14px;margin-top:14px}
-.block h2{color:#FAC115;font-size:17px}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.gal img{width:100%;height:140px;object-fit:cover;border-radius:10px;display:block}
-.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
-.ex div{background:#FAC115;color:#111;border-radius:12px;padding:12px}
-.trad{background:#1E3A2F;border:1px solid #22C55E;border-radius:10px;padding:10px;margin-top:8px;color:#DCFCE7}
-.opt{text-align:left;background:#1C1C22;color:#fff;border:1px solid #444;border-radius:10px;padding:11px;width:100%;margin:5px 0}
-.opt.sel{background:rgba(250,204,21,.2);border-color:#FAC115;color:#FAC115}
-.chat{background:#000;border-radius:10px;padding:10px;max-height:200px;overflow:auto;font-size:14px}
-.float{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 20px);max-width:720px;background:#141419;border:2px solid #FAC115;border-radius:18px;padding:10px;display:flex;gap:10px;align-items:center;z-index:20}
-.mic{width:48px;height:48px;border-radius:50%;background:#FAC115;font-size:22px}
-.hidden{display:none!important}
-.fb{padding:12px;border-radius:12px;margin-top:10px}
-.fb.ok{background:rgba(34,197,94,.15);color:#BBF7D0}
-.fb.err{background:rgba(239,68,68,.15);color:#FECACA}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#09090B;color:#fff;padding:16px;padding-bottom:140px}
+.top{position:sticky;top:0;background:#09090B;padding:12px;display:flex;justify-content:space-between;color:#FACC15;font-weight:900;border-bottom:1px solid #FACC15;z-index:10}
+.yellow{background:linear-gradient(145deg,#FACC15,#EAB308);color:#111;border-radius:20px;padding:20px}
+.yellow input{width:100%;padding:12px;border-radius:12px;border:2px solid #111;margin:8px 0;font-weight:700}
+.namebox{background:#111;border:2px solid #FACC15;border-radius:14px;padding:12px;margin:12px 0}
+.namebox label{color:#FACC15;font-weight:800;font-size:14px}
+.namebox input{width:100%;padding:11px;border-radius:10px;border:none;margin:7px 0;font-size:15px}
+.btn{background:#F97316;color:#fff;border:none;padding:14px;border-radius:12px;font-weight:900;width:100%;cursor:pointer;font-size:16px}
+.btn2{background:#111;color:#FACC15;border:2px solid #FACC15;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;margin:4px}
+.btn2.active{background:#FACC15;color:#111}
+.card{background:#1C1C22;border-radius:14px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.curso{background:#26262E;border:1px solid #444;border-radius:12px;padding:10px;cursor:pointer;font-size:13px}
+.curso.sel{border-color:#F97316;background:rgba(249,115,22,.2)}
+.curso b{font-size:13px;color:#fff}.curso small{color:#A1A1AA}
+.chat{background:#141418;border:1px solid #FACC15;border-radius:16px;padding:14px;min-height:180px;margin:12px 0;max-height:260px;overflow:auto}
+.yo{color:#FACC15}.tutor{color:#fff}
+.vivo{width:80px;height:80px;border-radius:50%;border:4px solid #FACC15;background:linear-gradient(135deg,#FACC15,#F97316);font-size:35px;cursor:pointer;margin:10px auto;display:block}
+.vivo.hablando{box-shadow:0 0 30px #F97316;animation:latido 1s infinite}
+@keyframes latido{0%{transform:scale(1)}50%{transform:scale(1.1)}100%{transform:scale(1)}}
+.estado{text-align:center;color:#FACC15;font-weight:800}
+.opt{display:block;width:100%;text-align:left;background:#1C1C22;color:#fff;border:1px solid #333;padding:11px;border-radius:12px;margin:6px 0;cursor:pointer}
+.opt.sel{background:rgba(250,204,21,.2);border-color:#FACC15}
+.ex{background:#FACC15;color:#111;border-radius:14px;padding:12px;margin-top:10px}
+.trad{background:#1E3A2F;border:1px solid #22C55E;border-radius:10px;padding:10px;margin:8px 0;color:#DCFCE7}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.galeria img{width:100%;height:130px;object-fit:cover;border-radius:10px}
 </style>
 </head>
 <body>
-<header><b>🎓 TUTOR IA</b><span>⭐ <span id="xp">0</span> XP | 🔥 Racha 1</span></header>
-<main class="container">
-<section class="yellow">
-<h1 style="margin:0">🎓 Mi Tutor IA - 81 Cursos</h1>
-<p>Primaria, Secundaria, Pre Universitario y Universitario. Habla con el tutor en vivo.</p>
+<div class="top"><span>TUTOR IA 🎓 EN VIVO - 81 CURSOS</span><span>⚡ <span id="xp">0</span> XP | 🔥 1d</span></div>
+<div class="yellow">
+<h1>🎓 Tutor IA - Habla Conmigo En Vivo</h1>
+<p>Elige un curso de los 81 y dale a INICIAR. El tutor te habla, te escucha 5 segundos y razona tu respuesta.</p>
+
 <div class="namebox">
-<label>👋 1. ¿Cómo te llamas?</label>
+<label>👋 1. ¿Cómo te llamas? Cada usuario pone su nombre:</label>
 <input id="nombreInput" placeholder="Escribe tu nombre... Ej: Carlos" maxlength="20">
-<button class="b-dark" style="width:100%" onclick="guardarNombre()">✅ Guardar mi nombre</button>
-<button class="b-dark" style="width:100%;margin-top:6px" onclick="cambiarNombre()">👤 Cambiar nombre / Otro usuario</button>
+<button class="btn2" style="width:100%" onclick="guardarNombre()">✅ Guardar mi nombre</button>
+<button class="btn2" style="width:100%;margin-top:6px" onclick="cambiarNombre()">👤 Cambiar nombre / Otro usuario</button>
 <div id="bienvenida" style="margin-top:8px;font-weight:800;color:#fff">Hola, ¿cómo te llamas?</div>
 </div>
-<input id="topicInput" placeholder="Escribe un curso o tema...">
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button class="b-orange" onclick="generarDeBuscador()">Generar Clase</button>
-<button class="b-dark" onclick="iniciarConversacion()">🎤 INICIAR CLASE EN VIVO</button>
-<button class="b-dark" onclick="pausarTodo()">⏸ Pausar</button>
-</div>
-<div id="chatBox" class="chat" style="margin-top:10px"><b>Tutor:</b> Hola, pon tu nombre arriba y elige un curso. Yo te hablo, te explico, te espero 5 segundos y razonamos tu respuesta.</div>
-</section>
 
-<section class="panel">
-<h2 style="color:#FAC115;margin:0">📚 Enciclopedia - 81 Cursos</h2>
-<input id="filtro" placeholder="Filtrar curso..." style="width:100%;padding:10px;border-radius:10px;background:#0F0F13;color:#fff;border:1px solid #444;margin-top:8px" oninput="renderCatalog()">
-<div class="tabs">
-<button class="tab active" onclick="setNivel('primaria',this)">Primaria (16)</button>
-<button class="tab" onclick="setNivel('secundaria',this)">Secundaria (21)</button>
-<button class="tab" onclick="setNivel('preuniversitario',this)">Pre (18)</button>
-<button class="tab" onclick="setNivel('universitario',this)">Universitario (28)</button>
+<input id="tema" value="Competencias Digitales" placeholder="Escribe un curso o tema... Ej: Geometría, Inglés, Biología">
+<button class="btn" onclick="iniciarEnVivo()">🎙️ INICIAR CLASE EN VIVO</button>
+<div style="text-align:center;margin-top:10px">
+<button class="btn2" onclick="pausar()">⏸ Pausar</button>
+<button class="btn2" onclick="detenerTodo()">⏹ Detener</button>
+<button class="btn2" onclick="repetirClase()">🔁 Repetir Clase</button>
 </div>
-<div class="grid" id="catalogGrid"></div>
-</section>
-
-<section class="block"><h2>💬 Conversación</h2><div id="conversationLog" style="background:#0F0F13;padding:10px;border-radius:10px">Aquí aparecerán tus clases...</div></section>
-
-<div id="leccion" class="hidden">
-<article class="block"><h2>1. Introducción</h2><p id="t-intro"></p><div id="tr-intro"></div><button class="b-dark" onclick="leer('intro')">🔊 Escuchar</button></article>
-<article class="block"><h2>2. Teoría Completa + Imagen</h2><p id="t-theory"></p><div id="tr-theory"></div><div class="gal" id="gal"></div><button class="b-dark" onclick="leer('theory')">🔊 Escuchar</button></article>
-<article class="block"><h2>3. Ruta Paso a Paso</h2><ol id="t-steps" style="padding-left:20px"></ol></article>
-<article class="block"><h2>4. Ejemplos Fácil, Medio, Difícil</h2><div class="ex" id="t-examples"></div></article>
-<section class="block"><h2>5. Práctica (10 Ejercicios)</h2><span id="score">Aciertos: 0 / 10</span><div id="q-progress" style="margin:8px 0">Ejercicio 1 de 10</div><div id="q-prompt" style="font-weight:800"></div><div id="optionsList"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="b-orange" onclick="evaluar()">Evaluar Respuesta</button><button class="b-dark hidden" id="nextBtn" onclick="siguientePregunta()">Siguiente →</button></div><div id="feedbackBox" class="fb hidden"><span id="feedbackText"></span></div></section>
 </div>
-</main>
 
-<div class="float">
-<button class="mic" onclick="hablarPregunta()">🎤</button>
-<div style="flex:1;min-width:0">
-<div style="color:#FAC115;font-weight:800;font-size:13px">● Voz del Tutor IA</div>
-<div id="liveCaption" style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Busca un curso o toca el micrófono...</div>
-<div id="liveTranslation" style="font-size:13px;color:#86EFAC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
+<div style="text-align:center;margin:16px 0">
+<button id="btnMic" class="vivo" onclick="iniciarEnVivo()">🎙️</button>
+<div class="estado" id="estado">Toca el micrófono para hablar con tu tutor</div>
+<div id="escuchando" style="font-size:13px;color:#94A3B8;margin-top:6px"></div>
+<div id="liveTranslation" style="font-size:13px;color:#86EFAC;margin-top:4px"></div>
 </div>
-<button class="b-orange" onclick="repasar()">Repasar</button>
+
+<div class="chat" id="chat">
+<div><b class="tutor">🤖 Tutor:</b> Hola, pon tu nombre arriba y elige un curso. Yo te hablo, te explico, te espero 5 segundos y razonamos tu respuesta juntos.</div>
+</div>
+
+<div class="card">
+<h3 style="color:#FACC15">📚 Enciclopedia - 81 Cursos (Elige nivel):</h3>
+<div style="margin:10px 0">
+<button class="btn2 active" id="tab-primaria" onclick="setNivel('primaria')">Primaria (16)</button>
+<button class="btn2" id="tab-secundaria" onclick="setNivel('secundaria')">Secundaria (21)</button>
+<button class="btn2" id="tab-preuniversitario" onclick="setNivel('preuniversitario')">Pre (18)</button>
+<button class="btn2" id="tab-universitario" onclick="setNivel('universitario')">Universitario (26)</button>
+</div>
+<input id="filtro" placeholder="Filtrar curso... Ej: Inglés, Geometría" style="width:100%;padding:10px;border-radius:10px;background:#0F0F13;color:#fff;border:1px solid #444" oninput="renderCursos()">
+<div class="grid" id="gridCursos"></div>
+<p style="font-size:12px;color:#94A3B8;margin-top:8px">Total: 16 + 21 + 18 + 26 = 81 cursos. Toca un curso para cargar su clase.</p>
+</div>
+
+<div class="card" id="contenidoClase" style="display:none">
+<h2 style="color:#FACC15" id="tituloClase"></h2>
+<p id="t-intro" style="margin:10px 0;line-height:1.6"></p>
+<div id="tr-intro"></div>
+<h3 style="color:#FACC15">Teoría completa</h3>
+<p id="t-teoria" style="line-height:1.6;margin:8px 0"></p>
+<div id="tr-teoria"></div>
+<h3 style="color:#FACC15">Pasos</h3>
+<ol id="t-pasos" style="padding-left:20px;line-height:1.6"></ol>
+<h3 style="color:#FACC15;margin-top:10px">Ejemplos Fácil / Medio / Difícil</h3>
+<div id="t-ejemplos"></div>
+<div class="galeria" id="galeria"></div>
+<h3 style="color:#FACC15;margin-top:14px">Práctica - 10 ejercicios</h3>
+<p id="qprog"></p><h4 id="qtext" style="margin:10px 0"></h4><div id="qopts"></div>
+<button class="btn" onclick="evaluar()">Evaluar Respuesta</button>
+<button class="btn" id="btnSig" style="display:none;margin-top:8px" onclick="siguiente()">Siguiente →</button>
+<p id="feedback" style="margin-top:10px"></p>
 </div>
 <script>
 let nombreUsuario=localStorage.getItem('tutor_nombre')||"";
-let xp=0, nivelActual="primaria", cursoActual=null, nivelCurso="primaria";
-let leccionActual=null, qIndex=0, correctCount=0, selectedOption=null;
-let convActiva=false, preguntaConv=0, esperando=false, silencioTimer=null, reconocimiento=null;
-let ultimoAudio="", ultimaTraduccion="";
-
+let synth=window.speechSynthesis, rec=null, paso=0, temaActual="Competencias Digitales", nivelActual="primaria", xp=0, qIndex=0, qSel=null, aciertos=0, escuchando=false, enVivo=false;
+let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function getNombre(){return nombreUsuario||"amigo"}
-function bienvenida(){document.getElementById('bienvenida').innerText=nombreUsuario?"👋 Hola "+nombreUsuario+", ¿qué quieres aprender hoy?":"👋 Hola, ¿cómo te llamas? Pon tu nombre arriba";if(nombreUsuario)document.getElementById('nombreInput').value=nombreUsuario}
-bienvenida();
-function guardarNombre(){let v=document.getElementById('nombreInput').value.trim();if(!v){alert("Escribe tu nombre primero");return}nombreUsuario=v;localStorage.setItem('tutor_nombre',v);bienvenida();addChat("Perfecto "+v+", ya te guardé. Elige tu curso y dale INICIAR CLASE EN VIVO.");hablar("Perfecto "+v+", ya te guardé. Ahora elige tu curso.","",false)}
-function cambiarNombre(){localStorage.removeItem('tutor_nombre');nombreUsuario="";document.getElementById('nombreInput').value="";bienvenida();addChat("Listo, borré el nombre. El siguiente usuario puede poner el suyo.")}
-function addChat(t){let c=document.getElementById('chatBox');c.innerHTML+="<br><b>Tutor:</b> "+t;c.scrollTop=c.scrollHeight}
-function addLog(t){document.getElementById('conversationLog').innerHTML+="<br>"+t}
-
+function bienvenida(){let b=document.getElementById('bienvenida');if(b)b.innerText=nombreUsuario?"👋 Hola "+nombreUsuario+", ¿qué quieres aprender hoy?":"👋 Hola, ¿cómo te llamas? Pon tu nombre arriba";if(nombreUsuario)document.getElementById('nombreInput').value=nombreUsuario}bienvenida();
+function guardarNombre(){let v=document.getElementById('nombreInput').value.trim();if(!v){alert("Escribe tu nombre primero");return}nombreUsuario=v;localStorage.setItem('tutor_nombre',v);bienvenida();addChat('tutor',"Perfecto "+v+", ya te guardé. Elige tu curso y dale INICIAR CLASE EN VIVO.");hablar("Perfecto "+v+", ya te guardé. Ahora elige tu curso.",false);}
+function cambiarNombre(){localStorage.removeItem('tutor_nombre');nombreUsuario="";document.getElementById('nombreInput').value="";bienvenida();addChat('tutor',"Listo, borré el nombre. El siguiente usuario puede poner el suyo.");}
+function esIngles(){let t=(temaActual||"").toLowerCase();return t.includes("inglés")||t.includes("ingles")||t.includes("english")}
+function debeTraducir(){return nivelActual==="primaria"||nivelActual==="secundaria"}
 // FORMATO: Nombre|Area|Enfoque
 const DATA={
-primaria:[
-"Matemática Básica y Operaciones|Aritmética|Suma, resta, multiplicación, división, fracciones y problemas cotidianos.",
-"Geometría Básica y Medición|Geometría|Perímetro, área, ángulos, figuras planas y unidades de longitud.",
-"Comunicación y Comprensión Lectora|Lenguaje|Idea principal, ortografía, gramática básica, redacción y lectura crítica.",
-"Ciencia y Ambiente (Seres Vivos)|Ciencias Naturales|Ecosistemas, plantas, animales, cuerpo humano y cuidado ambiental.",
-"Personal Social y Ciudadanía|Ciencias Sociales|Convivencia, normas, historia local, mapas y responsabilidades cívicas.",
-"Inglés Básico Escolar|Idiomas|Saludos, colores, números, familia, objetos y frases cortas. Hello, colors, numbers, family.",
-"Arte y Cultura Escolar|Expresión Artística|Dibujo, pintura, música, teatro y apreciación cultural.",
-"Educación Física y Salud|Motricidad|Coordinación, hábitos saludables, juego limpio y movimiento.",
-"Razonamiento Lógico Infantil|Pensamiento Lógico|Secuencias, patrones, clasificación y juegos de lógica.",
-"Computación Básica Escolar|Tecnología|Uso responsable de dispositivos, teclado, archivos e internet seguro.",
-"Lectura y Escritura Inicial|Alfabetización|Sílabas, fonemas, formación de palabras y primeras oraciones.",
-"Números y Conteo Hasta el Millón|Aritmética|Valor posicional, orden numérico, comparación y estimación.",
-"Fracciones y Decimales Básicos|Aritmética|Partes de un todo, fracciones equivalentes y sumas/restas decimales.",
-"El Cuerpo Humano y Hábitos Saludables|Ciencias Naturales|Sentidos, higiene, alimentación equilibrada y cuidado diario.",
-"Mi Comunidad, Regiones y Tradiciones|Ciencias Sociales|Costumbres locales, medios de transporte, servicios y patrimonio.",
-"Competencias Digitales Básicas|Tecnología|Contraseña segura, no compartir datos, buscar y crear en Canva y Word."
-],
-secundaria:[
-"Álgebra y Ecuaciones|Álgebra|Expresiones algebraicas, productos notables, factorización y ecuaciones.",
-"Geometría y Trigonometría|Geometría|Triángulos, circunferencias, áreas, razones trigonométricas.",
-"Aritmética y Estadística|Matemática|Razones y proporciones, porcentajes, conjuntos, tablas y promedios.",
-"Comunicación, Redacción y Literatura|Humanidades|Cohesión textual, redacción, figuras literarias, análisis y argumentación.",
-"Biología y Anatomía|Ciencias de la Vida|Célula, genética básica, sistemas del cuerpo humano y nutrición.",
-"Física (Mecánica y Energía)|Física|Movimiento, fuerzas, leyes de Newton, trabajo y energía.",
-"Química General|Química|Átomo, tabla periódica, enlaces químicos, reacciones y balanceo.",
-"Historia y Geografía|Ciencias Sociales|Procesos históricos, cartografía, recursos naturales y territorio.",
-"Educación Cívica y Economía|Ciudadanía|Instituciones, derechos, mercado, ahorro y consumo responsable.",
-"Inglés Intermedio Escolar|Idiomas|Tiempos verbales, vocabulario académico, comprensión auditiva. Present perfect, past simple.",
-"Trigonometría|Matemática|Ángulos trigonométricos, razones, identidades y resolución de triángulos.",
-"Educación para el Trabajo|Emprendimiento|Proyectos, presupuestos, herramientas digitales y diseño básico.",
-"Arte y Cultura Secundaria|Historia del Arte|Historia del arte, lenguajes visuales, música y expresión escénica.",
-"Educación Física Secundaria|Deporte|Acondicionamiento, reglas deportivas, postura y salud integral.",
-"Computación e Informática|Tecnología|Ofimática, lógica computacional, algoritmos básicos y seguridad digital.",
-"Geometría Plana y del Espacio|Geometría|Polígonos, áreas sombreadas, prismas, cilindros y volumen.",
-"Estadística y Probabilidad Escolar|Estadística|Frecuencias, gráficos, media, mediana, moda y azar.",
-"Literatura Universal y Peruana|Literatura|Géneros literarios, movimientos, autores y análisis.",
-"Química Inorgánica y Reacciones|Química|Óxidos, ácidos, sales, nomenclatura y balanceo.",
-"Educación Financiera Escolar|Economía Personal|Presupuesto personal, ahorro, metas, precios y consumo informado.",
-"Robótica y Pensamiento Computacional|Tecnología|Sensores, lógica condicional, diagramas de flujo y automatización."
-],
-preuniversitario:[
-"Razonamiento Matemático|Aptitud Académica|Planteo de ecuaciones, sucesiones, conteo, lógica numérica y análisis.",
-"Razonamiento Verbal|Aptitud Académica|Comprensión lectora inferencial, analogías, conectores y coherencia.",
-"Álgebra Pre Universitaria|Álgebra|Funciones, desigualdades, logaritmos, matrices, polinomios y sucesiones.",
-"Geometría y Trigonometría Pre|Geometría|Geometría analítica, sólidos, identidades y triángulos.",
-"Física Pre Universitaria|Física|Cinemática, dinámica, estática, electrostática y ondas.",
-"Química Pre Universitaria|Química|Estequiometría, gases, soluciones, termoquímica y química orgánica.",
-"Biología y Anatomía Pre|Biología|Bioquímica, metabolismo celular, división celular, genética y fisiología.",
-"Historia del Perú y Universal|Historia|Culturas andinas, virreinato, república y procesos mundiales.",
-"Geografía y Economía Pre|Geografía|Geomorfología, climatología, macroeconomía, inflación y comercio.",
-"Filosofía y Lógica|Filosofía|Lógica proposicional, falacias, epistemología, ética y corrientes filosóficas.",
-"Aritmética Pre Universitaria|Aritmética|Teoría de números, divisibilidad, MCD/MCM, razones y estadística.",
-"Lenguaje y Literatura Pre|Comunicación|Gramática normativa, sintaxis, semántica y literatura.",
-"Cívica Pre Universitaria|Formación Ciudadana|Constitución, derechos humanos, poder del Estado y ciudadanía.",
-"Psicología Pre Universitaria|Ciencias Sociales|Procesos cognitivos, afectivos, desarrollo humano y aprendizaje.",
-"Trigonometría Pre Universitaria|Trigonometría|Sistemas angulares, razones, identidades y triángulos oblicuángulos.",
-"Geometría Analítica y Sólidos Pre|Geometría|Recta, circunferencia, parábola, vectores, prismas y pirámides.",
-"Anatomía y Fisiología Pre Universitaria|Biología|Sistemas nervioso, endocrino, digestivo, circulatorio y excretor.",
-"Economía Política y Microeconomía Pre|Economía|Oferta y demanda, elasticidad, mercado y comercio exterior."
-],
-universitario:[
-"Cálculo Diferencial e Integral|Matemática Superior|Límites, derivadas, integrales, series y aplicaciones.",
-"Álgebra Lineal y Ecuaciones Diferenciales|Matemática Superior|Espacios vectoriales, valores propios y EDOs.",
-"Estadística y Probabilidad Aplicada|Ciencia de Datos|Probabilidad, distribuciones, inferencia, hipótesis y regresión.",
-"Física Universitaria y Termodinámica|Física|Leyes de Newton, electromagnetismo, calor y entropía.",
-"Programación, Estructuras de Datos y Algoritmos|Computación|Complejidad, árboles, grafos, recursión y eficiencia.",
-"Ingeniería de Software y Sistemas|Ingeniería|Arquitectura, bases de datos, diseño modular y ciclo de vida.",
-"Ingeniería Civil y Estática|Ingeniería|Equilibrio, diagramas de fuerzas, resistencia y estructuras.",
-"Fisiología y Ciencias de la Salud|Medicina|Homeostasis, sistemas cardiovascular, respiratorio y nervioso.",
-"Microeconomía, Finanzas y Gestión|Economía|Optimización, equilibrio, flujos de caja y estrategia.",
-"Derecho y Teoría General del Proceso|Ciencias Jurídicas|Fuentes del derecho, debido proceso y argumentación.",
-"Seguridad Informática|Ciberseguridad|Protocolos, criptografía, control de acceso y defensa.",
-"Inteligencia Artificial y Ciencia de Datos|IA y Datos|Aprendizaje supervisado, redes neuronales, evaluación y ética.",
-"Química Orgánica e Inorgánica|Química|Estructura molecular, enlaces, reacciones y síntesis.",
-"Bases de Datos y Arquitectura de Software|Ingeniería|Modelo relacional, SQL, normalización, APIs y patrones.",
-"Contabilidad General y Finanzas Corporativas|Contabilidad|Partida doble, estados financieros, costos y proyectos.",
-"Administración Estratégica y Marketing|Gestión|Planeamiento, procesos administrativos y propuesta de valor.",
-"Anatomía Humana y Farmacología|Ciencias de la Salud|Sistemas anatómicos, mecanismos de acción y posología.",
-"Investigación de Operaciones y Optimización|Ingeniería Industrial|Programación lineal, redes, colas e inventarios.",
-"Electrónica y Circuitos Eléctricos|Ingeniería Electrónica|Leyes de Kirchhoff, corriente alterna y semiconductores.",
-"Cálculo Vectorial y Multivariable|Matemática Superior|Derivadas parciales, gradiente, integrales múltiples y campos.",
-"Matemática Discreta y Lógica Computacional|Ciencias de la Computación|Lógica, conjuntos, combinatoria, grafos y autómatas.",
-"Redes de Computadoras y Comunicaciones|Redes|Modelo OSI/TCP-IP, enrutamiento, DNS y seguridad.",
-"Sistemas Operativos y Arquitectura de Computadoras|Sistemas|Procesos, hilos, memoria virtual y CPU.",
-"Gestión de Proyectos y Metodologías Ágiles|Gestión|Alcance, cronograma, riesgos, Scrum y Kanban.",
-"Derecho Constitucional y Administrativo|Ciencias Jurídicas|Constitución, derechos fundamentales y control normativo.",
-"Inglés Universitario Avanzado|Idiomas|Academic writing, debate, presentation, advanced listening. No Spanish translation in this level."
-]
+primaria:["Matemática Básica|Aritmética|Suma, resta, multiplicación, división y problemas cotidianos.","Geometría Básica|Geometría|Perímetro, área, ángulos y figuras planas.","Comunicación|Lenguaje|Idea principal, ortografía, redacción y lectura crítica.","Ciencia y Ambiente|Ciencias|Ecosistemas, plantas, animales y cuidado ambiental.","Personal Social|Sociales|Convivencia, normas, historia local y mapas.","Inglés Básico Escolar|Idiomas|Saludos, colores, números, familia. Hello, colors, numbers, family.","Arte y Cultura|Arte|Dibujo, pintura, música y teatro.","Educación Física|Motricidad|Coordinación, hábitos saludables y juego limpio.","Razonamiento Lógico| Lógica|Secuencias, patrones y juegos de lógica.","Computación Básica|Tecnología|Teclado, archivos e internet seguro.","Lectura y Escritura|Alfabetización|Sílabas, fonemas y primeras oraciones.","Números y Conteo|Aritmética|Valor posicional y comparación hasta el millón.","Fracciones y Decimales|Aritmética|Partes de un todo y fracciones equivalentes.","Cuerpo Humano|Ciencias|Sentidos, higiene y alimentación.","Mi Comunidad|Sociales|Costumbres, transporte y patrimonio.","Competencias Digitales|Tecnología|Contraseña segura, buscar y crear en Canva y Word."],
+secundaria:["Álgebra y Ecuaciones|Álgebra|Productos notables, factorización y ecuaciones.","Geometría y Trigonometría|Geometría|Triángulos, áreas y razones trigonométricas.","Aritmética y Estadística|Matemática|Razones, porcentajes y promedios.","Comunicación y Literatura|Humanidades|Redacción, figuras literarias y argumentación.","Biología y Anatomía|Vida|Célula, genética y sistemas del cuerpo.","Física|Física|Movimiento, fuerzas, Newton y energía.","Química General|Química|Átomo, tabla periódica y reacciones.","Historia y Geografía|Sociales|Procesos históricos y cartografía.","Educación Cívica y Economía|Ciudadanía|Derechos, mercado y ahorro.","Inglés Intermedio Escolar|Idiomas|Tiempos verbales y speaking. Present perfect, past simple.","Trigonometría|Matemática|Ángulos, identidades y triángulos.","Educación para el Trabajo|Emprendimiento|Proyectos y presupuestos.","Arte y Cultura Secundaria|Arte|Historia del arte y expresión.","Educación Física Secundaria|Deporte|Acondicionamiento y reglas deportivas.","Computación e Informática|Tecnología|Ofimática y algoritmos básicos.","Geometría Plana y del Espacio|Geometría|Polígonos, prismas y volumen.","Estadística y Probabilidad|Estadística|Media, mediana, moda y azar.","Literatura Universal y Peruana|Literatura|Géneros y autores.","Química Inorgánica|Química|Óxidos, ácidos y balanceo.","Educación Financiera|Economía|Presupuesto y ahorro.","Robótica|Tecnología|Sensores y lógica condicional."],
+preuniversitario:["Razonamiento Matemático|Aptitud|Planteo de ecuaciones y sucesiones.","Razonamiento Verbal|Aptitud|Comprensión inferencial y analogías.","Álgebra Pre|Álgebra|Funciones, logaritmos y matrices.","Geometría y Trigonometría Pre|Geometría|Geometría analítica y sólidos.","Física Pre|Física|Cinemática, dinámica y ondas.","Química Pre|Química|Estequiometría y equilibrio.","Biología y Anatomía Pre|Biología|Metabolismo y genética.","Historia del Perú|Historia|Culturas andinas y república.","Geografía y Economía Pre|Geografía|Clima y macroeconomía.","Filosofía y Lógica|Filosofía|Lógica proposicional y ética.","Aritmética Pre|Aritmética|Divisibilidad, MCD y MCM.","Lenguaje y Literatura Pre|Comunicación|Gramática y sintaxis.","Cívica Pre|Ciudadanía|Constitución y derechos.","Psicología Pre|Sociales|Procesos cognitivos y aprendizaje.","Trigonometría Pre|Trigonometría|Identidades y triángulos.","Geometría Analítica Pre|Geometría|Recta, parábola y vectores.","Anatomía Pre|Biología|Sistemas nervioso y digestivo.","Economía Pre|Economía|Oferta, demanda y mercado."],
+universitario:["Cálculo Diferencial e Integral|Matemática|Límites, derivadas e integrales.","Álgebra Lineal|Matemática|Vectores y valores propios.","Estadística Aplicada|Datos|Probabilidad e inferencia.","Física Universitaria|Física|Newton, electromagnetismo y calor.","Programación|Computación|Árboles, grafos y recursión.","Ingeniería de Software|Ingeniería|Arquitectura y bases de datos.","Ingeniería Civil|Ingeniería|Equilibrio y estructuras.","Fisiología|Medicina|Homeostasis y sistemas.","Microeconomía y Finanzas|Economía|Optimización y flujos de caja.","Derecho Procesal|Jurídicas|Debido proceso y argumentación.","Seguridad Informática|Ciberseguridad|Criptografía y defensa.","Inteligencia Artificial|IA|Aprendizaje y redes neuronales.","Química Orgánica|Química|Estructura y reacciones.","Bases de Datos|Ingeniería|SQL y normalización.","Contabilidad y Finanzas|Contabilidad|Partida doble y estados financieros.","Administración y Marketing|Gestión|Planeamiento y propuesta de valor.","Anatomía y Farmacología|Salud|Sistemas y posología.","Investigación de Operaciones|Industrial|Programación lineal y colas.","Electrónica|Ingeniería|Kirchhoff y semiconductores.","Cálculo Vectorial|Matemática|Gradiente e integrales múltiples.","Matemática Discreta|Computación|Lógica, conjuntos y grafos.","Redes de Computadoras|Redes|OSI, TCP-IP y DNS.","Sistemas Operativos|Sistemas|Procesos y memoria virtual.","Gestión de Proyectos|Gestión|Scrum y Kanban.","Derecho Constitucional|Jurídicas|Constitución y derechos.","Inglés Universitario Avanzado|Idiomas|Academic writing, debate, advanced listening. No Spanish translation."]
 };
 function parse(c){let p=c.split("|");return{name:p[0],area:p[1],focus:p[2]}}
-function setNivel(n,el){nivelActual=n;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');renderCatalog()}
-function renderCatalog(){let f=(document.getElementById('filtro').value||"").toLowerCase();let list=DATA[nivelActual].map(parse).filter(c=>!f||c.name.toLowerCase().includes(f)||c.area.toLowerCase().includes(f));document.getElementById('catalogGrid').innerHTML=list.map(c=>`<div class="card ${cursoActual===c.name?'sel':''}" onclick="elegirCurso('${c.name.replace(/'/g,"")}','${nivelActual}')"><div style="color:#FAC115;font-size:11px;text-transform:uppercase">${c.area}</div><b>${c.name}</b><br><small>${c.focus}</small></div>`).join('')||"<p>No hay resultados</p>"}
-function elegirCurso(nombre,nivel){cursoActual=nombre;nivelCurso=nivel;generarClase(nombre,nivel);renderCatalog()}
+function setNivel(n){nivelActual=n;document.querySelectorAll('.card .btn2').forEach(b=>b.classList.remove('active'));let el=document.getElementById('tab-'+n);if(el)el.classList.add('active');renderCursos()}
+function renderCursos(){let f=(document.getElementById('filtro').value||"").toLowerCase();let list=DATA[nivelActual].map(parse).filter(c=>!f||c.name.toLowerCase().includes(f));document.getElementById('gridCursos').innerHTML=list.map(c=>`<div class="curso ${temaActual===c.name?'sel':''}" onclick="elegirCurso('${c.name.replace(/'/g,"")}')"><b>${c.name}</b><br><small>${c.area} - ${c.focus}</small></div>`).join('')||"<p>No hay resultados</p>"}
+function elegirCurso(n){temaActual=n;document.getElementById('tema').value=n;iniciarEnVivo();renderCursos()}
 function buscarCurso(q){q=(q||"").toLowerCase().trim();for(let niv in DATA){for(let c of DATA[niv]){let p=parse(c);if(p.name.toLowerCase().includes(q))return{curso:p,nivel:niv}}}return null}
-function esIngles(){return cursoActual&&(cursoActual.toLowerCase().includes("inglés")||cursoActual.toLowerCase().includes("ingles")||cursoActual.toLowerCase().includes("english"))}
-function debeTraducir(){return nivelCurso==="primaria"||nivelCurso==="secundaria"}
-function generarDeBuscador(){let q=document.getElementById('topicInput').value.trim();if(!q){alert("Escribe un curso");return}let b=buscarCurso(q);if(b){elegirCurso(b.curso.name,b.nivel)}else{cursoActual=q;nivelCurso=nivelActual;generarClase(q,nivelActual)}}
+function contenido(nombre){
+let n=nombre.toLowerCase();
+if(n.includes('competencias'))return{intro:"Bienvenido a Competencias Digitales. Hoy aprenderás a buscar, crear, protegerte y usar la IA con responsabilidad.",teoria:"5 áreas: 1) Información: verificar noticias falsas. 2) Comunicación: WhatsApp y correo con respeto. 3) Creación: Word, Canva, Excel. 4) Seguridad: contraseña fuerte, no compartir ubicación, verificación en dos pasos. 5) Resolución: usar la IA para aprender, no para copiar.",pasos:["Identifica qué necesitas: buscar, crear o proteger.","Busca en fuentes confiables.","Verifica quién lo publicó.","Crea tu trabajo con tus palabras.","Protege tu cuenta."],ejemplos:[{t:"FÁCIL",x:"Contraseña segura: MiPerro_Tobi2026! Tiene mayúscula, número y símbolo. Nunca 123456."},{t:"MEDIO",x:"Te llega: Gana 500 soles gratis, dame tu DNI. Es estafa. No entras, lo reportas y borras."},{t:"DIFÍCIL",x:"Presupuesto en Excel: usas IA para aprender =SUMA, tú la escribes, verificas y haces gráfico."}],imgs:[["https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600","Aprender con tecnología"],["https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600","Seguridad digital"]],quiz:[{q:"¿Qué es una contraseña segura?",o:["123456","MiPerro_Tobi2026!","Tu nombre","111111"],c:1},{q:"Premio falso que pide DNI, ¿qué haces?",o:["Lo envío","No lo envío, lo reporto y borro","Lo paso a todos","Entro al link"],c:1},{q:"¿Para qué verificar una noticia?",o:["Perder tiempo","No compartir noticias falsas","Aburrirse","Para nada"],c:1},{q:"¿Buen uso de la IA?",o:["Copiar todo","Aprender, verificar y hacer tu trabajo","Hacer trampa","No usarla"],c:1},{q:"¿Qué es ciudadanía digital?",o:["Publicar lo que sea","Comportarte con respeto en internet","No usar internet","Hackear"],c:1},{q:"¿Antes de publicar una foto?",o:["Publicar sin pensar","Pensar si me afecta a mí o a otros","Publicar todo","Borrar internet"],c:1},{q:"En Excel para sumar se usa?",o:["=SUMA","=RESTA","=TEXTO","=FOTO"],c:0},{q:"¿Qué es phishing?",o:["Pescar peces","Engaño para robar tu contraseña","Un juego","Una red social"],c:1},{q:"¿Qué debes activar?",o:["Verificación en dos pasos","Modo avión","Borrar cuenta","Nada"],c:0},{q:"¿Dónde buscas info confiable?",o:["Primer TikTok","Fuentes oficiales y libros","Cualquier meme","Solo WhatsApp"],c:1}]};
+}
+if(n.includes('geometr'))return{intro:"Bienvenido a Geometría. Hoy aprenderás punto, línea, ángulo, cuadrado, rectángulo y triángulo con ejemplos de tu casa.",teoria:"Punto no tiene tamaño. Ángulo se mide en grados. Perímetro es sumar todos los lados, dar la vuelta. Área es lo que cabe dentro. Cuadrado: lado por lado. Rectángulo: base por altura. Triángulo: base por altura entre 2.",pasos:["Identifica la figura.","Anota los datos.","Elige fórmula: perímetro sumar, área multiplicar.","Resuelve paso a paso.","Verifica."],ejemplos:[{t:"FÁCIL",x:"Cuadrado lado 5 cm. Perímetro = 5+5+5+5 = 20 cm."},{t:"MEDIO",x:"Rectángulo base 8 altura 4. Área = 8 x 4 = 32."},{t:"DIFÍCIL",x:"Tu cuarto 4m por 3m. Área = 12 m2. Necesitas 12 baldosas."}],imgs:[["https://images.unsplash.com/photo-1596496181848-3091d4878b24?w=600","Figuras"],["https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600","Matemática real"]],quiz:[{q:"¿Lados de un triángulo?",o:["4","3","5","6"],c:1},{q:"Perímetro cuadrado lado 5",o:["10","20","25","15"],c:1},{q:"Área rectángulo 8x4",o:["12","32","20","16"],c:1},{q:"¿Ángulo se mide en?",o:["Metros","Grados","Kilos","Litros"],c:1},{q:"Área cuadrado lado 6",o:["24","36","12","18"],c:1},{q:"Perímetro es",o:["Suma de lados","Multiplicar todo","Dividir","Restar"],c:0},{q:"Triángulo base 10 altura 6, área?",o:["60","30","16","40"],c:1},{q:"¿Cuántos lados iguales tiene un cuadrado?",o:["2","4","3","1"],c:1},{q:"Unidad de longitud",o:["Kilo","Metro","Litro","Hora"],c:1},{q:"Rectángulo 4x3, área",o:["7","12","14","9"],c:1}]};
+}
+if(esIngles()){
+let isBasico=nivelActual==="primaria"||nivelActual==="secundaria";
+return{introEN:"Hello "+getNombre()+", welcome to English class. Today we will practice speaking, listening and pronunciation. Repeat after me: Hello, my name is "+getNombre()+".",introES:"Hola "+getNombre()+", bienvenido a tu clase de Inglés. Hoy practicaremos speaking, listening y pronunciación. Repite: Hello, my name is "+getNombre()+".",teoriaEN:"Complete English theory: Greetings, vocabulary, present simple, pronunciation. Practice: Listen, repeat slowly, then fast. Example: I go to school every day.",teoriaES:"Teoría completa de Inglés: Saludos, vocabulario, presente simple y pronunciación. Practica: Escucha, repite lento, luego rápido. Ejemplo: I go to school every day.",pasos:["Listen and repeat.","Say it slowly.","Say it fast.","Complete the sentence.","Speak 3 sentences about your day."],ejemplos:[{t:"EASY / FÁCIL",x:"Say: Hello, my name is "+getNombre()+". What is your name?"},{t:"MEDIUM / MEDIO",x:"Complete: I ___ (go) to school every day. Answer: I go to school every day."},{t:"HARD / DIFÍCIL",x:"Tell me 3 sentences about your day in English. Example: I wake up at 6. I go to school. I study English."}],imgs:[["https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=600","Learning English"],["https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600","Speaking practice"]],quiz:Array.from({length:10},(_,i)=>({q:"Question "+(i+1)+": How do you say: Yo tengo "+(5+i)+" años?",o:["I am "+(5+i)+" years old.","I have "+(5+i)+" years old.","I is "+(5+i)+" years old."],c:0})),isEng:true,traducir:isBasico};
+}
+return{intro:`Bienvenido a ${nombre}. Hoy vamos a aprender desde cero, paso a paso, con teoría, ejemplos y preguntas en vivo.`,teoria:`Para dominar ${nombre}, primero entendemos qué es, para qué sirve y dónde lo usamos en la vida real. Luego sus conceptos clave. Después lo aplicamos paso a paso. Lo importante no es memorizar, es entender. Repite: primero entiendo, luego aplico, luego verifico.`,pasos:[`Lee bien qué te piden de ${nombre}.`,`Identifica datos y regla.`,`Aplica paso a paso.`,`Verifica: ¿tiene sentido?`,`Practica con otro ejemplo.`],ejemplos:[{t:"FÁCIL",x:`Aplicamos regla básica de ${nombre} con ejemplo simple.`},{t:"MEDIO",x:`Combinamos dos pasos de ${nombre} con verificación.`},{t:"DIFÍCIL",x:`Caso completo de ${nombre}, revisamos y cerramos con lógica.`}],imgs:[["https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600",`Aprendiendo ${nombre}`],["https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600","Estudio y práctica"]],quiz:Array.from({length:10},(_,i)=>({q:`Pregunta ${i+1} de ${nombre}: ¿Mejor forma de aprender?`,o:["Memorizar sin entender","Entender, practicar y verificar","Copiar sin leer","No practicar"],c:1}))};
+}
