@@ -3,220 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tutor IA - Enciclopedia Educativa</title>
+<title>TUTOR IA - ENCICLOPEDIA VIVA</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-body{background:#090D16;color:white;font-family:Arial}
-.mic-activo{animation:pulse 1s infinite}
-@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+body{background:#0b0b1e;color:white;font-family:sans-serif}
+select,input{background:#1a1a33;border:1px solid #333;padding:10px;border-radius:10px;width:100%}
+.btn-grad{background:linear-gradient(90deg,#ff2d92,#7c3aed)}
+.escuchando{animation:pulso 1s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,45,146,.6)}100%{box-shadow:0 0 0 15px rgba(255,45,146,0)}}
 </style>
 </head>
-<body>
-<header class="sticky top-0 bg-slate-900/90 p-3 flex justify-between items-center">
-<div><b class="text-lg">Tutor IA</b> <span class="bg-yellow-400 text-slate-900 px-2 rounded text-xs">200 Cursos</span><p class="text-xs text-slate-400">Enciclopedia Educativa - Di Hola Tutor para activar</p></div>
-<button onclick="toggleModoHolaTutor()" class="bg-emerald-500 px-3 py-2 rounded text-sm font-bold">🎤 Hola Tutor</button>
-</header>
-<main class="max-w-7xl mx-auto p-3 grid lg:grid-cols-12 gap-4">
-<aside class="lg:col-span-4 flex flex-col gap-4">
-<section class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-<p class="text-xs font-bold text-yellow-400">CABINA DE VOZ EN VIVO</p>
-<div id="ondasVoz" class="hidden text-center text-emerald-400">●●● HABLANDO...</div>
-<div class="bg-slate-950 p-3 rounded mt-2 text-center">
-<p class="text-xs">Comando <b>"Hola Tutor"</b> - Toca activar para despertar por voz</p>
-<button onclick="toggleModoHolaTutor()" class="bg-emerald-500 px-4 py-2 rounded mt-2 font-bold">Activar</button>
+<body class="p-3 max-w-md mx-auto">
+<div class="flex justify-between items-center">
+  <h1 class="font-bold">🚀 TUTOR IA - ENCICLOPEDIA VIVA</h1>
+  <span id="xpBadge" class="bg-yellow-400 text-black px-2 rounded font-bold">0 puntos</span>
 </div>
-<div class="mt-3">
-<input id="nombreInput" placeholder="¿Cómo te llamas?" class="w-full p-3 rounded bg-slate-800 border border-slate-700">
-<button onclick="guardarNombre()" class="w-full bg-slate-700 py-2 rounded mt-2">Guardar mi nombre</button>
-<div id="bienvenida" class="mt-2 font-bold text-yellow-400 text-center">Hola, ¿cómo te llamas?</div>
+<div id="estadoMicro" class="text-xs mt-1 text-red-400">🎤 Toca "Activar Hola Tutor" para permitir el micrófono</div>
+<button onclick="activarHolaTutor()" id="btnHolaTutor" class="btn-grad w-full py-3 rounded-xl mt-2 font-bold">🎤 ACTIVAR HOLA TUTOR - Siempre escuchando</button>
+<div class="bg-[#15152e] p-3 rounded-xl mt-3">
+  <h2 class="text-teal-300 font-bold">Enciclopedia Curricular</h2>
+  <label class="text-xs">1. NIVEL EDUCATIVO</label>
+  <select id="nivelSel" onchange="cambiarNivel()">
+    <option>Educación Primaria</option>
+    <option>Educación Secundaria</option>
+    <option>Educación Superior Técnica</option>
+    <option>Escuela Superior Universitaria</option>
+  </select>
+  <label class="text-xs">2. GRADO / CICLO / BLOQUE</label>
+  <select id="gradoSel"></select>
+  <label class="text-xs">3. ÁREA / CURSO CURRICULAR</label>
+  <select id="cursoSel"><option>Comunicación</option><option>Matemática</option><option>Ciencia y Tecnología</option><option>Personal Social</option></select>
+  <label class="text-xs">4. TEMA COMPLETO DEL SÍLABO</label>
+  <select id="temaSel"><option>Comprensión de Textos Narrativos y Oraciones</option></select>
+  <button onclick="iniciarClaseMagistral()" class="btn-grad w-full py-3 rounded-xl mt-3 font-bold">▶ Iniciar Clase Magistral Automática</button>
+  <p class="text-[11px] text-slate-400 mt-1">Di "Hola Tutor" para hablar. Si te quedas callado 20 segundos, me duermo solo. Para despertarme di otra vez "Hola Tutor".</p>
 </div>
-<div class="mt-3">
-<label class="text-xs font-bold">Curso o Carrera en Pizarra</label>
-<select id="carrera" onchange="alCambiarSelectorCarrera()" class="w-full p-3 rounded bg-slate-800"></select>
+<div class="bg-[#15152e] p-3 rounded-xl mt-3">
+  <div class="flex gap-2">
+    <button onclick="anterior()" class="bg-slate-700 px-3 py-1 rounded">◀ Anterior</button>
+    <button onclick="togglePausa()" id="btnPausa" class="bg-slate-700 px-3 py-1 rounded">⏸ Pausar Auto-avance</button>
+    <button onclick="siguiente()" class="bg-slate-700 px-3 py-1 rounded">Siguiente ▶</button>
+  </div>
+  <div id="diapositiva" class="mt-3"></div>
+  <div class="text-xs mt-2" id="estadoClase">Diapositiva 1 de 2 • Di "Hola Tutor" para hablar</div>
 </div>
-<div class="mt-3 text-center">
-<button onclick="iniciarEnVivo()" class="w-full py-3 bg-yellow-400 text-slate-900 font-extrabold rounded">INICIAR CLASE EN VIVO</button>
-<div class="grid grid-cols-3 gap-2 mt-2">
-<button onclick="pausar()" class="bg-slate-800 py-2 rounded">Pausar</button>
-<button onclick="detenerTodo()" class="bg-slate-800 py-2 rounded">Detener</button>
-<button onclick="repetirClase()" class="bg-slate-800 py-2 rounded">Repetir</button>
+
+<div class="bg-[#15152e] p-3 rounded-xl mt-3">
+  <div class="flex gap-2">
+    <input id="respuestaInput" placeholder="Escribe o di tu respuesta...">
+    <button onclick="responderTexto()" class="btn-grad px-3 rounded">Responder / Preguntar</button>
+  </div>
+  <div id="feedback" class="text-xs mt-2 text-yellow-300">🎯 Reto final: En la lectura del perro guardián Toby, ¿dónde duerme?</div>
+  <button onclick="activarHolaTutor()" class="w-full mt-2 bg-slate-700 py-2 rounded">🎙️ Si no funciona el micro, toca aquí para pedir permiso de nuevo</button>
+  <button onclick="irAReposoManual()" class="w-full mt-2 bg-slate-800 py-2 rounded">💤 Dormir Tutor ahora</button>
 </div>
-</div>
-<div class="text-center my-3">
-<button id="btnMicrofonoCircular" onclick="activarEscuchaDirecta()" class="w-20 h-20 rounded-full bg-slate-800 border-2 border-yellow-400 text-4xl">🎙️</button>
-<div id="estado" class="text-xs mt-2">Toca el micrófono o di Hola Tutor</div>
-</div>
-<form onsubmit="enviarPreguntaTexto(event)" class="flex gap-2">
-<input id="preguntaTextoInput" placeholder="Escribe o pide: Explícame Ciclo 1" class="flex-1 p-2 rounded bg-slate-950 border border-slate-800">
-<button class="bg-sky-500 px-3 rounded">Enviar</button>
-</form>
-<div class="mt-3">
-<div class="flex justify-between"><span class="text-xs font-bold">Diálogo con el Profesor</span><button onclick="limpiarChat()" class="text-xs">Limpiar</button></div>
-<div id="chat" class="p-3 bg-black/40 rounded h-[200px] overflow-y-auto text-sm"><p><b class="text-emerald-400">Tutor:</b> Di <b class="text-yellow-400">Hola Tutor</b> o presiona <b>INICIAR CLASE EN VIVO</b></p></div>
-</div>
-</section>
-</aside>
-<div class="lg:col-span-8 flex flex-col gap-4">
-<section class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-<div class="flex justify-between flex-wrap gap-2">
-<span id="pizarraNivelBadge" class="bg-sky-500/20 text-sky-300 px-2 rounded text-xs">Nivel: Todos</span>
-<span id="pizarraCicloBadge" class="bg-yellow-400/20 text-yellow-300 px-2 rounded text-xs">Clase Extensa: Ciclo 1</span>
-</div>
-<h2 id="pizarraTitulo" class="text-xl font-bold mt-2">Ing. Ciencia de Datos e IA</h2>
-<div id="contenidoDiapositiva" class="mt-3 bg-slate-950 p-4 rounded min-h-[220px]">
-<div id="slideExplicacion">Cargando explicación...</div>
-<div id="bloqueTraduccionPrincipiante" class="mt-3 p-3 bg-emerald-950/40 border border-emerald-700 rounded hidden">
-<p class="text-xs font-bold text-emerald-300">Traducción en Español (Nivel Principiante)</p>
-<p id="textoTraduccionEspanol" class="text-sm text-emerald-100"></p>
-<p id="textoFoneticaIngles" class="text-xs text-slate-400"></p>
-</div>
-<div id="contenedorImagenPizarra" class="mt-3"></div>
-</div>
-<div class="flex gap-2 mt-3 flex-wrap">
-<button onclick="cambiarDiapositiva(-1)" class="bg-slate-800 px-3 py-2 rounded">◀ Anterior</button>
-<button onclick="cambiarDiapositiva(1)" class="bg-slate-800 px-3 py-2 rounded">Siguiente ▶</button>
-<span id="contadorLamina" class="text-xs self-center">Lámina 1 de 6</span>
-</div>
-<div id="miniaturasEscenas" class="grid grid-cols-3 lg:grid-cols-6 gap-2 mt-3"></div>
-<div class="mt-3 flex gap-2 flex-wrap">
-<button onclick="cambiarNivelIngles('principiante')" data-nivel-ingles="principiante" class="btn-nivel-ingles bg-yellow-400 text-slate-900 px-3 py-1 rounded text-xs font-bold">Principiante</button>
-<button onclick="cambiarNivelIngles('intermedio')" data-nivel-ingles="intermedio" class="btn-nivel-ingles bg-slate-800 px-3 py-1 rounded text-xs">Intermedio</button>
-<button onclick="cambiarNivelIngles('avanzado')" data-nivel-ingles="avanzado" class="btn-nivel-ingles bg-slate-800 px-3 py-1 rounded text-xs">Avanzado</button>
-<span class="text-xs text-slate-400">Solo cursos de Inglés. Principiante = traducción abajo.</span>
-</div>
-</section>
-<section class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-<h3 class="font-bold">Malla Curricular Completa <span id="tituloMalla"></span></h3>
-<button onclick="narrarMallaCompleta()" class="bg-sky-500 px-3 py-1 rounded text-xs mt-2">Narrar Malla del 1 al 10</button>
-<div id="mallaCurricular" class="grid sm:grid-cols-2 gap-2 mt-3 max-h-[400px] overflow-y-auto"></div>
-</section>
-<section class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-<h3 class="font-bold">Enciclopedia de Cursos</h3>
-<p class="text-xs text-slate-400">Explora primaria, secundaria, preuniversitario y carreras.</p>
-<div id="contadorResultados" class="bg-slate-950 p-2 rounded mt-2 text-xs">Mostrando cursos</div>
-<input id="buscadorCursos" oninput="filtrarCursos()" placeholder="Buscar: Ciencia de Datos, Álgebra, Inglés..." class="w-full p-3 rounded bg-slate-950 border border-slate-800 mt-2">
-<div class="flex gap-2 flex-wrap mt-2">
-<button onclick="cambiarFiltroNivel('Todos')" class="btn-nivel bg-yellow-400 text-slate-900 px-3 py-1 rounded text-xs font-bold">Todos</button>
-<button onclick="cambiarFiltroNivel('Primaria')" class="btn-nivel bg-slate-800 px-3 py-1 rounded text-xs">Primaria</button>
-<button onclick="cambiarFiltroNivel('Secundaria')" class="btn-nivel bg-slate-800 px-3 py-1 rounded text-xs">Secundaria</button>
-<button onclick="cambiarFiltroNivel('Preuniversitario')" class="btn-nivel bg-slate-800 px-3 py-1 rounded text-xs">Preuniversitario</button>
-<button onclick="cambiarFiltroNivel('Universitario')" class="btn-nivel bg-slate-800 px-3 py-1 rounded text-xs">Universitario</button>
-</div>
-<div id="catalogoCursosGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-3 max-h-[540px] overflow-y-auto"></div>
-</section>
-</div>
-</main>
-<footer class="text-center text-xs text-slate-500 p-4">Tutor IA - Enciclopedia Educativa de 200 Cursos con Voz en Vivo</footer>
 <script>
-const ENCICLOPEDIA_CURSOS=[];
-function registrarCurso(n,l,m){ENCICLOPEDIA_CURSOS.push({nombre:n,nivel:l,malla:m,obligatorio:n.includes("Ciencia de Datos")});}
-// MALLA REAL ESTILO UNIVERSIDAD - SIN NOMBRE NI LOGO - VERSIÓN CORTA
-// Formato: "Titulo Ciclo: Curso1, Curso2, Curso3 | Siguiente Ciclo: ..."
-function P(s){return s.split("|").map((b,i)=>{let p=b.split(":");return{ciclo:"Ciclo "+(i+1),titulo:p[0].trim(),cursos:p[1].split(",").map(x=>x.trim())}});}
-const M={
-sistemas:"Fundamentos: Introducción a Sistemas, Matemática Básica, Comunicación, Introducción a Programación, Psicología, Métodos de Estudio|Programación y Matemática: Programación I, Cálculo I, Álgebra Lineal, Física General, Filosofía y Ética, Inglés I|Estructuras y Datos: Programación II, Estructuras de Datos, Cálculo II, Estadística y Probabilidad, Bases de Datos I, Inglés II|Sistemas y Redes: Programación Orientada a Objetos, Bases de Datos II, Sistemas Operativos, Redes I, Matemática Discreta, Contabilidad|Ingeniería de Software: Ingeniería de Software I, Diseño de Sistemas, Redes II, Sistemas de Información, Investigación de Operaciones, Administración|Desarrollo y Seguridad: Ingeniería de Software II, Desarrollo Web, Inteligencia Artificial, Ciberseguridad, Gestión de Proyectos, Electivo I|Inteligencia y Datos: Machine Learning, Big Data, Cloud Computing, Arquitectura de Software, Calidad de Software, Electivo II|Gestión: Gerencia de Proyectos TI, Auditoría de Sistemas, Emprendimiento, Ética Profesional, Seminario de Tesis I, Prácticas I|Especialización: DevOps, Internet de las Cosas, Blockchain, Electivo III, Seminario de Tesis II, Prácticas II|Titulación: Tesis I, Tesis II, Portafolio, Sustentación, Empleabilidad, Electivo IV",
-derecho:"Introducción al Derecho: Introducción al Derecho, Derecho Romano, Historia del Derecho, Lógica Jurídica, Comunicación, Filosofía|Derecho Civil I: Derecho Civil I Personas, Derecho Constitucional I, Teoría del Estado, Economía, Sociología Jurídica, Inglés I|Derecho Civil II: Derecho Civil II Acto Jurídico, Derecho Constitucional II, Derecho Penal I, Derecho Administrativo I, Oratoria, Inglés II|Penal y Procesal: Derecho Penal II, Derecho Procesal Civil I, Derecho Administrativo II, Derecho Laboral I, Derecho Comercial I, Investigación|Comercial y Laboral: Derecho Comercial II, Derecho Laboral II, Derecho Procesal Penal, Derecho Tributario I, Derecho de Familia, Derecho Internacional Público|Derecho Procesal: Derecho Procesal Civil II, Derecho Procesal Constitucional, Derecho Tributario II, Derecho Ambiental, Derecho Internacional Privado, Arbitraje|Especialización: Derecho de Contratos, Derecho Notarial, Derecho de la Competencia, Criminología, Electivo I, Prácticas I|Litigación: Litigación Oral, Argumentación, Derecho Informático, Electivo II, Seminario de Tesis I, Prácticas II|Investigación: Seminario de Tesis II, Derecho Electoral, Derecho Minero, Electivo III, Clínica Jurídica, Responsabilidad Social|Titulación: Tesis I, Tesis II, Sustentación, Examen de Grado, Portafolio, Empleabilidad",
-medicina:"Ciencias Básicas I: Anatomía I, Biología Celular, Química General, Biofísica, Introducción a Medicina, Comunicación|Ciencias Básicas II: Anatomía II, Bioquímica, Fisiología I, Histología, Embriología, Inglés Médico|Fisiología y Patología: Fisiología II, Patología General, Microbiología, Parasitología, Inmunología, Bioética|Farmacología: Farmacología I, Semiología I, Patología Especial, Salud Pública, Epidemiología, Psicología Médica|Clínica I: Medicina Interna I, Cirugía I, Pediatría I, Ginecología I, Farmacología II, Semiología II|Clínica II: Medicina Interna II, Cirugía II, Pediatría II, Ginecología II, Psiquiatría, Oftalmología|Especialidades: Cardiología, Neurología, Dermatología, Traumatología, Urología, Radiología|Salud Pública: Medicina de Emergencias, Medicina Legal, Salud Pública II, Gerencia en Salud, Seminario de Tesis I, Prácticas I|Internado I: Internado Medicina, Internado Cirugía, Internado Pediatría, Internado Ginecología, Seminario de Tesis II, Ética Médica|Internado II: Internado Rural, Tesis I, Tesis II, Sustentación, Examen Nacional, Portafolio",
-admin:"Fundamentos: Administración General, Matemática Básica, Contabilidad, Comunicación Empresarial, Economía, Psicología Organizacional|Gestión y Finanzas: Administración de Empresas, Microeconomía, Costos, Estadística I, Derecho Empresarial, Inglés I|Marketing y Talento: Marketing I, Gestión del Talento, Macroeconomía, Estadística II, Comportamiento Organizacional, Inglés II|Operaciones: Finanzas I, Gestión de Operaciones, Investigación de Mercados, Sistemas Gerenciales, Ética, Electivo I|Estrategia: Finanzas II, Marketing II, Logística, Gestión de Proyectos, Liderazgo, Electivo II|Negocios Internacionales: Negocios Internacionales, Comercio Exterior, Emprendimiento, Evaluación de Proyectos, Tributación, Electivo III|Gerencia: Gerencia Estratégica, Auditoría, Gestión de Calidad, Seminario de Tesis I, Prácticas I, Responsabilidad Social|Especialización: Gerencia Financiera, Gerencia Comercial, Transformación Digital, Seminario de Tesis II, Prácticas II, Electivo IV|Investigación: Tesis I, Innovación y Startups, Consultoría, Electivo V, Empleabilidad, Simulación de Negocios|Titulación: Tesis II, Sustentación, Portafolio, Examen de Grado, Coaching, Proyecto Final",
-edu:"Fundamentos: Introducción a Educación, Psicología General, Comunicación, Matemática Básica, Filosofía de la Educación, Historia de la Educación|Psicología del Aprendizaje: Psicología del Desarrollo, Psicología del Aprendizaje, Didáctica General, Currículo, Tecnología Educativa I, Inglés I|Didáctica: Didáctica de Comunicación, Didáctica de Matemática, Evaluación, Neuroeducación, Tecnología Educativa II, Inglés II|Inclusión: Educación Inclusiva, Tutoría, Gestión del Aula, Educación Intercultural, Estadística, Electivo I|Práctica I: Práctica I, Planificación Curricular, Materiales Didácticos, Investigación I, Liderazgo Docente, Electivo II|Práctica II: Práctica II, Gestión de Instituciones, Evaluación Institucional, Investigación II, Seminario de Tesis I, Electivo III|Especialidad: Didáctica de Especialidad I, Innovación Pedagógica, Educación y Tecnología, Seminario de Tesis II, Prácticas III, Electivo IV|Investigación: Tesis I, Didáctica de Especialidad II, Educación Ambiental, Ética, Taller de Tesis, Prácticas IV|Gestión: Tesis II, Gestión y Liderazgo Escolar, Proyectos Educativos, Electivo V, Portafolio Docente, Prácticas V|Titulación: Sustentación, Examen de Grado, Empleabilidad, Colegiatura, Portafolio Final, Proyecto de Innovación",
-civil:"Ciencias Básicas: Matemática Básica, Física I, Química, Dibujo Técnico, Introducción a Civil, Comunicación|Matemática y Física: Cálculo I, Física II, Álgebra Lineal, Topografía I, Geología, Inglés I|Estructuras: Cálculo II, Estática, Resistencia de Materiales I, Topografía II, Materiales de Construcción, Inglés II|Hidráulica y Suelos: Resistencia II, Mecánica de Fluidos, Mecánica de Suelos I, Hidráulica I, Análisis Estructural I, Estadística|Diseño: Análisis Estructural II, Diseño en Concreto, Mecánica de Suelos II, Hidráulica II, Hidrología, Costos|Construcción y Vías: Diseño en Acero, Ingeniería de Caminos, Transportes, Construcción I, Instalaciones Sanitarias, Electivo I|Proyectos: Construcción II, Ingeniería Sísmica, Gestión de Proyectos, Impacto Ambiental, Seminario de Tesis I, Prácticas I|Especialización: Puentes, Pavimentos, Obras Hidráulicas, Seminario de Tesis II, Prácticas II, Electivo II|Investigación: Tesis I, Gerencia de Construcción, Electivo III, Taller de Tesis, Prácticas III, Seguridad en Obra|Titulación: Tesis II, Sustentación, Portafolio, Examen de Grado, Empleabilidad, Proyecto Final",
-datos:"Fundamentos: Cálculo Diferencial, Álgebra Lineal, Python, Comunicación, Matemática Básica, Inglés I|Estructuras: Estructuras de Datos, Probabilidad y Estadística, Bases de Datos I, Álgebra Aplicada, Programación II, Inglés II|Bases de Datos: Bases de Datos Relacionales, Estadística Inferencial, Cálculo Multivariable, Inferencia, Visualización, Ética|Machine Learning: Machine Learning Supervisado, Matemática Discreta, Optimización, Grafos, Minería de Datos, Cloud|Deep Learning: Deep Learning, Redes Neuronales, Visión por Computadora, NLP, Series de Tiempo, Electivo I|Big Data: Big Data, Cloud Computing, Ingeniería de Datos, Series Avanzado, MLOps, Electivo II|IA Aplicada: IA Generativa, Robótica, Ética de IA, Proyecto I, Procesamiento de Audio, Electivo III|Especialización: Finanzas con IA, Salud con IA, Proyecto II, Seminario de Tesis I, Prácticas I, Electivo IV|Integración: Prácticas II, Tesis I, Electivo V, Liderazgo, Portafolio, Seminario de Tesis II|Titulación: Tesis II, Portafolio, Sustentación, Proyecto Final, Empleabilidad, Examen de Grado"
+const MALLA = {
+  "1° Primaria": ["Comunicación","Matemática","Personal Social","Ciencia y Tecnología","Arte","Educación Física","Religión"],
+  "2° Primaria": ["Comunicación","Matemática","Personal Social","Ciencia y Tecnología","Arte","Educación Física","Religión"],
+  "3° Primaria": ["Comunicación","Matemática","Personal Social","Ciencia y Tecnología","Arte","Educación Física","Religión","Inglés"],
+  "4° Primaria": ["Comunicación","Matemática","Personal Social","Ciencia y Tecnología","Arte","Educación Física","Religión","Inglés"],
+  "5° Primaria": ["Comunicación","Matemática","Personal Social","Ciencia y Tecnología","Arte","Educación Física","Religión","Inglés"],
+  "6° Primaria": ["Comunicación","Matemática","Personal Social","Ciencia y Tecnología","Arte","Educación Física","Religión","Inglés"]
 };
-function crearMallaPara(nombre){
-let n=nombre.toLowerCase();
-if(n.includes("ciencia de datos")||n.includes("inteligencia artificial"))return P(M.datos);
-if(n.includes("sistemas")||n.includes("software")||n.includes("computación")||n.includes("ciberseguridad"))return P(M.sistemas);
-if(n.includes("derecho"))return P(M.derecho);
-if(n.includes("medicina")||n.includes("enfermería")||n.includes("odontología")||n.includes("nutrición")||n.includes("farmacia")||n.includes("fisioterapia")||n.includes("veterinaria")||n.includes("obstetricia"))return P(M.medicina);
-if(n.includes("administración")||n.includes("contabilidad")||n.includes("marketing")||n.includes("finanzas")||n.includes("negocios")||n.includes("economía")||n.includes("turismo")||n.includes("logística"))return P(M.admin);
-if(n.includes("educación"))return P(M.edu);
-if(n.includes("civil")||n.includes("industrial"))return P(M.civil);
-let T=["Fundamentos de la Carrera","Teoría Base","Conceptos Clave","Aplicación Práctica","Especialización I","Especialización II","Gestión y Ética","Prácticas Preprofesionales","Seminario de Tesis","Titulación"];
-if(n.includes("primaria"))T=["Números y Conteo","Sumas y Restas","Multiplicación","División","Fracciones","Geometría","Medidas","Problemas","Razonamiento","Proyecto Final"];
-if(n.includes("secundaria")&&(n.includes("álgebra")||n.includes("algebra")))T=["Ecuaciones","Factorización","Polinomios","Funciones","Sistemas","Inecuaciones","Logaritmos","Progresiones","Examen Tipo","Proyecto Final"];
-if(n.includes("preuniversitario")||n.includes("examen")||n.includes("simulacro"))T=["Teoría Base","Nivel 1","Nivel 2","Trucos","Simulacro 1","Simulacro 2","Simulacro 3","Errores Frecuentes","Repaso Total","Examen Final"];
-if(n.includes("inglés")||n.includes("portugués")||n.includes("francés")||n.includes("chino")||n.includes("quechua"))T=["Vocabulario","Gramática","Conversación","Listening","Reading","Writing","Speaking","Cultura","Examen","Proyecto Final"];
-return T.map((t,i)=>({ciclo:"Ciclo "+(i+1),titulo:t,cursos:[nombre+" - Teoría","Ejercicios","Práctica","Simulacro","Evaluación"]}));
+const MALLA_SEC = {
+  "1° Secundaria": ["Comunicación","Matemática","Álgebra","Aritmética","Geometría","Trigonometría","Física","Química","Biología","Historia","Geografía","Inglés","Arte","Computación"],
+  "2° Secundaria": ["Comunicación","Matemática","Álgebra","Aritmética","Geometría","Trigonometría","Física","Química","Biología","Historia","Geografía","Inglés","Arte","Computación"],
+  "3° Secundaria": ["Comunicación","Matemática","Álgebra","Aritmética","Geometría","Trigonometría","Física","Química","Biología","Historia","Geografía","Inglés","Arte","Computación"],
+  "4° Secundaria": ["Comunicación","Matemática","Álgebra","Aritmética","Geometría","Trigonometría","Física","Química","Biología","Historia","Geografía","Inglés","Computación"],
+  "5° Secundaria": ["Comunicación","Matemática","Álgebra","Aritmética","Geometría","Trigonometría","Física","Química","Biología","Historia","Geografía","Inglés","Computación"]
+};
+function crearMallaPara(nivel){
+  if(nivel === "Educación Secundaria") return MALLA_SEC;
+  return MALLA;
 }
-// Cursos principales
-["Ing. Ciencia de Datos e IA","Inglés - Principiante A1-A2","Inglés - Intermedio B1-B2","Inglés - Avanzado C1-C2","Derecho","Medicina","Periodismo y Radio","Televisión"].forEach(n=>registrarCurso(n,"Universitario",crearMallaPara(n)));
-// Generador de los otros 190 cursos - no hay que escribir 1 por 1
-let gen=(pref,nivel,lista)=>lista.forEach(x=>{let n=pref+" "+x;if(!ENCICLOPEDIA_CURSOS.some(c=>c.nombre===n))registrarCurso(n,nivel,crearMallaPara(n));});
-["1°","2°","3°","4°","5°","6°"].forEach(g=>{["Comunicación","Matemática","Ciencia y Ambiente","Personal Social"].forEach(m=>{let n=m+" "+g+" Primaria";registrarCurso(n,"Primaria",crearMallaPara(n));});});
-["Arte Primaria","Educación Física Primaria","Inglés Kids Primaria","Computación Primaria","Religión Primaria","Tutoría Primaria","Quechua Primaria"].forEach(n=>registrarCurso(n,"Primaria",crearMallaPara(n)));
-["1°","2°","3°","4°","5°"].forEach(g=>{["Matemática","Comunicación","Álgebra","Geometría","Aritmética"].forEach(m=>{let n=m+" "+g+" Secundaria";registrarCurso(n,"Secundaria",crearMallaPara(n));});});
-["Trigonometría 3° Secundaria","Trigonometría 4° Secundaria","Trigonometría 5° Secundaria","Física Secundaria","Química Secundaria","Biología Secundaria","Historia Secundaria","Geografía Secundaria","Economía Secundaria","Filosofía Secundaria","Psicología Secundaria","Inglés Secundaria","Educación Cívica Secundaria","Computación Secundaria","Razonamiento Verbal Secundaria","Razonamiento Matemático Secundaria"].forEach(n=>registrarCurso(n,"Secundaria",crearMallaPara(n)));
-["Álgebra","Aritmética","Geometría","Trigonometría","Razonamiento Matemático","Física","Química","Biología","Anatomía","Historia","Geografía","Literatura","Lenguaje","Razonamiento Verbal","Filosofía","Psicología","Economía","Educación Cívica","Inglés","Historia Universal","Historia del Perú","Cultura General","Lógica","Ética","Actualidad"].forEach(m=>{let n=m+" Preuniversitario";registrarCurso(n,"Preuniversitario",crearMallaPara(n));});
-["Examen Tipo UNI","Examen Tipo San Marcos","Examen Tipo UNSA","Examen Tipo UNT","Simulacro Admisión","Ing. Sistemas","Ing. Civil","Ing. Industrial","Ing. Electrónica","Ing. Mecánica","Ing. Ambiental","Ing. Química","Ing. Agrónoma","Ing. Minas","Arquitectura","Administración de Empresas","Contabilidad","Economía","Marketing","Negocios Internacionales","Turismo y Hotelería","Gestión Pública","Finanzas","Logística","Derecho Civil","Derecho Penal","Derecho Constitucional","Derecho Laboral","Medicina Humana","Enfermería","Odontología","Psicología","Nutrición","Farmacia","Fisioterapia","Veterinaria","Obstetricia","Educación Inicial","Educación Primaria","Educación Secundaria","Educación Física","Comunicación Social","Periodismo","Publicidad","Relaciones Públicas","Diseño Gráfico","Diseño de Moda","Cine y Audiovisual","Música","Artes Visuales","Ciencia de la Computación","Inteligencia Artificial","Ciberseguridad","Desarrollo Web","Desarrollo Móvil","Redes y Telecomunicaciones","Base de Datos","Cloud Computing","Agronomía","Zootecnia","Ing. Pesquera","Ing. Forestal","Ing. Alimentos","Trabajo Social","Sociología","Antropología","Ciencias Políticas","Historia","Filosofía","Lingüística","Literatura","Biología","Química","Física","Matemática Pura","Estadística","Geología","Ing. Mecatrónica","Ing. Biomédica","Ing. de Software","Ing. de Sistemas de Información","Ing. en Energías Renovables","Gastronomía","Pastelería","Barman","Cosmetología","Estética","Mecánica Automotriz","Electricidad Industrial","Soldadura","Carpintería","Inglés para Negocios","Inglés para Turismo","Portugués","Francés","Quechua Universitario","Chino Mandarín"].forEach(n=>{let lv=n.includes("Preuniversitario")||n.includes("Examen")||n.includes("Simulacro")?"Preuniversitario":"Universitario";registrarCurso(n,lv,crearMallaPara(n));});
-function construirLeccionExtensa(curso,cicloIdx){
-let b=curso.malla[cicloIdx]||curso.malla[0];let es=cursos=>curso.nombre.toLowerCase().includes("ingles");
-let base=[
-{titulo:"1. Panorama y Objetivos",narracion:`Hoy empezamos ${b.titulo} del ${b.ciclo} de ${curso.nombre}. Vamos a entender desde cero, paso a paso, qué es y para qué sirve.`,espanol:`Hoy empezamos ${b.titulo}. Vamos desde cero.`,fonetica:""},
-{titulo:"2. Fundamentos Teóricos",narracion:`Ahora lo profundo. En ${b.titulo} primero la definición, luego los ejemplos y luego la práctica. Te lo explico lento.`,espanol:`Ahora vemos teoría y ejemplos.`,fonetica:""},
-{titulo:"3. Ejemplo Visual",narracion:`Mira la imagen. Aquí vemos cómo se conecta todo. Primero entra el dato, luego se procesa, luego sale el resultado.`,espanol:`Mira la imagen, así se conecta todo.`,fonetica:""},
-{titulo:"4. Resolución de Ejemplo",narracion:`Resolvemos juntos paso a paso. Leemos el problema, identificamos los datos, aplicamos el método y verificamos el resultado.`,espanol:`Resolvemos un ejemplo paso a paso.`,fonetica:""},
-{titulo:"5. Aplicación Profesional",narracion:`Esto sirve en el trabajo real. Se usa en empresas, hospitales, colegios, radio y televisión. Si lo dominas, tienes ventaja.`,espanol:`Esto sirve en el trabajo real.`,fonetica:""},
-{titulo:"6. Síntesis y Reto",narracion:`Terminamos. Aprendiste ${b.titulo}. Dime qué parte te gustó más y qué quieres que te explique de nuevo.`,espanol:`Terminamos. Dime qué te gustó más.`,fonetica:""}];
-if(curso.nombre.toLowerCase().includes("ingles")){base[0].narracion="Hello. I am your English teacher. Today we learn "+b.titulo+". Listen and repeat. Hello, how are you?";base[0].espanol="Hola. Hoy aprendemos "+b.titulo;base[1].narracion="Let's build vocabulary. Water, Book, House, Friend. Repeat: Water is Agua. Book is Libro.";}
-return base.map((x,i)=>({...x,svg:`<svg viewBox="0 0 640 230" class="w-full"><rect width="640" height="230" rx="18" fill="#0F172A"/><text x="320" y="60" fill="#FACC15" font-size="22" font-weight="bold" text-anchor="middle">${x.titulo}</text><text x="320" y="110" fill="white" font-size="16" text-anchor="middle">${curso.nombre}</text><text x="320" y="150" fill="#93C5FD" font-size="14" text-anchor="middle">${b.ciclo} - Lámina ${i+1} de 6</text></svg>`}));
+function cambiarNivel(){
+  let nivel = document.getElementById("nivelSel").value;
+  let grados = Object.keys(crearMallaPara(nivel));
+  let selG = document.getElementById("gradoSel");
+  selG.innerHTML = grados.map(g => `<option>${g}</option>`).join("");
+  cambiarGrado();
 }
-let cursoActual=ENCICLOPEDIA_CURSOS[0],cicloSel=0,idxLam=0,nivelIng=localStorage.getItem('nivel_ingles')||'principiante',filtro='Todos',enVivo=false,modoHola=false,escuchando=false;
-let synth=window.speechSynthesis,SR=window.SpeechRecognition||window.webkitSpeechRecognition,recC=null;
-function getNombre(){return document.getElementById("nombreInput")?.value||localStorage.getItem('tutor_nombre')||"amigo";}
-function addChat(q,t){let c=document.getElementById("chat");if(c){c.innerHTML+=`<p><b>${q}:</b> ${t}</p>`;c.scrollTop=c.scrollHeight;}}
-function hablar(txt,fin){synth.cancel();let u=new SpeechSynthesisUtterance(txt);u.lang=cursoActual.nombre.toLowerCase().includes("ingles")?"en-US":"es-ES";u.rate=nivelIng==='principiante'?0.85:nivelIng==='avanzado'?1.05:1;document.getElementById("ondasVoz")?.classList.remove("hidden");u.onend=()=>{document.getElementById("ondasVoz")?.classList.add("hidden");if(fin)fin();};u.onerror=()=>{if(fin)fin();};synth.speak(u);}
-function hablarES(txt){return new Promise(r=>{let u=new SpeechSynthesisUtterance(txt);u.lang="es-ES";u.onend=r;u.onerror=r;synth.speak(u);});}
-function hablarLamina(){
-let lec=construirLeccionExtensa(cursoActual,cicloSel),lam=lec[idxLam];renderizar();
-let tema=cursoActual.nombre.toLowerCase(),intro=tema.includes("radio")||tema.includes("periodismo")?"Señores, muy buenos días. Hoy 6 de diciembre de 2026, estamos en vivo desde Tumbes, con cobertura total. ":tema.includes("television")?"Bienvenidos a la cobertura en vivo desde Tumbes. Mira la pantalla, lo que ves es lo que te explico. ":"Mira la imagen, "+getNombre()+". ";
-let txt=intro+lam.titulo+". "+lam.narracion;
-if(cursoActual.nombre.toLowerCase().includes("ingles")&&nivelIng==='principiante'){document.getElementById("bloqueTraduccionPrincipiante")?.classList.remove("hidden");document.getElementById("textoTraduccionEspanol").innerText=lam.espanol;hablar(txt,async()=>{await hablarES(lam.espanol);esperar();});}
-else{document.getElementById("bloqueTraduccionPrincipiante")?.classList.add("hidden");hablar(txt,()=>esperar());}
+function cambiarGrado(){
+  let nivel = document.getElementById("nivelSel").value;
+  let grado = document.getElementById("gradoSel").value;
+  let cursos = crearMallaPara(nivel)[grado] || ["Comunicación"];
+  let selC = document.getElementById("cursoSel");
+  selC.innerHTML = cursos.map(c => `<option>${c}</option>`).join("");
 }
-function esperar(){document.getElementById("estado").innerText="¿Entendiste esta imagen, "+getNombre()+"? Habla, te escucho...";escuchar1();}
-function escuchar1(){
-if(!enVivo||!SR)return;let rec=new SR();rec.lang="es-ES";rec.onresult=e=>{let d=e.results[0][0].transcript;addChat("👤 Tú",d);responder(d);};rec.onerror=()=>{if(enVivo)setTimeout(()=>escuchar1(),800);};try{rec.start();}catch(e){}
+document.getElementById("gradoSel").addEventListener("change", cambiarGrado);
+let CLASE = [{
+  titulo: "1° Y 2° PRIMARIA - COMPRENSIÓN LECTORA PARTE 1",
+  subtitulo: "Comprensión de Textos Narrativos y Oraciones",
+  texto: "Leer comprensivamente significa construir sentido a partir de lo que dice el texto.",
+  lectura: "LECTURA 1: Toby es un perro marrón muy atento que cuida la casa de día. Cuando llega la noche y todos descansan, Toby duerme en el patio cerca de la puerta.",
+  pregunta: "En la lectura del perro guardián Toby, ¿dónde duerme?",
+  respuestaCorrecta: "patio",
+  imagen: "Lectura 1: Toby"
+}];
+let XP = 0;
+let diapositivaActual = 0;
+let autoAvance = true;
+let reconocimiento;
+let escuchando = false;
+let tutorDormido = true;
+let tiempoSinHablar;
+
+function hablar(texto){
+  speechSynthesis.cancel();
+  let voz = new SpeechSynthesisUtterance(texto);
+  voz.lang = "es-ES";
+  voz.rate = 0.9;
+  speechSynthesis.speak(voz);
 }
-function responder(dicho){
-let d=dicho.toLowerCase();
-if(d.includes("siguiente")||d.includes("continua")||d.includes("otra imagen")){let lec=construirLeccionExtensa(cursoActual,cicloSel);idxLam++;if(idxLam>=lec.length){hablar("Terminamos las 6 láminas. ¿Pasamos al siguiente ciclo?");return;}hablar("Perfecto, vamos a la siguiente imagen.",()=>hablarLamina());return;}
-if(d.includes("repite")||d.includes("otra vez")){hablarLamina();return;}
-let r="Te escuché, "+getNombre()+". Dijiste: "+dicho+". Muy bien. ¿Seguimos con la siguiente imagen o te lo explico otra vez?";addChat("🤖 Tutor",r);hablar(r,()=>escuchar1());
+function mostrarDiapositiva(){
+  let c = CLASE[diapositivaActual];
+  document.getElementById("diapositiva").innerHTML = "<h3 class='font-bold text-teal-300'>" + c.titulo + "</h3><p class='text-sm mt-2'>" + c.texto + "</p><p class='text-sm mt-2 bg-slate-800 p-2 rounded'>" + c.lectura + "</p><p class='text-yellow-300 mt-2'>❓ " + c.pregunta + "</p>";
+  document.getElementById("estadoClase").innerText = "Diapositiva " + (diapositivaActual+1) + " de " + CLASE.length + " • Di Hola Tutor para hablar";
 }
-function iniciarEnVivo(){enVivo=true;idxLam=0;let t="Hola "+getNombre()+", empezamos "+cursoActual.nombre+". Son 6 láminas con imágenes. Yo te explico cada imagen. Cuando termino, tú me dices si seguimos o repito.";addChat("🤖 Tutor",t);hablar(t,()=>hablarLamina());}
-function pausar(){synth.pause();enVivo=false;document.getElementById("estado").innerText="Pausado";}
-function detenerTodo(){synth.cancel();enVivo=false;document.getElementById("estado").innerText="Detenido";}
-function repetirClase(){iniciarEnVivo();}
-function activarEscuchaDirecta(){if(!enVivo)iniciarEnVivo();else escuchar1();}
-function toggleModoHolaTutor(){modoHola=!modoHola;if(modoHola){hablar("Modo Hola Tutor activado. Di Hola Tutor cuando quieras hablar.",()=>escuchaHola());}else detenerTodo();}
-function escuchaHola(){
-if(!SR||escuchando)return;escuchando=true;recC=new SR();recC.lang="es-ES";recC.continuous=true;recC.onresult=e=>{let t=e.results[e.results.length-1][0].transcript.toLowerCase();if(t.includes("hola tutor")){enVivo=true;hablar("Hola "+getNombre()+", te escucho. ¿Qué curso quieres?",()=>escuchar1());}};recC.onend=()=>{escuchando=false;if(modoHola)setTimeout(()=>escuchaHola(),400);};try{recC.start();}catch(e){escuchando=false;}
+function iniciarClaseMagistral(){
+  diapositivaActual = 0;
+  mostrarDiapositiva();
+  hablar("Hola, soy tu tutor. Hoy vamos a aprender comprensión de textos narrativos. Toby es un perro marrón muy atento que cuida la casa de día. En la noche duerme en el patio cerca de la puerta. Ahora dime, ¿dónde duerme Toby?");
 }
-function renderizar(){
-let lec=construirLeccionExtensa(cursoActual,cicloSel),lam=lec[idxLam];
-document.getElementById("pizarraTitulo").innerText=cursoActual.nombre;
-document.getElementById("pizarraCicloBadge").innerText="Clase Extensa: "+(cursoActual.malla[cicloSel]?.ciclo||"Ciclo 1");
-document.getElementById("slideExplicacion").innerText=lam.narracion;
-document.getElementById("contenedorImagenPizarra").innerHTML=lam.svg;
-document.getElementById("contadorLamina").innerText="Lámina "+(idxLam+1)+" de "+lec.length;
-document.getElementById("miniaturasEscenas").innerHTML=lec.map((l,i)=>`<button onclick="irALamina(${i})" class="p-2 rounded text-xs ${i===idxLam?'bg-yellow-400 text-slate-900 font-bold':'bg-slate-800'}">${l.titulo}</button>`).join("");
-document.getElementById("tituloMalla").innerText=" - "+cursoActual.nombre;
-document.getElementById("mallaCurricular").innerHTML=cursoActual.malla.map((b,idx)=>`<button onclick="irACiclo(${idx})" class="text-left p-3 rounded bg-slate-800 hover:bg-slate-700 ${idx===cicloSel?'border border-yellow-400':''}"><b>${b.ciclo}: ${b.titulo}</b><p class="text-xs text-slate-400">${b.cursos.join(" • ")}</p></button>`).join("");
+function siguiente(){
+  if(diapositivaActual < CLASE.length - 1){ diapositivaActual++; mostrarDiapositiva(); }
 }
-function irALamina(i){idxLam=i;renderizar();}
-function cambiarDiapositiva(d){let lec=construirLeccionExtensa(cursoActual,cicloSel);idxLam=Math.max(0,Math.min(lec.length-1,idxLam+d));renderizar();}
-function irACiclo(idx){cicloSel=idx;idxLam=0;renderizar();}
-function narrarMallaCompleta(){let txt="Te presento la malla de "+cursoActual.nombre+". "+cursoActual.malla.map(b=>b.ciclo+": "+b.titulo+", con "+b.cursos.join(", ")).join(". ");addChat("🤖 Tutor",txt);hablar(txt);}
-function cambiarNivelIngles(n){nivelIng=n;localStorage.setItem('nivel_ingles',n);document.querySelectorAll('.btn-nivel-ingles').forEach(b=>{b.classList.remove('bg-yellow-400','text-slate-900');if(b.dataset.nivelIngles===n)b.classList.add('bg-yellow-400','text-slate-900');});document.getElementById("pizarraNivelBadge").innerText="Inglés: "+n;hablar("Perfecto "+getNombre()+". Ahora estás en nivel "+n+".");}
-function guardarNombre(){let v=document.getElementById("nombreInput").value.trim();if(!v){alert("Escribe tu nombre");return;}localStorage.setItem('tutor_nombre',v);document.getElementById("bienvenida").innerText="Hola "+v;hablar("Perfecto "+v+", ya te guardé. Estoy listo para ser tu profesor.");}
-function limpiarChat(){document.getElementById("chat").innerHTML=`<p>Chat limpiado. Di Hola Tutor, ${getNombre()}.</p>`;}
-function enviarPreguntaTexto(e){e.preventDefault();let inp=document.getElementById("preguntaTextoInput"),t=inp.value.trim();if(!t)return;addChat("👤 Tú",t);inp.value="";let enc=ENCICLOPEDIA_CURSOS.find(c=>c.nombre.toLowerCase().includes(t.toLowerCase()));if(enc)seleccionarCurso(enc.nombre,true);else{let r="Te escuché. Sobre "+t+", vamos a verlo en la pizarra.";addChat("🤖 Tutor",r);hablar(r);}}
-function poblar(){let sel=document.getElementById("carrera");sel.innerHTML=ENCICLOPEDIA_CURSOS.map(c=>`<option value="${c.nombre}">${c.obligatorio?'⭐ ':''}${c.nombre}</option>`).join("");sel.value=cursoActual.nombre;}
-function alCambiarSelectorCarrera(){seleccionarCurso(document.getElementById("carrera").value,false);}
-function seleccionarCurso(nom,narrar){cursoActual=ENCICLOPEDIA_CURSOS.find(c=>c.nombre===nom)||cursoActual;cicloSel=0;idxLam=0;document.getElementById("carrera").value=cursoActual.nombre;renderizar();if(narrar)hablar("Perfecto, abrí "+cursoActual.nombre+" en tu pizarra. Empezamos desde el Ciclo 1.",()=>hablarLamina());}
-function cambiarFiltroNivel(n){filtro=n;document.querySelectorAll('.btn-nivel').forEach(b=>{b.classList.remove('bg-yellow-400','text-slate-900');if(b.textContent.trim()===n)b.classList.add('bg-yellow-400','text-slate-900');});filtrar();}
-function filtrar(){let term=(document.getElementById("buscadorCursos").value||"").toLowerCase();let f=ENCICLOPEDIA_CURSOS.filter(c=>(filtro==='Todos'||c.nivel===filtro)&&c.nombre.toLowerCase().includes(term));document.getElementById("contadorResultados").innerText="Mostrando "+f.length+" cursos";document.getElementById("catalogoCursosGrid").innerHTML=f.map(c=>`<div class="bg-slate-800 p-3 rounded"><h4 class="font-bold text-sm">${c.nombre}</h4><p class="text-xs text-slate-400">${c.nivel} - ${c.malla.length} ciclos</p><button onclick="seleccionarCurso('${c.nombre.replace(/'/g,"")}',true)" class="bg-yellow-400 text-slate-900 px-2 py-1 rounded text-xs font-bold mt-2">Estudiar con Voz</button></div>`).join("")||"No hay cursos, prueba otra palabra.";}
-window.addEventListener("DOMContentLoaded",()=>{if(localStorage.getItem('tutor_nombre')){document.getElementById("nombreInput").value=localStorage.getItem('tutor_nombre');document.getElementById("bienvenida").innerText="Hola "+localStorage.getItem('tutor_nombre');}poblar();renderizar();filtrar();cambiarNivelIngles(nivelIng);});
+function anterior(){
+  if(diapositivaActual > 0){ diapositivaActual--; mostrarDiapositiva(); }
+}
+function togglePausa(){
+  autoAvance = !autoAvance;
+  document.getElementById("btnPausa").innerText = autoAvance ? "⏸ Pausar Auto-avance" : "▶ Reanudar Auto-avance";
+}
+function responderTexto(){
+  let r = document.getElementById("respuestaInput").value.toLowerCase();
+  if(r.includes("patio")){
+    document.getElementById("feedback").innerText = "✅ ¡Muy bien! Toby duerme en el patio. Ganaste 10 XP.";
+    XP += 10;
+    document.getElementById("xpTexto").innerText = "⭐ " + XP + " XP";
+    hablar("Muy bien, Toby duerme en el patio. Ganaste diez puntos.");
+  } else {
+    document.getElementById("feedback").innerText = "❌ Casi, vuelve a leer. ¿Dónde duerme Toby?";
+    hablar("Casi, vuelve a leer. ¿Dónde duerme Toby?");
+  }
+}
+function activarHolaTutor(){
+  try{
+    let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    reconocimiento = new SR();
+    reconocimiento.lang = "es-ES";
+    reconocimiento.continuous = true;
+    reconocimiento.onresult = function(e){
+      let texto = e.results[e.results.length-1][0].transcript.toLowerCase();
+      if(texto.includes("hola tutor")){
+        tutorDormido = false;
+        hablar("Hola, te escucho. ¿Dónde duerme Toby?");
+      } else if(!tutorDormido && texto.includes("patio")){
+        document.getElementById("respuestaInput").value = texto;
+        responderTexto();
+      }
+    };
+    reconocimiento.start();
+    document.getElementById("feedback").innerText = "🎙️ Micrófono activado. Di Hola Tutor.";
+  }catch(err){
+    document.getElementById("feedback").innerText = "Tu navegador no soporta voz, pero puedes escribir tu respuesta.";
+  }
+}
+function irAReposoManual(){
+  tutorDormido = true;
+  hablar("Me voy a dormir. Di Hola Tutor para despertarme.");
+}
+cambiarNivel();
+mostrarDiapositiva();
 </script>
-</body>
-</html>
