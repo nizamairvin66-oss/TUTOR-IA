@@ -57,6 +57,19 @@ body{ background: linear-gradient(180deg,#4c1d95,#1e3a8a,#0f172a) !important; }
 <div id="barraProgreso" class="mt-2"><div id="barraFill"></div></div>
 <p id="progresoTexto" class="text-xs text-slate-300 mt-1">Progreso de clase: 0%</p>
 </div>
+<p id="estadoClase" class="text-sm text-white"></p>
+</div>
+
+<div class="grid grid-cols-2 gap-2 mt-3">
+<button onclick="activarHolaTutor()" class="bg-green-500 text-white p-3 rounded">🎤 Hola Tutor</button>
+<button onclick="iniciarClaseLarga()" class="bg-blue-500 text-white p-3 rounded">▶️ Iniciar Clase Larga</button>
+<button onclick="siguienteBloqueClase()" class="bg-yellow-500 text-black p-3 rounded">⏭️ Siguiente</button>
+<button onclick="repetirBloqueActual()" class="bg-orange-500 text-white p-3 rounded">🔁 Repetir</button>
+<button onclick="preguntarCantidadExamen()" class="bg-purple-500 text-white p-3 rounded">📝 Empezar Examen Final</button>
+<button onclick="iniciarExamen()" class="bg-red-500 text-white p-3 rounded">✅ Iniciar Examen</button>
+<button onclick="darTareaTema()" class="bg-pink-500 text-white p-3 rounded">📚 Ver Tarea</button>
+<button onclick="irAReposoManual()" class="bg-gray-500 text-white p-3 rounded">😴 Dormir</button>
+</div>
 <script>
 // ============ MALLA ============
 let GRADOS_POR_ETAPA = {
