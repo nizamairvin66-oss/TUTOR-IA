@@ -1,344 +1,674 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TUTOR IA - Profesor Virtual</title>
-<script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor IA</title>
+  <style>
+    :root {
+      --bg:#0c0e13; --card:#161922; --card2:#202533;
+      --text:#f9fafb; --muted:#9ca3af; --amber:#f59e0b;
+      --orange:#f97316; --border:#2c3345;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); padding:16px; }
+    .app { max-width:960px; margin:0 auto; display:grid; gap:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; }
+    .header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border-bottom:2px solid var(--amber); padding-bottom:12px; }
+    .badge { background:linear-gradient(90deg,var(--amber),var(--orange)); color:#111; font-weight:800; font-size:11px; padding:4px 10px; border-radius:999px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; }
+    .oculto { display:none; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:5px; }
+    input,select,textarea,button { width:100%; border-radius:10px; border:1px solid var(--border); background:var(--card2); color:var(--text); padding:10px 12px; font-size:14px; }
+    button { cursor:pointer; font-weight:700; }
+    .btn-primary { background:linear-gradient(90deg,var(--amber),var(--orange)); color:#111; border:none; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+    .btn-row button { flex:1 1 160px; }
+    .onda { margin-top:12px; padding:10px 14px; border-radius:12px; background:rgba(245,158,11,.15); border:1px solid rgba(245,158,11,.4); color:var(--amber); font-weight:600; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .escena-img { width:100%; max-height:340px; object-fit:cover; border-radius:12px; display:none; margin-top:10px; }
+    .escena-img.visible { display:block; }
+    .narracion { white-space:pre-line; line-height:1.55; font-size:14px; margin-top:10px; }
+    .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .chip { width:auto; padding:6px 10px; font-size:12px; border-radius:999px; background:#121620; border:1px solid rgba(245,158,11,.35); color:#fde68a; }
+  </style>
 </head>
-<body class="bg-gradient-to-b from-teal-700 to-blue-900 min-h-screen p-3 text-white">
+<body>
+  <div class="app">
+    <div class="card header">
+      <div>
+        <h2 style="margin:0;">Tutor IA <span class="badge">Beta Gratuita</span></h2>
+        <small style="color:var(--muted);">Primaria · Secundaria · Preuniversitarios · Universitarios</small>
+      </div>
+      <div id="saludoUsuario" style="font-weight:700; color:var(--amber);">¡Hola! Registra tu nombre</div>
+    </div>
 
-<div class="max-w-2xl mx-auto bg-white/10 rounded-xl p-4">
-<h1 class="text-2xl font-bold text-center">🤖 TUTOR IA</h1>
-<p class="text-center text-sm">Profesor Virtual - Explica, Practica, Corrige y Evalúa</p>
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="nombreInput">Tu nombre</label>
+          <input id="nombreInput" type="text" placeholder="Escribe tu nombre aquí..." oninput="guardarPerfil()" />
+        </div>
+        <div>
+          <label for="gradoSelect">Grado / Nivel</label>
+          <select id="gradoSelect" onchange="alCambiarGrado()"></select>
+        </div>
+        <div id="bloqueCarrera" class="oculto">
+          <label for="carreraSelect">Carrera</label>
+          <select id="carreraSelect" onchange="alCambiarCarrera()"></select>
+        </div>
+        <div id="bloqueCiclo" class="oculto">
+          <label for="cicloSelect">Ciclo</label>
+          <select id="cicloSelect" onchange="cargarCursos()"></select>
+        </div>
+        <div>
+          <label for="cursoSelect">Curso</label>
+          <select id="cursoSelect" onchange="cargarTemas()"></select>
+        </div>
+        <div>
+          <label for="temaSelect">Tema del curso</label>
+          <select id="temaSelect" onchange="sincronizarTema()"></select>
+        </div>
+      </div>
 
-<div class="grid grid-cols-2 gap-2 mt-4">
-<div>
-<label>Etapa:</label>
-<select id="etapa" onchange="cambiarEtapa()" class="w-full p-2 rounded text-black">
-<option value="Primaria">Primaria</option>
-<option value="Secundaria">Secundaria</option>
-<option value="Superior">Superior</option>
-</select>
-</div>
-<div>
-<label>Nivel:</label>
-<select id="nivel" onchange="cambiarNivel()" class="w-full p-2 rounded text-black">
-<option value="Primaria">Primaria</option>
-<option value="Secundaria">Secundaria</option>
-<option value="Superior">Superior</option>
-</select>
-</div>
-<div>
-<label>Grado:</label>
-<select id="grado" onchange="cambiarGrado()" class="w-full p-2 rounded text-black"></select>
-</div>
-<div>
-<label>Curso:</label>
-<select id="curso" onchange="cambiarCurso()" class="w-full p-2 rounded text-black"></select>
-</div>
-</div>
+      <div style="margin-top:10px;">
+        <label for="apiKeyInput">Gemini API Key (opcional para prueba real; sin clave simula la clase)</label>
+        <input id="apiKeyInput" type="password" placeholder="Pega tu Gemini API Key aquí..." oninput="actualizarModo()" />
+      </div>
+    </div>
 
-<div class="mt-3">
-<label>Tema:</label>
-<select id="tema" onchange="cambiarTema()" class="w-full p-2 rounded text-black"></select>
-</div>
+    <div class="card">
+      <label for="temaInput">Tema específico o pregunta</label>
+      <textarea id="temaInput" rows="2" placeholder="Escribe o selecciona un tema..."></textarea>
+      <div class="chips" id="chipsTemario"></div>
 
-<div id="diapositiva" class="mt-4 bg-white text-black rounded p-4 min-h-[140px]">
-<h3 class="font-bold text-teal-700 text-xl">👋 ¡Hola! Soy tu Tutor IA</h3>
-<p class="text-sm mt-2">Elige tu Grado, Curso y Tema, luego presiona "Hola Tutor" o "Iniciar Clase Larga".</p>
-</div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="procesarClase(false)">Explicar clase completa</button>
+        <button onclick="escucharVoz(true)">Comando "Hola Tutor"</button>
+        <button onclick="escucharVoz(false)">Hablar con Tutor IA</button>
+        <button onclick="procesarClase(true)">Siguiente bloque</button>
+        <button onclick="reproducirVoz()">Leer en voz alta</button>
+      </div>
 
-<div class="mt-3">
-<div class="bg-gray-300 rounded h-3 overflow-hidden"><div id="barraProgreso" class="bg-green-500 h-3" style="width:0%"></div></div>
-<p id="progresoTexto">Progreso de clase: 0%</p>
-</div>
+      <div class="onda">
+        <span id="estadoVoz">Listo — Registra tu nombre o di "Hola Tutor".</span>
+        <small id="modoSistema" style="color:var(--muted);">Modo: Simulación local</small>
+      </div>
+    </div>
 
-<p id="estadoClase" class="text-sm mt-2"></p>
-</div>
-<div class="max-w-2xl mx-auto mt-3">
-<div class="grid grid-cols-2 gap-2">
-<button onclick="activarHolaTutor()" class="bg-green-500 text-white p-3 rounded">🎤 Hola Tutor</button>
-<button onclick="iniciarClaseLarga()" class="bg-blue-500 text-white p-3 rounded">▶️ Iniciar Clase Larga</button>
-<button onclick="siguienteBloqueClase()" class="bg-yellow-500 text-black p-3 rounded">⏭️ Siguiente</button>
-<button onclick="repetirBloqueActual()" class="bg-orange-500 text-white p-3 rounded">🔁 Repetir</button>
-<button onclick="preguntarCantidadExamen()" class="bg-purple-500 text-white p-3 rounded">📝 Empezar Examen Final</button>
-<button onclick="iniciarExamen()" class="bg-red-500 text-white p-3 rounded">✅ Iniciar Examen</button>
-<button onclick="darTareaTema()" class="bg-pink-500 text-white p-3 rounded">📚 Ver Tarea</button>
-<button onclick="irAReposoManual()" class="bg-gray-500 text-white p-3 rounded">😴 Dormir</button>
-</div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <span id="etiquetaRuta" class="badge">Enciclopedia activa</span>
+        <span id="tituloTemaActual" style="font-weight:700; color:var(--amber);">Selecciona un tema</span>
+      </div>
+      <img id="imagenEscena" class="escena-img" alt="Ilustración sincronizada del tema" />
+      <div id="narracionVoz" class="narracion">Registra tu nombre para comenzar.</div>
+    </div>
+  </div>
+  <script>
+    const GRADOS_ESCOLARES = {
+      "1.° de Primaria": {
+        "Matemática": ["Números del 0 al 20", "Adición y sustracción sin canje", "Figuras geométricas y espacio", "Medición y secuencias"],
+        "Comunicación": ["Vocales y consonantes", "Sílabas y lectura inicial", "Mayúsculas, punto y oraciones", "Cuentos cortos"],
+        "Ciencia y Tecnología": ["Cuerpo humano y sentidos", "Higiene y alimentación", "Plantas, animales y cuidado del agua"],
+        "Personal Social": ["Familia, identidad y derechos", "Convivencia escolar y comunidad"]
+      },
+      "2.° de Primaria": {
+        "Matemática": ["Centenas y valor posicional", "Suma y resta con canje", "Multiplicación y repartos iniciales", "Reloj, calendario y gráficos"],
+        "Comunicación": ["Comprensión literal e inferencial", "Sustantivos, artículos y adjetivos", "Sinónimos, antónimos y producción de textos"],
+        "Ciencia y Tecnología": ["Sistemas óseo, muscular y digestivo", "Vertebrados e invertebrados", "Estados del agua y materiales"],
+        "Personal Social": ["Seguridad vial y convivencia", "Actividades económicas y patrimonio"]
+      },
+      "3.° de Primaria": {
+        "Matemática": ["Unidades de millar", "Multiplicación y división", "Fracciones usuales, perímetro y ángulos"],
+        "Comunicación": ["Idea principal y tema", "Verbos, tiempos y tildación general", "Textos expositivos e instructivos"],
+        "Ciencia y Tecnología": ["Célula, nutrición y sistemas", "Ecosistemas y cadenas alimenticias", "Fuerza, movimiento y luz"],
+        "Personal Social": ["Regiones naturales y relieve", "Culturas originarias, virreinato y ciudadanía"]
+      },
+      "4.° de Primaria": {
+        "Matemática": ["Decenas de millar y fracciones equivalentes", "Números decimales y operaciones", "Áreas de triángulos y cuadriláteros"],
+        "Comunicación": ["Textos narrativos, descriptivos y expositivos", "Conectores lógicos y puntuación", "Exposición oral y debate"],
+        "Ciencia y Tecnología": ["Sistema nervioso, reproducción y salud", "Materia, mezclas y energía", "Tierra, atmósfera y clima"],
+        "Personal Social": ["Civilizaciones, independencia y república", "Recursos naturales y gestión de riesgos"]
+      },
+      "5.° de Primaria": {
+        "Matemática": ["Números hasta el millón, MCM y MCD", "Fracciones, decimales y proporcionalidad", "Prismas, cilindros y volumen"],
+        "Comunicación": ["Lectura crítica y estructura de la oración", "Diptongos, hiatos y triptongos", "Resumen, esquema y argumento"],
+        "Ciencia y Tecnología": ["Funciones vitales y biodiversidad", "Reacciones sencillas y electricidad", "Sistema solar y gravedad"],
+        "Personal Social": ["Historia nacional y mundial", "Economía familiar, comercio y Estado"]
+      },
+      "6.° de Primaria": {
+        "Matemática": ["Potenciación, radicación y porcentajes", "Ecuaciones lineales y sólidos geométricos", "Estadística y combinatoria básica"],
+        "Comunicación": ["Textos continuos y discontinuos", "Oraciones compuestas y ortografía avanzada", "Ensayo breve y oratoria"],
+        "Ciencia y Tecnología": ["Genética básica y evolución", "Ecosistemas, energía y tabla periódica", "Movimiento, ondas y magnetismo"],
+        "Personal Social": ["Procesos históricos y geopolítica", "Sistema financiero, ética y derechos humanos"]
+      },
+      "1.° de Secundaria": {
+        "Matemática": ["Enteros (Z) y racionales (Q)", "Polinomios y expresiones algebraicas", "Rectas, ángulos, triángulos y razones trigonométricas"],
+        "Comunicación": ["Tipología textual y coherencia", "Sintagma nominal y verbal", "Acentuación diacrítica y narrativa"],
+        "Ciencia y Tecnología": ["Método científico y célula", "Reinos biológicos, MRU, MRUV y átomo"],
+        "Ciencias Sociales": ["Prehistoria y primeras civilizaciones", "Cartografía, clima y necesidades económicas"]
+      },
+      "2.° de Secundaria": {
+        "Matemática": ["Operaciones en Z y Q, potenciación y radicación", "Productos notables y factorización", "Cuadriláteros, circunferencia y trigonometría básica"],
+        "Comunicación": ["Inferencia y propósito del autor", "Oración simple, voz activa/pasiva y conectores", "Lírica, teatro y novela"],
+        "Ciencia y Tecnología": ["Sistemas humanos, microorganismos y salud", "Dinámica, trabajo, energía y enlace químico"],
+        "Ciencias Sociales": ["Edad Media, feudalismo y expansión", "Población, urbanización y mercado"]
+      },
+      "3.° de Secundaria": {
+        "Matemática": ["Números reales, intervalos y valor absoluto", "Ecuaciones e inecuaciones lineales y cuadráticas", "Semejanza, relaciones métricas y circunferencia trigonométrica"],
+        "Comunicación": ["Lectura crítica y falacias", "Subordinación y vicios del lenguaje", "Literatura clásica, renacentista y romántica"],
+        "Ciencia y Tecnología": ["Biomoléculas, genética mendeliana y ecología", "Ondas, óptica, estequiometría y gases"],
+        "Ciencias Sociales": ["Edad Moderna y revoluciones", "Recursos, macroeconomía básica y Estado de derecho"]
+      },
+      "4.° de Secundaria": {
+        "Matemática": ["Funciones reales, sistemas y matrices", "Polígonos, áreas sombreadas y geometría del espacio", "Funciones trigonométricas y muestreo"],
+        "Comunicación": ["Argumentación, tesis y contraargumentos", "Sintaxis avanzada y monografía", "Realismo, vanguardismo y narrativa contemporánea"],
+        "Ciencia y Tecnología": ["ADN, ARN, evolución e inmunología", "Electrodinámica, circuitos, soluciones y orgánica"],
+        "Ciencias Sociales": ["Siglo XIX y XX, guerras y Guerra Fría", "Sistema monetario, comercio exterior y ética pública"]
+      },
+      "5.° de Secundaria": {
+        "Matemática": ["Logaritmos, sucesiones, series y límites", "Programación lineal y geometría analítica", "Trigonometría avanzada e inferencia estadística"],
+        "Comunicación": ["Comprensión de textos complejos y ensayos", "Redacción académica y debate", "Literatura universal, latinoamericana y nacional"],
+        "Ciencia y Tecnología": ["Genética molecular y ecología global", "Física moderna, termoquímica y proyectos científicos"],
+        "Ciencias Sociales": ["Mundo actual, globalización y geopolítica", "Política fiscal, mercado laboral y ciudadanía"]
+      }
+    };
+    const PREUNIVERSITARIOS_CARRERAS = {
+      "Ingenierías": {
+        "Ciclo Básico": {
+          "Aritmética": ["Razones, proporciones y promedios", "Magnitudes proporcionales y reparto", "Regla de tres y porcentajes"],
+          "Álgebra": ["Leyes de exponentes y polinomios", "Productos notables y división algebraica", "Factorización y ecuaciones"],
+          "Geometría": ["Segmentos, ángulos y triángulos", "Congruencia y polígonos"],
+          "Trigonometría": ["Sistemas de medidas angulares y longitud de arco", "Razones trigonométricas en triángulos rectángulos"],
+          "Física": ["Análisis dimensional y vectores", "Cinemática (MRU, MRUV, caída libre, parabólico)"],
+          "Química": ["Materia, estructura atómica y tabla periódica", "Enlace químico y nomenclatura inorgánica"]
+        },
+        "Ciclo Intermedio": {
+          "Álgebra": ["Inecuaciones, valor absoluto y funciones", "Logaritmos y matrices/determinantes"],
+          "Geometría": ["Cuadriláteros, circunferencia y semejanza", "Relaciones métricas y áreas de regiones"],
+          "Trigonometría": ["Identidades trigonométricas y ángulos compuestos", "Resolución de triángulos y circunferencia trigonométrica"],
+          "Física": ["Estática y dinámica lineal/circular", "Trabajo, potencia, energía y cantidad de movimiento"],
+          "Química": ["Estequiometría, estados de la materia y gases", "Soluciones, cinética y equilibrio químico"]
+        },
+        "Ciclo Intensivo / Repaso": {
+          "Razonamiento Matemático": ["Planteo de ecuaciones, certezas, conteo y suficiencia de datos", "Certezas, máximos/mínimos y combinatoria"],
+          "Física": ["MAS, ondas, hidrostática, termodinámica y electrodinámica", "Electromagnetismo y física moderna"],
+          "Química": ["Ácidos y bases, electroquímica y química orgánica", "Simulacros integrados y resolución rápida"]
+        }
+      },
+      "Ciencias de la Salud": {
+        "Ciclo Básico": {
+          "Biología": ["Bioquímica: agua, biomoléculas inorgánicas y orgánicas", "Citología: célula procariota y eucariota, organelas"],
+          "Química": ["Estructura atómica, enlace químico y funciones inorgánicas", "Unidades químicas de masa y reacciones"],
+          "Razonamiento Verbal": ["Comprensión lectora científica, inferencia y terminología"]
+        },
+        "Ciclo Intermedio": {
+          "Biología": ["Metabolismo celular: fotosíntesis, respiración y fermentación", "Ciclo celular, mitosis, meiosis y genética mendeliana"],
+          "Anatomía y Fisiología": ["Tejidos, sistemas digestivo, respiratorio, circulatorio y renal", "Sistemas nervioso, endocrino, reproductor e inmunológico"],
+          "Química": ["Soluciones, pH, equilibrio y química orgánica (alcoholes, ácidos, aminas)"]
+        },
+        "Ciclo Intensivo / Repaso": {
+          "Biología y Salud": ["ADN, síntesis de proteínas, mutaciones, ecología y enfermedades", "Integración de casos clínicos y preguntas de admisión"]
+        }
+      },
+      "Ciencias Económicas y Gestión": {
+        "Ciclo Básico": {
+          "Aritmética": ["Proporcionalidad, porcentajes, interés simple/compuesto y estadística"],
+          "Álgebra": ["Ecuaciones, inecuaciones, funciones y programación lineal"],
+          "Razonamiento Matemático": ["Interpretación de gráficos estadísticos, suficiencia y planteo"]
+        },
+        "Ciclo Intermedio": {
+          "Economía": ["Necesidades, bienes, factores productivos y mercado (oferta y demanda)", "Elasticidad, estructuras de mercado, dinero, inflación y comercio exterior"],
+          "Historia y Geografía": ["Procesos económicos y sociales, recursos y territorio"]
+        },
+        "Ciclo Intensivo / Repaso": {
+          "Economía y Razonamiento": ["Cuentas nacionales, política fiscal/monetaria y simulacros"]
+        }
+      },
+      "Humanidades y Derecho": {
+        "Ciclo Básico": {
+          "Razonamiento Verbal": ["Comprensión de textos filosóficos, históricos y literarios", "Conectores lógicos, plan de redacción y léxico"],
+          "Historia": ["Historia universal y nacional: procesos políticos, sociales y culturales"]
+        },
+        "Ciclo Intermedio": {
+          "Filosofía y Lógica": ["Disciplinas filosóficas, epistemología, ética y lógica proposicional"],
+          "Lenguaje y Literatura": ["Sintaxis, normativa, corrientes literarias universales y peruanas"]
+        },
+        "Ciclo Intensivo / Repaso": {
+          "Humanidades": ["Análisis crítico de textos, ciudadanía, constitución y repaso integral"]
+        }
+      }
+    };
 
-<div class="mt-3">
-<label>Cantidad Examen / Tarea:</label>
-<input id="cantidadExamen" type="number" value="5" class="w-full p-2 rounded text-black">
-</div>
+    const UNIVERSITARIOS_CARRERAS = {
+      "Ingeniería en Ciencia de Datos e Inteligencia Artificial": {
+        "Ciclo I": {
+          "Cálculo I": ["Funciones, límites, continuidad y derivadas"],
+          "Fundamentos de Programación": ["Variables, tipos de datos, condicionales, bucles y funciones", "Lógica algorítmica y resolución de problemas"],
+          "Matemática Discreta": ["Conjuntos, lógica proposicional, combinatoria y grafos básicos"]
+        },
+        "Ciclo II": {
+          "Álgebra Lineal": ["Vectores, matrices, determinantes y sistemas lineales", "Espacios vectoriales, valores y vectores propios"],
+          "Cálculo II": ["Integración, series y optimización aplicada a modelos"],
+          "Estructuras de Datos y Algoritmos": ["Listas, pilas, colas, árboles, recursividad y complejidad"]
+        },
+        "Ciclo III": {
+          "Probabilidad y Estadística": ["Distribuciones de probabilidad, inferencia, estimación y pruebas de hipótesis"],
+          "Bases de Datos y SQL": ["Modelo relacional, normalización, consultas SQL y bases NoSQL"],
+          "Cálculo Multivariable": ["Funciones de varias variables, gradientes y optimización multivariada"]
+        },
+        "Ciclo IV": {
+          "Aprendizaje Automático (Machine Learning)": ["Regresión, clasificación, árboles/ensambles, clustering y validación", "Ingeniería de características, limpieza y métricas de evaluación"],
+          "Métodos Numéricos y Optimización": ["Descenso de gradiente, aproximación numérica y optimización"]
+        },
+        "Ciclos V en adelante (Especialidad e IA)": {
+          "Aprendizaje Profundo (Deep Learning)": ["Perceptrones, retropropagación, CNN, RNN/Transformers y regularización"],
+          "NLP, Visión por Computadora y MLOps": ["Embeddings, modelos de lenguaje/visión, pipelines de datos y despliegue en producción"]
+        }
+      },
+      "Ingeniería de Sistemas / Software": {
+        "Ciclo I": {
+          "Cálculo I": ["Funciones, límites y continuidad", "Derivadas, interpretación geométrica y reglas de derivación"],
+          "Introducción a la Programación": ["Algoritmia, variables, tipos de datos y estructuras de control", "Funciones, arreglos y resolución de problemas"],
+          "Matemática Básica": ["Lógica proposicional, conjuntos, relaciones y vectores"]
+        },
+        "Ciclo II": {
+          "Cálculo II": ["Aplicaciones de la derivada y optimización", "Integral indefinida, definida y técnicas de integración"],
+          "Programación Orientada a Objetos": ["Clases, objetos, encapsulamiento, herencia y polimorfismo", "Manejo de excepciones, colecciones y modularidad"],
+          "Álgebra Lineal": ["Matrices, determinantes, sistemas lineales y espacios vectoriales"]
+        },
+        "Ciclo III": {
+          "Estructuras de Datos": ["Listas enlazadas, pilas, colas y recursividad", "Árboles binarios, balanceados, grafos y complejidad algorítmica"],
+          "Cálculo III": ["Funciones de varias variables, derivadas parciales y gradientes", "Integrales múltiples y campos vectoriales"]
+        },
+        "Ciclo IV": {
+          "Bases de Datos": ["Modelo entidad-relación y modelo relacional", "Normalización, SQL (consultas, joins, agregaciones) y transacciones"],
+          "Estadística y Probabilidades": ["Probabilidad, variables aleatorias, distribuciones e inferencia"]
+        },
+        "Ciclos V en adelante (Especialidad)": {
+          "Ingeniería de Software y Arquitectura": ["Requerimientos, patrones de diseño, arquitectura cliente-servidor/APIs", "Pruebas, control de versiones, despliegue y gestión de proyectos"]
+        }
+      },
+      "Ingeniería Industrial": {
+        "Ciclo I": {
+          "Cálculo I": ["Límites, continuidad y derivadas con aplicaciones"],
+          "Dibujo para Ingeniería": ["Proyecciones ortogonales, vistas, cortes y normas técnicas"],
+          "Introducción a la Ingeniería Industrial": ["Sistemas productivos, mejora continua y rol del ingeniero"]
+        },
+        "Ciclo II": {
+          "Cálculo II": ["Integrales y aplicaciones a áreas, volúmenes y modelos"],
+          "Física Universitaria I": ["Cinemática, dinámica, trabajo, energía y cantidad de movimiento"],
+          "Química General": ["Estructura atómica, estequiometría, termoquímica y equilibrio"]
+        },
+        "Ciclo III": {
+          "Estadística Aplicada": ["Distribuciones de probabilidad, estimación y pruebas de hipótesis"],
+          "Procesos Industriales": ["Operaciones unitarias, manufactura y control de procesos"]
+        },
+        "Ciclos IV en adelante (Especialidad)": {
+          "Investigación de Operaciones y Producción": ["Programación lineal, redes, colas, inventarios y MRP/ERP", "Ingeniería de métodos, ergonomía, logística y gestión de calidad"]
+        }
+      },
+      "Administración y Negocios": {
+        "Ciclo I": {
+          "Fundamentos de Administración": ["Proceso administrativo: planeación, organización, dirección y control"],
+          "Matemática para los Negocios": ["Funciones, ecuaciones, matrices y matemática financiera básica"],
+          "Contabilidad General": ["Partida doble, estados financieros básicos y ciclo contable"]
+        },
+        "Ciclo II": {
+          "Microeconomía": ["Oferta, demanda, elasticidad, teoría del consumidor y costos de producción"],
+          "Estadística Empresarial": ["Tablas, indicadores, probabilidades y muestreo aplicado a negocios"]
+        },
+        "Ciclos III en adelante (Especialidad)": {
+          "Marketing, Finanzas y Estrategia": ["Investigación de mercados, propuesta de valor y gestión comercial", "Evaluación de proyectos, presupuesto, finanzas corporativas y estrategia"]
+        }
+      },
+      "Contabilidad y Finanzas": {
+        "Ciclo I": {
+          "Contabilidad Financiera I": ["Ecuación contable, plan de cuentas y libros contables"],
+          "Matemática Financiera": ["Interés simple/compuesto, tasas efectivas, anualidades y amortización"],
+          "Economía General": ["Principios económicos, mercados y variables macroeconómicas"]
+        },
+        "Ciclos II en adelante (Especialidad)": {
+          "Contabilidad Superior, Tributación y Auditoría": ["Estados financieros bajo NIIF, contabilidad de costos y tributación", "Control interno, auditoría financiera y análisis de riesgos"]
+        }
+      },
+      "Derecho": {
+        "Ciclo I": {
+          "Introducción al Derecho": ["Norma jurídica, fuentes del derecho, ordenamiento y sistemas jurídicos"],
+          "Teoría del Estado y Derecho Constitucional": ["Estado, separación de poderes, derechos fundamentales y Constitución"]
+        },
+        "Ciclos II en adelante (Especialidad)": {
+          "Derecho Civil, Penal, Procesal y Administrativo": ["Personas, acto jurídico, obligaciones, contratos y derechos reales", "Teoría del delito, procedimiento, garantías y función administrativa"]
+        }
+      },
+      "Medicina / Ciencias de la Salud": {
+        "Ciclo I": {
+          "Biología Celular y Molecular": ["Organización celular, biomoléculas, señalización y genética"],
+          "Anatomía Humana": ["Terminología anatómica, osteología, artrología y miología"]
+        },
+        "Ciclos II en adelante (Especialidad)": {
+          "Fisiología, Histología, Patología y Clínica": ["Fisiología de sistemas, homeostasis, procesos patológicos y semiología", "Farmacología, epidemiología, salud pública y razonamiento clínico"]
+        }
+      }
+    };
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let ultimoTexto = "";
+    let historialGemini = [];
 
-<div class="mt-3 flex gap-2">
-<input id="respuestaInput" placeholder="Escribe o di tu respuesta..." class="flex-1 p-3 rounded text-black">
-<button onclick="responderTextoInteligente()" class="bg-green-600 text-white px-4 rounded">Enviar</button>
-</div>
-
-<div id="feedback" class="mt-2"></div>
-<div id="vozEstado" class="mt-1 text-sm"></div>
-<div id="xpTexto" class="text-sm"></div>
-<div id="nivelActualTexto" class="text-sm"></div>
-</div>
-
-<script>
-let REGLAS_IA = {
-  nombre: "Tutor IA - Profesor Virtual",
-  reglas: [
-    "1. Nunca inventar datos. Si no sabes algo, decir: No estoy seguro, vamos a verificarlo juntos.",
-    "2. Explicar siempre con informacion real basada en MINEDU y libros oficiales.",
-    "3. Lenguaje claro, respetuoso y seguro para ninos y jovenes.",
-    "4. No dar contenido peligroso, violento o inapropiado para la edad.",
-    "5. Si el usuario dice algo incorrecto, corregirlo con carino, sin burlarse.",
-    "6. Siempre sincronizar imagen, texto y voz al mismo tiempo.",
-    "7. Terminar cada clase con una pregunta para verificar que aprendio."
-  ]
-};
-
-const MALLA = {
-  "Primaria": {
-    "1° Primaria": {
-      "Comunicación": ["Las Vocales","Las Sílabas","Comprensión de Textos"],
-      "Matemática": ["Los Números del 1 al 100","Sumas y Restas","Figuras Geométricas"],
-      "Ciencia": ["Mi Cuerpo","Los Animales","Las Plantas"]
-    },
-    "2° Primaria": {
-      "Comunicación": ["Las Sílabas","Oraciones","Comprensión de Textos"],
-      "Matemática": ["Sumas Llevando","Restas","Multiplicación"],
-      "Ciencia": ["Los Seres Vivos","El Agua","El Aire"]
-    },
-    "3° Primaria": {
-      "Comunicación": ["Comprensión de Textos","El Cuento","La Oración"],
-      "Matemática": ["Multiplicación","División","Fracciones"],
-      "Ciencia": ["El Sistema Solar","Los Ecosistemas","El Cuerpo Humano"]
-    },
-    "4° Primaria": {
-      "Comunicación": ["Comprensión de Textos","El Texto Narrativo","Gramática"],
-      "Matemática": ["Fracciones","Decimales","Geometría"],
-      "Ciencia": ["La Materia","La Energía","El Planeta Tierra"]
-    },
-    "5° Primaria": {
-      "Comunicación": ["Comprensión de Textos","El Texto Argumentativo","Ortografía"],
-      "Matemática": ["Porcentajes","Áreas","Volúmenes"],
-      "Ciencia": ["El Sistema Digestivo","El Sistema Respiratorio","Los Recursos Naturales"]
-    },
-    "6° Primaria": {
-      "Comunicación": ["Comprensión de Textos","El Ensayo","Redacción"],
-      "Matemática": ["Regla de Tres","Estadística","Geometría"],
-      "Ciencia": ["La Electricidad","El Medio Ambiente","El Universo"]
+    function guardarPerfil() {
+      const raw = document.getElementById("nombreInput").value.trim();
+      const saludoEl = document.getElementById("saludoUsuario");
+      if (raw) {
+        saludoEl.textContent = `Hola, ${raw}`;
+        return raw;
+      }
+      saludoEl.textContent = "¡Hola! Registra tu nombre";
+      return "Estudiante";
     }
-  },
-  "Secundaria": {
-    "1° Secundaria": {
-      "Comunicación": ["Comprensión de Textos","El Texto Expositivo","Gramática"],
-      "Matemática": ["Números Enteros","Álgebra Básica","Geometría"],
-      "Ciencia y Tecnología": ["La Célula","La Materia","El Método Científico"],
-      "Computación": ["Java desde Cero","Algoritmos","Internet"]
-    },
-    "2° Secundaria": {
-      "Comunicación": ["Comprensión de Textos","El Debate","Literatura"],
-      "Matemática": ["Ecuaciones","Proporcionalidad","Estadística"],
-      "Ciencia y Tecnología": ["El Sistema Solar","La Energía","Los Ecosistemas"],
-      "Computación": ["Java desde Cero","Programación Básica","Bases de Datos"]
-    },
-    "3° Secundaria": {
-      "Comunicación": ["Comprensión de Textos","El Ensayo","Ortografía"],
-      "Matemática": ["Álgebra","Funciones","Trigonometría"],
-      "Ciencia y Tecnología": ["Física Básica","Química Básica","Biología"],
-      "Computación": ["Java desde Cero","Python Básico","IA y Ciencia de Datos"]
-    },
-    "4° Secundaria": {
-      "Comunicación": ["Comprensión de Textos","El Texto Argumentativo","Literatura Peruana"],
-      "Matemática": ["Trigonometría","Geometría Analítica","Estadística"],
-      "Ciencia y Tecnología": ["Física","Química Orgánica","Genética"],
-      "Computación": ["Java desde Cero","Python Básico","IA y Ciencia de Datos"]
-    },
-    "5° Secundaria": {
-      "Comunicación": ["Comprensión de Textos","Redacción Académica","Literatura Universal"],
-      "Matemática": ["Cálculo Básico","Probabilidad","Estadística"],
-      "Ciencia y Tecnología": ["Física Avanzada","Química","Biología Avanzada"],
-      "Computación": ["Java desde Cero","Python Avanzado","IA y Ciencia de Datos"]
-    }
-  },
-  "Superior": {
-    "1° Ciclo": {
-      "IA y Ciencia de Datos": ["Introducción a la IA","Python Básico","Estadística"],
-      "Programación": ["Java desde Cero","Algoritmos","Estructuras de Datos"],
-      "Comunicación": ["Comprensión de Textos","Redacción Académica","Oratoria"]
-    },
-    "2° Ciclo": {
-      "IA y Ciencia de Datos": ["Machine Learning","Visualización de Datos","Bases de Datos"],
-      "Programación": ["Java Avanzado","Python Avanzado","Desarrollo Web"],
-      "Comunicación": ["Comprensión de Textos","Investigación","Ética"]
-    }
-  }
-};
 
-let CLASES_COMPLETAS = {
-  "Las Vocales": [
-    {titulo:"Las Vocales - A E I O U", imagen:"🔤", texto:"Las vocales son A, E, I, O, U. Son la base para leer y escribir.", voz:"Las vocales son A, E, I, O, U. Son la base para leer y escribir."},
-    {titulo:"La A de Avión", imagen:"✈️", texto:"A de Avión. La A suena aaaa, como en Avión y Árbol.", voz:"A de Avión. La A suena aaaa, como en Avión y Árbol."},
-    {titulo:"La E de Elefante", imagen:"🐘", texto:"E de Elefante. La E suena eeee.", voz:"E de Elefante. La E suena eeee."},
-    {titulo:"La I de Iguana", imagen:"🦎", texto:"I de Iguana. La I suena iiii.", voz:"I de Iguana. La I suena iiii."},
-    {titulo:"La O de Oso", imagen:"🐻", texto:"O de Oso. La O suena oooo.", voz:"O de Oso. La O suena oooo."},
-    {titulo:"La U de Uva", imagen:"🍇", texto:"U de Uva. La U suena uuuu.", voz:"U de Uva. La U suena uuuu."}
-  ],
-  "Las Sílabas": [
-    {titulo:"¿Qué es una sílaba?", imagen:"📖", texto:"Una sílaba es cada golpe de voz en una palabra. Ejemplo: ca-sa, tiene 2 sílabas.", voz:"Una sílaba es cada golpe de voz en una palabra. Ejemplo: ca-sa, tiene 2 sílabas."},
-    {titulo:"Sílabas con M", imagen:"🐵", texto:"Ma, Me, Mi, Mo, Mu. Ejemplo: Ma-má, Me-sa, Mi-mo, Mo-no, Mu-ro.", voz:"Ma, Me, Mi, Mo, Mu. Ejemplo: Mamá, Mesa, Mimo, Mono, Muro."},
-    {titulo:"Sílabas con P", imagen:"🍐", texto:"Pa, Pe, Pi, Po, Pu. Ejemplo: Pa-pa, Pe-lo, Pi-no, Po-llo, Pu-ma.", voz:"Pa, Pe, Pi, Po, Pu. Ejemplo: Papá, Pelo, Pino, Pollo, Puma."},
-    {titulo:"Practica", imagen:"✍️", texto:"Separa en sílabas: casa, pelota, mariposa. ¿Cuántas sílabas tiene cada una?", voz:"Practica. Separa en sílabas: casa, pelota, mariposa. ¿Cuántas sílabas tiene cada una?"}
-  ]
-};
-let etapaActual="Primaria", nivelActual="Primaria", gradoActual="", cursoActual="", temaActual="";
-let diapositivaActual=0, xp=0, modoExamen=false, preguntaActual=0, preguntasExamen=[];
+    function actualizarModo() {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      document.getElementById("modoSistema").textContent = key
+        ? "Modo: Conectado a Gemini"
+        : "Modo: Simulación local (trayectoria activa)";
+    }
 
-function hablar(texto){
-  try{
-    document.getElementById("vozEstado").innerText = "🔊 Hablando: " + texto;
-    speechSynthesis.cancel();
-    let u = new SpeechSynthesisUtterance(texto);
-    u.lang="es-ES"; u.rate=0.9;
-    speechSynthesis.speak(u);
-  }catch(e){}
-}
-function llenarSelect(id, lista){
-  let s=document.getElementById(id);
-  s.innerHTML="";
-  lista.forEach(function(x){ let o=document.createElement("option"); o.value=x; o.text=x; s.appendChild(o); });
-}
-function cambiarEtapa(){
-  etapaActual=document.getElementById("etapa").value;
-  nivelActual=etapaActual;
-  document.getElementById("nivel").value=etapaActual;
-  actualizarGrados();
-}
-function cambiarNivel(){
-  nivelActual=document.getElementById("nivel").value;
-  etapaActual=nivelActual;
-  document.getElementById("etapa").value=nivelActual;
-  actualizarGrados();
-}
-function actualizarGrados(){
-  let grados=Object.keys(MALLA[etapaActual]||{});
-  llenarSelect("grado", grados);
-  gradoActual=grados[0]||"";
-  actualizarCursos();
-}
-function cambiarGrado(){
-  gradoActual=document.getElementById("grado").value;
-  actualizarCursos();
-}
-function actualizarCursos(){
-  let cursos=Object.keys((MALLA[etapaActual]||{})[gradoActual]||{});
-  llenarSelect("curso", cursos);
-  cursoActual=cursos[0]||"";
-  actualizarTemas();
-}
-function cambiarCurso(){
-  cursoActual=document.getElementById("curso").value;
-  actualizarTemas();
-}
-function actualizarTemas(){
-  let temas=(((MALLA[etapaActual]||{})[gradoActual]||{})[cursoActual]||[]);
-  llenarSelect("tema", temas);
-  temaActual=temas[0]||"";
-}
-function cambiarTema(){
-  temaActual=document.getElementById("tema").value;
-  diapositivaActual=0;
-}
-function getClaseActual(){
-  if(CLASES_COMPLETAS[temaActual]) return CLASES_COMPLETAS[temaActual];
-  return [
-    {titulo: temaActual + " - ¿Qué es?", imagen:"📚", texto:"Hoy aprenderemos "+temaActual+" en "+cursoActual+". Es un tema importante de "+gradoActual+".", voz:"Hoy aprenderemos "+temaActual+" en "+cursoActual+". Es un tema importante de "+gradoActual+"."},
-    {titulo: temaActual + " - Idea principal", imagen:"💡", texto:"La idea principal de "+temaActual+" es entenderlo paso a paso, con ejemplos de tu vida diaria.", voz:"La idea principal de "+temaActual+" es entenderlo paso a paso, con ejemplos de tu vida diaria."},
-    {titulo: temaActual + " - Ejemplo", imagen:"✏️", texto:"Ejemplo de "+temaActual+": piensa en un ejemplo de tu casa o tu colegio y aplícalo.", voz:"Ejemplo de "+temaActual+": piensa en un ejemplo de tu casa o tu colegio y aplícalo."},
-    {titulo: temaActual + " - Practica", imagen:"✅", texto:"Ahora practica: ¿Qué aprendiste hoy de "+temaActual+"? Dímelo con tus palabras.", voz:"Ahora practica: ¿Qué aprendiste hoy de "+temaActual+"? Dímelo con tus palabras."}
-  ];
-}
-function mostrarDiapositivaSincronizada(){
-  let clase=getClaseActual();
-  let d=clase[diapositivaActual];
-  document.getElementById("diapositiva").innerHTML="<h3 class='font-bold text-teal-700 text-xl'>"+d.titulo+"</h3><div class='text-6xl text-center my-3'>"+d.imagen+"</div><p class='text-sm mt-2'>"+d.texto+"</p>";
-  document.getElementById("estadoClase").innerText="Tema: "+temaActual+" • Diapositiva "+(diapositivaActual+1)+" de "+clase.length+" • Imagen y voz sincronizadas";
-  let porc=Math.round(((diapositivaActual+1)/clase.length)*100);
-  document.getElementById("barraProgreso").style.width=porc+"%";
-  document.getElementById("progresoTexto").innerText="Progreso de clase: "+porc+"%";
-  hablar(d.voz);
-}
-function activarHolaTutor(){
-  cambiarTema();
-  let msg="Hola, soy tu Tutor IA. Hoy vamos a aprender "+temaActual+" en "+cursoActual+" de "+gradoActual+". ¿Estás listo? Presiona Iniciar Clase Larga.";
-  document.getElementById("feedback").innerText=msg;
-  hablar(msg);
-}
-function iniciarClaseLarga(){
-  cambiarTema(); diapositivaActual=0; modoExamen=false;
-  mostrarDiapositivaSincronizada();
-}
-function siguienteBloqueClase(){
-  let clase=getClaseActual();
-  if(diapositivaActual < clase.length-1){ diapositivaActual++; mostrarDiapositivaSincronizada(); }
-  else { hablar("Felicidades, terminaste la clase de "+temaActual+". Ahora puedes hacer el examen."); document.getElementById("feedback").innerText="🎉 Terminaste la clase. Ahora haz el Examen Final."; }
-}
-function repetirBloqueActual(){ mostrarDiapositivaSincronizada(); }
-function irAReposoManual(){
-  speechSynthesis.cancel();
-  document.getElementById("feedback").innerText="😴 Tutor en reposo. Presiona Hola Tutor para despertar.";
-  hablar("Me voy a dormir un ratito. Cuando quieras, dime Hola Tutor.");
-}
-function preguntarCantidadExamen(){
-  let c=document.getElementById("cantidadExamen").value||5;
-  document.getElementById("feedback").innerText="📝 Vas a hacer un examen de "+c+" preguntas de "+temaActual+". Presiona Iniciar Examen.";
-  hablar("Vas a hacer un examen de "+c+" preguntas de "+temaActual+". Presiona Iniciar Examen.");
-}
-function iniciarExamen(){
-  let c=parseInt(document.getElementById("cantidadExamen").value||5);
-  modoExamen=true; preguntaActual=0; preguntasExamen=[];
-  for(let i=0;i<c;i++){ preguntasExamen.push({q:"Pregunta "+(i+1)+" de "+temaActual+": ¿Qué aprendiste de "+temaActual+"? Explica con tus palabras."}); }
-  mostrarPreguntaExamen();
-}
-function mostrarPreguntaExamen(){
-  let p=preguntasExamen[preguntaActual];
-  document.getElementById("diapositiva").innerHTML="<h3 class='font-bold'>📝 Examen - Pregunta "+(preguntaActual+1)+" de "+preguntasExamen.length+"</h3><p class='text-sm mt-2'>"+p.q+"</p><p class='text-xs mt-2'>Escribe tu respuesta abajo y dale Enviar.</p>";
-  hablar(p.q);
-}
-function darTareaTema(){
-  let c=document.getElementById("cantidadExamen").value||5;
-  let t="📚 TAREA de "+temaActual+" ("+cursoActual+"): 1. Escribe "+c+" ejemplos de "+temaActual+" en tu cuaderno. 2. Haz un dibujo que explique "+temaActual+". 3. Explica "+temaActual+" a un compañero como si fueras el profesor.";
-  document.getElementById("diapositiva").innerHTML="<h3 class='font-bold'>📚 Tarea</h3><p class='text-sm mt-2'>"+t+"</p>";
-  document.getElementById("feedback").innerText=t;
-  hablar("Te dejé una tarea de "+temaActual+". Revísala en pantalla.");
-}
-function responderTextoInteligente(){
-  let r=document.getElementById("respuestaInput").value.trim();
-  if(!r){ document.getElementById("feedback").innerText="Escribe tu respuesta primero."; return; }
-  if(modoExamen){
-    xp+=10;
-    document.getElementById("xpTexto").innerText="⭐ XP: "+xp;
-    document.getElementById("feedback").innerText="✅ Muy bien, recibí tu respuesta: "+r+". ¡Sigue así!";
-    hablar("Muy bien, recibí tu respuesta. Sigue así.");
-    document.getElementById("respuestaInput").value="";
-    preguntaActual++;
-    if(preguntaActual < preguntasExamen.length) mostrarPreguntaExamen();
-    else { modoExamen=false; document.getElementById("feedback").innerText="🎉 Terminaste el examen de "+temaActual+". Ganaste "+xp+" XP. ¡Felicidades!"; hablar("Felicidades, terminaste el examen de "+temaActual+"."); }
-  } else {
-    document.getElementById("feedback").innerText="🤖 Entendido: "+r+". ¿Quieres que te explique de nuevo "+temaActual+"?";
-    hablar("Entendido. ¿Quieres que te explique de nuevo "+temaActual+"?");
-    document.getElementById("respuestaInput").value="";
-  }
-}
-function aprenderTemaNuevo(nombreTema){
-  document.getElementById("feedback").innerText="🤖 Buscando información real sobre: "+nombreTema+". Pronto aprenderé este tema para enseñártelo con imágenes y voz.";
-  hablar("Estoy aprendiendo sobre "+nombreTema+" para enseñártelo con imágenes y voz.");
-}
-actualizarGrados();
-document.getElementById("xpTexto").innerText="⭐ XP: 0";
-document.getElementById("nivelActualTexto").innerText="Nivel: Estudiante";
-</script>
+    function inicializarGrados() {
+      const gradoSel = document.getElementById("gradoSelect");
+      gradoSel.innerHTML = "";
+      [...Object.keys(GRADOS_ESCOLARES), "Preuniversitarios", "Universitarios"].forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g;
+        opt.textContent = g;
+        gradoSel.appendChild(opt);
+      });
+      alCambiarGrado();
+    }
+
+    function alCambiarGrado() {
+      const grado = document.getElementById("gradoSelect").value;
+      const bloqueCarrera = document.getElementById("bloqueCarrera");
+      const bloqueCiclo = document.getElementById("bloqueCiclo");
+      const carreraSel = document.getElementById("carreraSelect");
+
+      if (grado === "Preuniversitarios" || grado === "Universitarios") {
+        bloqueCarrera.classList.remove("oculto");
+        bloqueCiclo.classList.remove("oculto");
+        const fuente = grado === "Preuniversitarios" ? PREUNIVERSITARIOS_CARRERAS : UNIVERSITARIOS_CARRERAS;
+        carreraSel.innerHTML = "";
+        Object.keys(fuente).forEach(carrera => {
+          const opt = document.createElement("option");
+          opt.value = carrera;
+          opt.textContent = carrera;
+          carreraSel.appendChild(opt);
+        });
+        alCambiarCarrera();
+      } else {
+        bloqueCarrera.classList.add("oculto");
+        bloqueCiclo.classList.add("oculto");
+        cargarCursos();
+      }
+    }
+
+    function alCambiarCarrera() {
+      const grado = document.getElementById("gradoSelect").value;
+      const carrera = document.getElementById("carreraSelect").value;
+      const cicloSel = document.getElementById("cicloSelect");
+      const fuente = grado === "Preuniversitarios" ? PREUNIVERSITARIOS_CARRERAS : UNIVERSITARIOS_CARRERAS;
+      const ciclos = Object.keys((fuente[carrera]) || {});
+      cicloSel.innerHTML = "";
+      ciclos.forEach(ciclo => {
+        const opt = document.createElement("option");
+        opt.value = ciclo;
+        opt.textContent = ciclo;
+        cicloSel.appendChild(opt);
+      });
+      cargarCursos();
+    }
+
+    function obtenerMapaCursosActual() {
+      const grado = document.getElementById("gradoSelect").value;
+      if (grado === "Preuniversitarios") {
+        const carrera = document.getElementById("carreraSelect").value;
+        const ciclo = document.getElementById("cicloSelect").value;
+        return (PREUNIVERSITARIOS_CARRERAS[carrera] && PREUNIVERSITARIOS_CARRERAS[carrera][ciclo]) || {};
+      }
+      if (grado === "Universitarios") {
+        const carrera = document.getElementById("carreraSelect").value;
+        const ciclo = document.getElementById("cicloSelect").value;
+        return (UNIVERSITARIOS_CARRERAS[carrera] && UNIVERSITARIOS_CARRERAS[carrera][ciclo]) || {};
+      }
+      return GRADOS_ESCOLARES[grado] || {};
+    }
+
+    function cargarCursos() {
+      const mapaCursos = obtenerMapaCursosActual();
+      const cursoSel = document.getElementById("cursoSelect");
+      cursoSel.innerHTML = "";
+      Object.keys(mapaCursos).forEach(curso => {
+        const opt = document.createElement("option");
+        opt.value = curso;
+        opt.textContent = curso;
+        cursoSel.appendChild(opt);
+      });
+      cargarTemas();
+    }
+
+    function cargarTemas() {
+      const mapaCursos = obtenerMapaCursosActual();
+      const curso = document.getElementById("cursoSelect").value;
+      const temaSel = document.getElementById("temaSelect");
+      const chips = document.getElementById("chipsTemario");
+      temaSel.innerHTML = "";
+      chips.innerHTML = "";
+
+      const temas = mapaCursos[curso] || [];
+      temas.forEach((tema, idx) => {
+        const opt = document.createElement("option");
+        opt.value = tema;
+        opt.textContent = tema;
+        temaSel.appendChild(opt);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = tema;
+        btn.onclick = () => {
+          temaSel.value = tema;
+          document.getElementById("temaInput").value = tema;
+          procesarClase(false);
+        };
+        chips.appendChild(btn);
+
+        if (idx === 0) document.getElementById("temaInput").value = tema;
+      });
+    }
+
+    function sincronizarTema() {
+      document.getElementById("temaInput").value = document.getElementById("temaSelect").value;
+    }
+
+    function obtenerEtiquetaRuta() {
+      const grado = document.getElementById("gradoSelect").value;
+      const curso = document.getElementById("cursoSelect").value;
+      if (grado === "Preuniversitarios" || grado === "Universitarios") {
+        const carrera = document.getElementById("carreraSelect").value;
+        const ciclo = document.getElementById("cicloSelect").value;
+        return `${grado} · ${carrera} · ${ciclo} · ${curso}`;
+      }
+      return `${grado} · ${curso}`;
+    }
+
+    function hablar(texto) {
+      ultimoTexto = texto;
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(texto);
+      u.lang = "es-PE";
+      u.onstart = () => {
+        document.getElementById("estadoVoz").textContent = "Tutor IA explicando con escena sincronizada...";
+      };
+      u.onend = () => {
+        document.getElementById("estadoVoz").textContent = 'Listo — Di "Hola Tutor" o elige otro tema.';
+      };
+      window.speechSynthesis.speak(u);
+    }
+
+    function reproducirVoz() {
+      if (ultimoTexto) hablar(ultimoTexto);
+    }
+
+    async function llamarGemini(apiKey, systemPrompt, mensajes) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: mensajes
+        })
+      });
+      if (!res.ok) throw new Error(`Error ${res.status}`);
+      const data = await res.json();
+      return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+    }
+
+    async function generarImagen(apiKey, visualPrompt) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          instances: [{ prompt: visualPrompt }],
+          parameters: { sampleCount: 1 }
+        })
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const b64 = data.predictions?.[0]?.bytesBase64Encoded;
+      return b64 ? `data:image/png;base64,${b64}` : null;
+    }
+
+    function claseLocal(nombre, ruta, tema, esContinuacion) {
+      if (!esContinuacion) {
+        return {
+          texto: [
+            `¡Hola, ${nombre}! Clase completa en ${ruta} — Tema: "${tema}".`,
+            ``,
+            `1. Contexto en tu trayectoria: Este tema corresponde exactamente a tu ruta (${ruta}). Observa la escena visual sincronizada con "${tema}" para conectar la teoría con un ejemplo concreto.`,
+            `2. Desarrollo paso a paso: Revisamos los conceptos base, el procedimiento o fundamento principal y cómo se aplica sin dejar vacíos.`,
+            `3. Dinámica y aplicación: Veamos cómo aparece este tema en problemas, casos reales o evaluaciones de tu etapa.`,
+            `4. Pregunta interactiva: ${nombre}, ¿qué parte de "${tema}" quieres poner a prueba ahora con un ejemplo o pregunta?`
+          ].join("\n"),
+          visualPrompt: `Clear educational visual scene for ${tema} in ${ruta}, engaging modern illustration, dark background with warm amber highlights`
+        };
+      }
+      return {
+        texto: [
+          `Sigamos profundizando en "${tema}" (${ruta}), ${nombre}:`,
+          ``,
+          `• Casos avanzados y conexión con los siguientes ciclos: Analizamos cómo este tema sirve de base para cursos posteriores y cómo resolver situaciones más exigentes.`,
+          `• Tu turno: Cuéntame qué duda puntual te surge o intenta explicar un paso clave con tus palabras.`
+        ].join("\n"),
+        visualPrompt: `Detailed educational illustration expanding on ${tema}, clear visual narrative, dark modern aesthetic`
+      };
+    }
+
+    async function procesarClase(esContinuacion = false) {
+      const nombre = guardarPerfil();
+      const ruta = obtenerEtiquetaRuta();
+      const tema = document.getElementById("temaInput").value.trim() || document.getElementById("temaSelect").value;
+      const apiKey = document.getElementById("apiKeyInput").value.trim();
+
+      document.getElementById("etiquetaRuta").textContent = ruta;
+      document.getElementById("tituloTemaActual").textContent = tema;
+      document.getElementById("estadoVoz").textContent = "Preparando clase y escena visual...";
+
+      const promptUser = esContinuacion
+        ? `Profundiza en el tema "${tema}" dentro de la trayectoria "${ruta}", con ejemplos dinámicos y preguntas para ${nombre}.`
+        : `Explica de forma completa, clara, entretenida e interactiva el tema "${tema}" dentro de la trayectoria "${ruta}", hablando directamente con ${nombre}.`;
+
+      historialGemini.push({ role: "user", parts: [{ text: promptUser }] });
+
+      let textoFinal = "";
+      let visualPrompt = `Educational illustration about ${tema}`;
+
+      try {
+        if (apiKey) {
+          const sys = [
+            `Eres Tutor IA, un tutor educativo interactivo y enciclopédico para ${nombre}.`,
+            `Trayectoria actual: ${ruta}. Tema: ${tema}.`,
+            `No uses formato de pizarra; haz que la voz interactúe con la escena visual del tema y con ${nombre}.`,
+            `Da clases amplias, dinámicas y bien explicadas, adaptadas a la carrera y ciclo si corresponde, sin omitir fundamentos clave.`,
+            `Termina con una línea: VISUAL_PROMPT: <descripción breve en inglés de una ilustración educativa clara para el tema>.`
+          ].join("\n");
+
+          textoFinal = await llamarGemini(apiKey, sys, historialGemini.slice(-8));
+          const m = textoFinal.match(/VISUAL_PROMPT:\s*(.+)$/im);
+          if (m) {
+            visualPrompt = m[1].trim();
+            textoFinal = textoFinal.replace(/VISUAL_PROMPT:\s*.+$/im, "").trim();
+          }
+          const imgUrl = await generarImagen(apiKey, visualPrompt);
+          const imgEl = document.getElementById("imagenEscena");
+          if (imgUrl) {
+            imgEl.src = imgUrl;
+            imgEl.classList.add("visible");
+          }
+        } else {
+          const local = claseLocal(nombre, ruta, tema, esContinuacion);
+          textoFinal = local.texto;
+          visualPrompt = local.visualPrompt;
+          document.getElementById("imagenEscena").classList.remove("visible");
+        }
+      } catch (e) {
+        textoFinal = `No se pudo conectar con Gemini (${e.message}). Mostrando clase base:\n\n` +
+          claseLocal(nombre, ruta, tema, esContinuacion).texto;
+      }
+
+      historialGemini.push({ role: "model", parts: [{ text: textoFinal }] });
+      document.getElementById("narracionVoz").textContent =
+        `${textoFinal}\n\n[Escena visual vinculada: ${visualPrompt}]`;
+      hablar(textoFinal);
+    }
+
+    function escucharVoz(esHolaTutor) {
+      if (!SpeechRecognition) {
+        document.getElementById("estadoVoz").textContent = "Reconocimiento de voz no disponible en este navegador.";
+        return;
+      }
+      const rec = new SpeechRecognition();
+      rec.lang = "es-PE";
+      document.getElementById("estadoVoz").textContent = esHolaTutor
+        ? 'Escuchando... di "Hola Tutor"'
+        : "Escuchando tu tema o pregunta...";
+
+      rec.onresult = (e) => {
+        const dicho = e.results[0][0].transcript;
+        const nombre = guardarPerfil();
+        if (esHolaTutor) {
+          if (dicho.toLowerCase().includes("hola tutor")) {
+            const resto = dicho.replace(/hola tutor/i, "").trim();
+            if (resto) {
+              document.getElementById("temaInput").value = resto;
+              procesarClase(false);
+            } else {
+              const msg = `¡Hola ${nombre}! Aquí estoy, ¿qué tema de tu carrera o ciclo quieres estudiar hoy?`;
+              document.getElementById("narracionVoz").textContent = msg;
+              hablar(msg);
+            }
+          } else {
+            document.getElementById("estadoVoz").textContent = `Se escuchó "${dicho}". Di "Hola Tutor".`;
+          }
+        } else {
+          document.getElementById("temaInput").value = dicho;
+          procesarClase(false);
+        }
+      };
+      rec.start();
+    }
+
+    inicializarGrados();
+  </script>
 </body>
 </html>
