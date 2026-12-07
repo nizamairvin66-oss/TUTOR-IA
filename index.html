@@ -3,64 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TUTOR IA - PROFESOR VIRTUAL V2</title>
+<title>TUTOR IA - Profesor Virtual</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<style>
-body{ background: linear-gradient(180deg,#4c1d95,#1e3a8a,#0f172a) !important; }
-#diapositiva{ background: linear-gradient(135deg,#fef08a,#fde68a,#fff7cc) !important; color:#1e1b4b !important; border:4px solid #f59e0b; border-radius:16px; padding:16px; min-height:160px; box-shadow:0 4px 20px rgba(0,0,0,.4); }
-#diapositiva h3{ color:#7c3aed !important; font-size:20px; }
-#diapositiva p{ color:#1e1b4b !important; }
-#diapositiva img{ width:100%; border-radius:12px; margin:10px 0; max-height:220px; object-fit:cover; }
-#etapaSelect{ background:#fde047 !important; font-weight:bold; border:3px solid #eab308; color:#111 !important; }
-#gradoSelect{ background:#86efac !important; font-weight:bold; border:3px solid #22c55e; color:#111 !important; }
-#cursoSelect{ background:#93c5fd !important; font-weight:bold; border:3px solid #3b82f6; color:#111 !important; }
-#temaSelect{ background:#fda4af !important; font-weight:bold; border:3px solid #ec4899; color:#111 !important; }
-#nivelSelect{ background:#c4b5fd !important; font-weight:bold; border:3px solid #8b5cf6; color:#111 !important; }
-#cantidadExamen{ background:#ffffff !important; color:#111 !important; border:3px solid #f59e0b; }
-#respuestaInput{ background:#ffffff !important; color:#111 !important; border:3px solid #f97316; }
-#feedback{ color:#facc15 !important; font-weight:bold; }
-#estadoClase{ color:#a5f3fc !important; }
-#vozEstado{ color:#4ade80 !important; font-weight:bold; }
-#barraProgreso{ background:#334155; height:10px; border-radius:999px; overflow:hidden; }
-#barraFill{ background:#22c55e; height:100%; width:0%; transition:width .5s; }
-</style>
 </head>
-<body class="bg-slate-950 text-white p-3 max-w-2xl mx-auto">
-<h1 class="text-center font-bold text-xl text-teal-300">🎓 TUTOR IA - PROFESOR VIRTUAL V2</h1>
-<p class="text-center text-xs text-slate-400">Clase larga - Imagen - Voz - Examen A B C D E - Tarea A B C D E</p>
+<body class="bg-gradient-to-b from-teal-700 to-blue-900 min-h-screen p-3 text-white">
 
-<div class="bg-slate-900 p-3 rounded-xl mt-3 space-y-2">
-<p class="font-bold text-sm">1. Etapa:</p>
-<select id="etapaSelect" onchange="cambiarEtapa(this.value)" class="w-full p-2 rounded">
-<option>Primaria</option>
-<option>Secundaria</option>
-<option>Superior Técnica</option>
-<option>Universidad</option>
-</select>
-<p class="font-bold text-sm">2. Grado / Carrera:</p>
-<select id="gradoSelect" onchange="cambiarGrado(this.value)" class="w-full p-2 rounded"></select>
-<p class="font-bold text-sm">3. Curso:</p>
-<select id="cursoSelect" onchange="cambiarCurso(this.value)" class="w-full p-2 rounded"></select>
-<p class="font-bold text-sm">4. Tema:</p>
-<select id="temaSelect" onchange="cambiarTema(this.value)" class="w-full p-2 rounded"></select>
-<p class="font-bold text-sm">5. Nivel:</p>
-<select id="nivelSelect" onchange="cambiarNivel(this.value)" class="w-full p-2 rounded">
-<option>Nivel: Principiante / Fácil</option>
-<option>Nivel: Básico / Medio</option>
-<option>Nivel: Intermedio</option>
-<option>Nivel: Avanzado / Difícil</option>
+<div class="max-w-2xl mx-auto bg-white/10 rounded-xl p-4">
+<h1 class="text-2xl font-bold text-center">🤖 TUTOR IA</h1>
+<p class="text-center text-sm">Profesor Virtual - Explica, Practica, Corrige y Evalúa</p>
+
+<div class="grid grid-cols-2 gap-2 mt-4">
+<div>
+<label>Etapa:</label>
+<select id="etapa" onchange="cambiarEtapa()" class="w-full p-2 rounded text-black">
+<option value="Primaria">Primaria</option>
+<option value="Secundaria">Secundaria</option>
+<option value="Superior">Superior</option>
 </select>
 </div>
-
-<div id="diapositiva" class="mt-3">👋 ¡Hola! Elige tu grado, curso y tema, y presiona Iniciar Clase Larga.</div>
-
-<div id="barraProgreso" class="mt-2"><div id="barraFill"></div></div>
-<p id="progresoTexto" class="text-xs text-slate-300 mt-1">Progreso de clase: 0%</p>
+<div>
+<label>Nivel:</label>
+<select id="nivel" onchange="cambiarNivel()" class="w-full p-2 rounded text-black">
+<option value="Primaria">Primaria</option>
+<option value="Secundaria">Secundaria</option>
+<option value="Superior">Superior</option>
+</select>
 </div>
-<p id="estadoClase" class="text-sm text-white"></p>
+<div>
+<label>Grado:</label>
+<select id="grado" onchange="cambiarGrado()" class="w-full p-2 rounded text-black"></select>
+</div>
+<div>
+<label>Curso:</label>
+<select id="curso" onchange="cambiarCurso()" class="w-full p-2 rounded text-black"></select>
+</div>
 </div>
 
-<div class="grid grid-cols-2 gap-2 mt-3">
+<div class="mt-3">
+<label>Tema:</label>
+<select id="tema" onchange="cambiarTema()" class="w-full p-2 rounded text-black"></select>
+</div>
+
+<div id="diapositiva" class="mt-4 bg-white text-black rounded p-4 min-h-[140px]">
+<h3 class="font-bold text-teal-700 text-xl">👋 ¡Hola! Soy tu Tutor IA</h3>
+<p class="text-sm mt-2">Elige tu Grado, Curso y Tema, luego presiona "Hola Tutor" o "Iniciar Clase Larga".</p>
+</div>
+
+<div class="mt-3">
+<div class="bg-gray-300 rounded h-3 overflow-hidden"><div id="barraProgreso" class="bg-green-500 h-3" style="width:0%"></div></div>
+<p id="progresoTexto">Progreso de clase: 0%</p>
+</div>
+
+<p id="estadoClase" class="text-sm mt-2"></p>
+</div>
+<div class="max-w-2xl mx-auto mt-3">
+<div class="grid grid-cols-2 gap-2">
 <button onclick="activarHolaTutor()" class="bg-green-500 text-white p-3 rounded">🎤 Hola Tutor</button>
 <button onclick="iniciarClaseLarga()" class="bg-blue-500 text-white p-3 rounded">▶️ Iniciar Clase Larga</button>
 <button onclick="siguienteBloqueClase()" class="bg-yellow-500 text-black p-3 rounded">⏭️ Siguiente</button>
@@ -70,483 +67,278 @@ body{ background: linear-gradient(180deg,#4c1d95,#1e3a8a,#0f172a) !important; }
 <button onclick="darTareaTema()" class="bg-pink-500 text-white p-3 rounded">📚 Ver Tarea</button>
 <button onclick="irAReposoManual()" class="bg-gray-500 text-white p-3 rounded">😴 Dormir</button>
 </div>
+
+<div class="mt-3">
+<label>Cantidad Examen / Tarea:</label>
+<input id="cantidadExamen" type="number" value="5" class="w-full p-2 rounded text-black">
+</div>
+
+<div class="mt-3 flex gap-2">
+<input id="respuestaInput" placeholder="Escribe o di tu respuesta..." class="flex-1 p-3 rounded text-black">
+<button onclick="responderTextoInteligente()" class="bg-green-600 text-white px-4 rounded">Enviar</button>
+</div>
+
+<div id="feedback" class="mt-2"></div>
+<div id="vozEstado" class="mt-1 text-sm"></div>
+<div id="xpTexto" class="text-sm"></div>
+<div id="nivelActualTexto" class="text-sm"></div>
+</div>
+
 <script>
-// ============ MALLA ============
-let GRADOS_POR_ETAPA = {
-"Primaria": ["1° y 2° Primaria","3° y 4° Primaria","5° y 6° Primaria"],
-"Secundaria": ["1° Secundaria","2° Secundaria","3° Secundaria","4° Secundaria","5° Secundaria"],
-"Superior Técnica": ["Administración","Contabilidad","Enfermería Técnica","Computación e Informática","Electricidad","Mecánica","Gastronomía"],
-"Universidad": ["Derecho","Ingeniería de Sistemas","Administración","Contabilidad","Medicina","Enfermería","Educación","Psicología","Ingeniería Civil","Arquitectura"]
+let REGLAS_IA = {
+  nombre: "Tutor IA - Profesor Virtual",
+  reglas: [
+    "1. Nunca inventar datos. Si no sabes algo, decir: No estoy seguro, vamos a verificarlo juntos.",
+    "2. Explicar siempre con informacion real basada en MINEDU y libros oficiales.",
+    "3. Lenguaje claro, respetuoso y seguro para ninos y jovenes.",
+    "4. No dar contenido peligroso, violento o inapropiado para la edad.",
+    "5. Si el usuario dice algo incorrecto, corregirlo con carino, sin burlarse.",
+    "6. Siempre sincronizar imagen, texto y voz al mismo tiempo.",
+    "7. Terminar cada clase con una pregunta para verificar que aprendio."
+  ]
 };
-let CURSOS_POR_GRADO = {
-"1° y 2° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Inglés","Arte"],
-"3° y 4° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Inglés","Arte"],
-"5° y 6° Primaria": ["Comunicación","Matemática","Ciencia y Tecnología","Personal Social","Inglés","Arte","Educación Física"],
-"1° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Arte","Educación Física"],
-"2° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Arte","Educación Física"],
-"3° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Arte","Educación Física"],
-"4° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Educación para el Trabajo"],
-"5° Secundaria": ["Comunicación","Matemática","Ciencia y Tecnología","Ciencias Sociales","Inglés","Educación para el Trabajo"],
-"Administración": ["Administración General","Marketing","Finanzas","Recursos Humanos","Economía"],
-"Contabilidad": ["Contabilidad General","Costos","Finanzas","Auditoría","Tributación"],
-"Enfermería Técnica": ["Anatomía","Primeros Auxilios","Farmacología","Salud Comunitaria"],
-"Computación e Informática": ["Programación","Base de Datos","Redes","Ofimática","Diseño Web"],
-"Electricidad": ["Electricidad Básica","Circuitos","Instalaciones Eléctricas","Electrónica"],
-"Mecánica": ["Mecánica Básica","Motores","Mantenimiento","Dibujo Técnico"],
-"Gastronomía": ["Cocina Peruana","Repostería","Nutrición","Administración de Restaurantes"],
-"Derecho": ["Derecho Civil","Derecho Penal","Derecho Constitucional","Derecho Laboral","Derecho Comercial"],
-"Ingeniería de Sistemas": ["Programación","Base de Datos","Redes","Ecuaciones Lineales","Cálculo","Inteligencia Artificial"],
-"Medicina": ["Anatomía","Fisiología","Bioquímica","Farmacología","Patología"],
-"Enfermería": ["Anatomía","Fisiología","Primeros Auxilios","Salud Comunitaria","Farmacología"],
-"Educación": ["Psicología Educativa","Didáctica","Comunicación","Matemática","Gestión Educativa"],
-"Psicología": ["Psicología General","Psicología del Desarrollo","Psicología Clínica","Psicología Educativa"],
-"Ingeniería Civil": ["Cálculo","Física","Resistencia de Materiales","Topografía","Construcción"],
-"Arquitectura": ["Dibujo Arquitectónico","Historia de la Arquitectura","Diseño","Construcción","Urbanismo"]
+
+const MALLA = {
+  "Primaria": {
+    "1° Primaria": {
+      "Comunicación": ["Las Vocales","Las Sílabas","Comprensión de Textos"],
+      "Matemática": ["Los Números del 1 al 100","Sumas y Restas","Figuras Geométricas"],
+      "Ciencia": ["Mi Cuerpo","Los Animales","Las Plantas"]
+    },
+    "2° Primaria": {
+      "Comunicación": ["Las Sílabas","Oraciones","Comprensión de Textos"],
+      "Matemática": ["Sumas Llevando","Restas","Multiplicación"],
+      "Ciencia": ["Los Seres Vivos","El Agua","El Aire"]
+    },
+    "3° Primaria": {
+      "Comunicación": ["Comprensión de Textos","El Cuento","La Oración"],
+      "Matemática": ["Multiplicación","División","Fracciones"],
+      "Ciencia": ["El Sistema Solar","Los Ecosistemas","El Cuerpo Humano"]
+    },
+    "4° Primaria": {
+      "Comunicación": ["Comprensión de Textos","El Texto Narrativo","Gramática"],
+      "Matemática": ["Fracciones","Decimales","Geometría"],
+      "Ciencia": ["La Materia","La Energía","El Planeta Tierra"]
+    },
+    "5° Primaria": {
+      "Comunicación": ["Comprensión de Textos","El Texto Argumentativo","Ortografía"],
+      "Matemática": ["Porcentajes","Áreas","Volúmenes"],
+      "Ciencia": ["El Sistema Digestivo","El Sistema Respiratorio","Los Recursos Naturales"]
+    },
+    "6° Primaria": {
+      "Comunicación": ["Comprensión de Textos","El Ensayo","Redacción"],
+      "Matemática": ["Regla de Tres","Estadística","Geometría"],
+      "Ciencia": ["La Electricidad","El Medio Ambiente","El Universo"]
+    }
+  },
+  "Secundaria": {
+    "1° Secundaria": {
+      "Comunicación": ["Comprensión de Textos","El Texto Expositivo","Gramática"],
+      "Matemática": ["Números Enteros","Álgebra Básica","Geometría"],
+      "Ciencia y Tecnología": ["La Célula","La Materia","El Método Científico"],
+      "Computación": ["Java desde Cero","Algoritmos","Internet"]
+    },
+    "2° Secundaria": {
+      "Comunicación": ["Comprensión de Textos","El Debate","Literatura"],
+      "Matemática": ["Ecuaciones","Proporcionalidad","Estadística"],
+      "Ciencia y Tecnología": ["El Sistema Solar","La Energía","Los Ecosistemas"],
+      "Computación": ["Java desde Cero","Programación Básica","Bases de Datos"]
+    },
+    "3° Secundaria": {
+      "Comunicación": ["Comprensión de Textos","El Ensayo","Ortografía"],
+      "Matemática": ["Álgebra","Funciones","Trigonometría"],
+      "Ciencia y Tecnología": ["Física Básica","Química Básica","Biología"],
+      "Computación": ["Java desde Cero","Python Básico","IA y Ciencia de Datos"]
+    },
+    "4° Secundaria": {
+      "Comunicación": ["Comprensión de Textos","El Texto Argumentativo","Literatura Peruana"],
+      "Matemática": ["Trigonometría","Geometría Analítica","Estadística"],
+      "Ciencia y Tecnología": ["Física","Química Orgánica","Genética"],
+      "Computación": ["Java desde Cero","Python Básico","IA y Ciencia de Datos"]
+    },
+    "5° Secundaria": {
+      "Comunicación": ["Comprensión de Textos","Redacción Académica","Literatura Universal"],
+      "Matemática": ["Cálculo Básico","Probabilidad","Estadística"],
+      "Ciencia y Tecnología": ["Física Avanzada","Química","Biología Avanzada"],
+      "Computación": ["Java desde Cero","Python Avanzado","IA y Ciencia de Datos"]
+    }
+  },
+  "Superior": {
+    "1° Ciclo": {
+      "IA y Ciencia de Datos": ["Introducción a la IA","Python Básico","Estadística"],
+      "Programación": ["Java desde Cero","Algoritmos","Estructuras de Datos"],
+      "Comunicación": ["Comprensión de Textos","Redacción Académica","Oratoria"]
+    },
+    "2° Ciclo": {
+      "IA y Ciencia de Datos": ["Machine Learning","Visualización de Datos","Bases de Datos"],
+      "Programación": ["Java Avanzado","Python Avanzado","Desarrollo Web"],
+      "Comunicación": ["Comprensión de Textos","Investigación","Ética"]
+    }
+  }
 };
-let TEMAS = {
-"Comunicación": ["Comprensión lectora","La oración","El cuento","La descripción","El sustantivo","El verbo","Signos de puntuación"],
-"Matemática": ["Suma y resta","Multiplicación","División","Fracciones","Geometría","Porcentajes","Ecuaciones Lineales","Problemas de la vida real"],
-"Ciencia y Tecnología": ["Fotosíntesis","El cuerpo humano","El agua","Los animales","El sistema solar","La energía","La célula","El ecosistema"],
-"Personal Social": ["Mi familia","Mi comunidad","El Perú","Nuestros héroes","El cuidado del ambiente"],
-"Ciencias Sociales": ["La historia del Perú","La geografía","La economía","Ciudadanía","La cultura peruana"],
-"Inglés": ["Hello and Goodbye","My family","Colors and Animals","My house","Daily routines","Numbers"],
-"Arte": ["Los colores","El dibujo","La música","El teatro"],
-"Educación Física": ["El cuerpo en movimiento","Los juegos","Deportes","Vida saludable"],
-"Educación para el Trabajo": ["Emprendimiento","Proyectos","Oficios","Trabajo en equipo"],
-"Programación": ["Variables","Condicionales","Bucles","Funciones","Ecuaciones Lineales"],
-"Base de Datos": ["Qué es una base de datos","Tablas","Consultas SQL","Diseño"],
-"Redes": ["Qué es una red","Internet","Seguridad","WiFi"],
-"Cálculo": ["Límites","Derivadas","Integrales","Funciones"],
-"Ecuaciones Lineales": ["Qué es una ecuación","Resolver x + 3 = 7","Ecuaciones con dos variables","Problemas de la vida real"],
-"Inteligencia Artificial": ["Qué es la IA","Cómo aprende una IA","Chatbots","Usos en la vida real"],
-"Derecho Civil": ["La persona","La familia","Contratos","Propiedad"],
-"Derecho Penal": ["El delito","La pena","El proceso penal"],
-"Anatomía": ["El cuerpo humano","Los huesos","Los músculos","Los órganos"],
-"Marketing": ["Qué es marketing","El cliente","Publicidad","Ventas"]
+
+let CLASES_COMPLETAS = {
+  "Las Vocales": [
+    {titulo:"Las Vocales - A E I O U", imagen:"🔤", texto:"Las vocales son A, E, I, O, U. Son la base para leer y escribir.", voz:"Las vocales son A, E, I, O, U. Son la base para leer y escribir."},
+    {titulo:"La A de Avión", imagen:"✈️", texto:"A de Avión. La A suena aaaa, como en Avión y Árbol.", voz:"A de Avión. La A suena aaaa, como en Avión y Árbol."},
+    {titulo:"La E de Elefante", imagen:"🐘", texto:"E de Elefante. La E suena eeee.", voz:"E de Elefante. La E suena eeee."},
+    {titulo:"La I de Iguana", imagen:"🦎", texto:"I de Iguana. La I suena iiii.", voz:"I de Iguana. La I suena iiii."},
+    {titulo:"La O de Oso", imagen:"🐻", texto:"O de Oso. La O suena oooo.", voz:"O de Oso. La O suena oooo."},
+    {titulo:"La U de Uva", imagen:"🍇", texto:"U de Uva. La U suena uuuu.", voz:"U de Uva. La U suena uuuu."}
+  ],
+  "Las Sílabas": [
+    {titulo:"¿Qué es una sílaba?", imagen:"📖", texto:"Una sílaba es cada golpe de voz en una palabra. Ejemplo: ca-sa, tiene 2 sílabas.", voz:"Una sílaba es cada golpe de voz en una palabra. Ejemplo: ca-sa, tiene 2 sílabas."},
+    {titulo:"Sílabas con M", imagen:"🐵", texto:"Ma, Me, Mi, Mo, Mu. Ejemplo: Ma-má, Me-sa, Mi-mo, Mo-no, Mu-ro.", voz:"Ma, Me, Mi, Mo, Mu. Ejemplo: Mamá, Mesa, Mimo, Mono, Muro."},
+    {titulo:"Sílabas con P", imagen:"🍐", texto:"Pa, Pe, Pi, Po, Pu. Ejemplo: Pa-pa, Pe-lo, Pi-no, Po-llo, Pu-ma.", voz:"Pa, Pe, Pi, Po, Pu. Ejemplo: Papá, Pelo, Pino, Pollo, Puma."},
+    {titulo:"Practica", imagen:"✍️", texto:"Separa en sílabas: casa, pelota, mariposa. ¿Cuántas sílabas tiene cada una?", voz:"Practica. Separa en sílabas: casa, pelota, mariposa. ¿Cuántas sílabas tiene cada una?"}
+  ]
 };
-function obtenerTemas(curso){ if(TEMAS[curso]) return TEMAS[curso]; return ["Tema 1: Introducción","Tema 2: Conceptos básicos","Tema 3: Ejemplos","Tema 4: Práctica","Tema 5: Repaso"]; }
+let etapaActual="Primaria", nivelActual="Primaria", gradoActual="", cursoActual="", temaActual="";
+let diapositivaActual=0, xp=0, modoExamen=false, preguntaActual=0, preguntasExamen=[];
 
-// ============ IMÁGENES SINCRONIZADAS POR TEMA ============
-function imagenPorTema(tema){
-let t = tema.toLowerCase();
-if(t.includes("porcentaje")) return "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80";
-if(t.includes("fraccion") || t.includes("fracción")) return "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=800&q=80";
-if(t.includes("ecuacion") || t.includes("ecuación") || t.includes("matemática") || t.includes("multiplic") || t.includes("suma") || t.includes("divisi")) return "https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=800&q=80";
-if(t.includes("geometr")) return "https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=800&q=80";
-if(t.includes("fotosintesis") || t.includes("fotosíntesis") || t.includes("planta") || t.includes("ecosistema")) return "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=800&q=80";
-if(t.includes("cuerpo") || t.includes("anatom") || t.includes("célula") || t.includes("celula")) return "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80";
-if(t.includes("sistema solar") || t.includes("energía") || t.includes("energia") || t.includes("agua")) return "https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?w=800&q=80";
-if(t.includes("animal")) return "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=800&q=80";
-if(t.includes("historia") || t.includes("perú") || t.includes("peru") || t.includes("geograf")) return "https://images.unsplash.com/photo-1526392060635-9d6019884377?w=800&q=80";
-if(t.includes("comprensi") || t.includes("cuento") || t.includes("oraci") || t.includes("verbo") || t.includes("sustantivo") || t.includes("comunicaci")) return "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80";
-if(t.includes("inglés") || t.includes("ingles") || t.includes("hello") || t.includes("family")) return "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&q=80";
-if(t.includes("programaci") || t.includes("base de datos") || t.includes("redes") || t.includes("inteligencia") || t.includes("sistemas")) return "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80";
-if(t.includes("derecho") || t.includes("persona") || t.includes("contrato") || t.includes("delito")) return "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80";
-if(t.includes("marketing") || t.includes("administr") || t.includes("finanzas") || t.includes("contabilidad")) return "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80";
-if(t.includes("arte") || t.includes("color") || t.includes("dibujo") || t.includes("música")) return "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&q=80";
-return "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80";
-}
-
-// ============ CLASES LARGAS - 6 BLOQUES ============
-function crearClaseGenerica(tema, curso){
-return [
-{ titulo:"1. Bienvenida - " + tema, img:imagenPorTema(tema), texto:"<p>Bienvenidos a la clase de <b>" + tema + "</b> del curso de " + curso + ".</p><p>Hoy vamos a aprender este tema desde cero, paso a paso. No necesitas saber nada antes, yo te guío.</p><p><b>Objetivo:</b> Al final vas a saber qué es " + tema + ", cómo se usa, y vas a resolver ejercicios tú solo.</p><p>Di <b>sí</b> o presiona <b>Siguiente</b> para empezar.</p>", voz:"Bienvenidos a la clase de " + tema + " del curso de " + curso + ". Hoy vamos a aprender este tema desde cero, paso a paso. Al final vas a saber qué es, cómo se usa, y vas a resolver ejercicios tú solo. Di sí para empezar.", pregunta:"", respuesta:"" },
-{ titulo:"2. Teoría Completa - ¿Qué es " + tema + "?", img:imagenPorTema(tema), texto:"<p><b>Definición:</b> " + tema + " es un tema fundamental de " + curso + " que usamos todos los días para entender el mundo, tomar decisiones y resolver problemas.</p><p><b>¿Por qué es importante?</b></p><p>1. Te ayuda a pensar con lógica.<br>2. Te sirve en tu vida diaria, en el trabajo y en los estudios.<br>3. Es la base para temas más avanzados.</p><p><b>Recuerda:</b> Definición, fórmula, pasos, ejemplo y práctica. Si dominas esos 5, ya dominas el tema.</p>", voz:"Vamos con la teoría completa. " + tema + " es un tema fundamental de " + curso + " que usamos todos los días. Es importante porque te ayuda a pensar con lógica, te sirve en tu vida diaria y es la base para temas más avanzados. Recuerda 5 cosas: definición, fórmula, pasos, ejemplo y práctica.", pregunta:"", respuesta:"" },
-{ titulo:"3. Pasos y Fórmula - Cómo resolver " + tema, img:imagenPorTema(tema), texto:"<p><b>PASO 1:</b> Lee bien el problema. ¿Qué te piden? ¿Qué datos tienes?</p><p><b>PASO 2:</b> Escribe los datos y la fórmula.</p><p><b>PASO 3:</b> Reemplaza los números.</p><p><b>PASO 4:</b> Resuelve paso a paso, sin apurarte.</p><p><b>PASO 5:</b> Verifica tu respuesta. ¿Tiene sentido?</p><p><b>Error común:</b> Apurarse y no leer. Primero entiende, después resuelve.</p>", voz:"Ahora los pasos. Paso 1, lee bien el problema. Paso 2, escribe los datos y la fórmula. Paso 3, reemplaza los números. Paso 4, resuelve paso a paso sin apurarte. Paso 5, verifica tu respuesta. El error más común es apurarse sin leer. Primero entiende, después resuelve.", pregunta:"", respuesta:"" },
-{ titulo:"4. Ejemplo 1 Resuelto", img:imagenPorTema(tema), texto:"<p><b>Ejemplo 1:</b> Imagina un problema de " + tema + ".</p><p><b>Datos:</b> Tienes 100 unidades en total.</p><p><b>Pregunta:</b> ¿Cuánto es la mitad?</p><p><b>Solución:</b><br>1. La mitad es dividir entre 2.<br>2. 100 dividido entre 2 es 50.<br>3. Respuesta: 50.</p>", voz:"Ejemplo 1 resuelto. Tienes 100 unidades. ¿Cuánto es la mitad? La mitad es dividir entre 2. 100 dividido entre 2 es 50. Respuesta, 50.", pregunta:"", respuesta:"" },
-{ titulo:"5. Tu turno - Practiquemos", img:imagenPorTema(tema), texto:"<p><b>Ahora te toca a ti.</b></p><p><b>Pregunta:</b> Si tienes 200 y le quitas 50, ¿cuánto te queda?</p><p>Piensa: 200 menos 50. Dime tu respuesta.</p>", voz:"Ahora te toca a ti. Si tienes 200 y le quitas 50, ¿cuánto te queda? Piensa, 200 menos 50. Dime tu respuesta.", pregunta:"Si tienes 200 y le quitas 50, ¿cuánto te queda?", respuesta:"150" },
-{ titulo:"6. Resumen + Cierre", img:imagenPorTema(tema), texto:"<p><b>Resumen:</b></p><p>✅ Aprendiste qué es " + tema + ".<br>✅ Aprendiste los 5 pasos.<br>✅ Viste ejemplos.<br>✅ Practicaste tú solo.</p><p><b>Tarea:</b> Resuelve 3 ejercicios de " + tema + " en tu cuaderno.</p><p>Ahora presiona <b>Empezar Examen Final</b> con alternativas A B C D E.</p>", voz:"Resumen. Aprendiste qué es " + tema + ". Aprendiste los 5 pasos. Viste ejemplos y practicaste tú solo. Tu tarea es resolver 3 ejercicios en tu cuaderno. Ahora presiona Empezar Examen Final.", pregunta:"", respuesta:"" }
-];
-}
-let CLASES_ESPECIALES = {};
-CLASES_ESPECIALES["Porcentajes"] = [
-{ titulo:"1. Bienvenida - Porcentajes", img:imagenPorTema("Porcentajes"), texto:"<p>Bienvenidos a <b>Porcentajes</b>, uno de los temas más útiles de Matemática.</p><p>Los porcentajes están en las tiendas, descuentos, notas, bancos, en todos lados.</p><p><b>Objetivo:</b> Al final vas a saber calcular cualquier porcentaje sin miedo.</p>", voz:"Bienvenidos a Porcentajes, uno de los temas más útiles de Matemática. Los porcentajes están en las tiendas, en los descuentos, en las notas, en todos lados. Al final vas a saber calcular cualquier porcentaje sin miedo.", pregunta:"", respuesta:"" },
-{ titulo:"2. Teoría - ¿Qué es un porcentaje?", img:imagenPorTema("Porcentajes"), texto:"<p><b>Definición:</b> Un porcentaje es una parte de 100. El símbolo es %.</p><p>50% significa 50 de cada 100. 25% significa 25 de cada 100. 100% significa todo.</p><p><b>Ejemplo de la vida:</b> Si un polo cuesta 100 soles y tiene 20% de descuento, pagas menos.</p>", voz:"¿Qué es un porcentaje? Es una parte de 100. 50 por ciento significa 50 de cada 100. 25 por ciento significa 25 de cada 100. 100 por ciento significa todo.", pregunta:"", respuesta:"" },
-{ titulo:"3. Fórmula y Pasos", img:imagenPorTema("Porcentajes"), texto:"<p><b>Fórmula:</b> Porcentaje = (Parte / Total) x 100</p><p><b>Para hallar el % de un número:</b> Multiplica el número por el porcentaje y divide entre 100.</p><p><b>PASOS:</b><br>1. Identifica el total y el porcentaje.<br>2. Multiplica: total x porcentaje.<br>3. Divide entre 100.</p><p><b>Truco:</b> 10% de 200 es 20. 50% es la mitad. 25% es la cuarta parte.</p>", voz:"Fórmula. Porcentaje es igual a parte dividido entre total, por 100. Para hallar el porcentaje de un número, multiplica por el porcentaje y divide entre 100. Truco, 10 por ciento de 200 es 20. 50 por ciento es la mitad.", pregunta:"", respuesta:"" },
-{ titulo:"4. Ejemplo 1 - Descuento", img:imagenPorTema("Porcentajes"), texto:"<p><b>Problema:</b> Un polo cuesta 100 soles y tiene 20% de descuento. ¿Cuánto pagas?</p><p><b>Paso 1:</b> 20% de 100 = 20 soles de descuento.</p><p><b>Paso 2:</b> 100 - 20 = 80 soles.</p><p><b>Respuesta: Pagas 80 soles.</b></p>", voz:"Ejemplo 1. Un polo cuesta 100 soles y tiene 20 por ciento de descuento. ¿Cuánto pagas? 20 por ciento de 100 es 20 soles. 100 menos 20 es 80. Pagas 80 soles.", pregunta:"", respuesta:"" },
-{ titulo:"5. Tu turno", img:imagenPorTema("Porcentajes"), texto:"<p><b>Pregunta:</b> ¿Cuánto es el 50% de 200?</p><p>Recuerda: 50% es la mitad. La mitad de 200 es...</p>", voz:"Ahora te toca a ti. ¿Cuánto es el 50 por ciento de 200? Recuerda, 50 por ciento es la mitad. Dime tu respuesta.", pregunta:"¿Cuánto es el 50% de 200?", respuesta:"100" },
-{ titulo:"6. Resumen", img:imagenPorTema("Porcentajes"), texto:"<p><b>Resumen:</b><br>✅ Porcentaje = parte de 100.<br>✅ Fórmula: total x % / 100.<br>✅ 50% = mitad, 25% = cuarta parte.</p><p><b>Tarea:</b> Calcula: 10% de 500, 25% de 400, 20% de 150.</p><p>Ahora haz tu examen con A B C D E.</p>", voz:"Resumen. Porcentaje es parte de 100. Fórmula, total por porcentaje dividido entre 100. 50 por ciento es la mitad. Tu tarea, calcula 10 por ciento de 500, 25 por ciento de 400, 20 por ciento de 150. Ahora haz tu examen.", pregunta:"", respuesta:"" }
-];
-// ============ PARTE 3 - ESTADO + VOZ + SELECTORES ============
-let etapaActual = "Primaria";
-let gradoActual = "1° y 2° Primaria";
-let cursoActual = "Comunicación";
-let temaActual = "Comprensión lectora";
-let nivelAprendizaje = "principiante";
-let xpTotal = 0;
-let recVivo = null;
-let vozActiva = false;
-let hablandoTutor = false;
-let enClaseLarga = false;
-let bloquesClase = [];
-let indiceBloque = 0;
-let preguntaClaseActual = "";
-let respuestaClaseActual = "";
-let bloqueActualTexto = "";
-let modoExamen = false;
-let examenPreguntas = [];
-let examenIndice = 0;
-let examenCorrectas = 0;
-let examenTotal = 5;
-let examenFallidas = [];
-let modoTarea = false;
-let tareaPreguntas = [];
-let tareaIndice = 0;
-let tareaCorrectas = 0;
-
-function mostrar(html){ document.getElementById("diapositiva").innerHTML = html; }
-function actualizarEstado(){
-document.getElementById("estadoClase").innerText = "Grado: " + gradoActual + " | Curso: " + cursoActual + " | Tema: " + temaActual;
-document.getElementById("xpTexto").innerText = "⭐ " + xpTotal + " XP";
-document.getElementById("nivelActualTexto").innerText = "Nivel adaptado: " + nivelAprendizaje;
-}
-function sumarXP(n){ xpTotal += n; actualizarEstado(); }
-function actualizarProgreso(){
-let p = bloquesClase.length ? Math.round((indiceBloque / bloquesClase.length) * 100) : 0;
-document.getElementById("barraFill").style.width = p + "%";
-document.getElementById("progresoTexto").innerText = "Progreso de clase: " + p + "% - Bloque " + (indiceBloque+1) + " de " + bloquesClase.length;
-}
-function cambiarNivel(v){
-if(v.includes("Principiante")) nivelAprendizaje = "principiante";
-else if(v.includes("Básico")) nivelAprendizaje = "básico";
-else if(v.includes("Intermedio")) nivelAprendizaje = "intermedio";
-else nivelAprendizaje = "avanzado";
-actualizarEstado();
-document.getElementById("feedback").innerText = "Nivel cambiado a " + nivelAprendizaje;
-}
-function llenarSelect(id, lista, seleccionado){
-let s = document.getElementById(id);
-s.innerHTML = "";
-lista.forEach(function(x){
-let o = document.createElement("option");
-o.text = x; o.value = x;
-if(x === seleccionado) o.selected = true;
-s.appendChild(o);
-});
-}
-function cambiarEtapa(v){
-etapaActual = v;
-let grados = GRADOS_POR_ETAPA[v] || ["1° y 2° Primaria"];
-gradoActual = grados[0];
-llenarSelect("gradoSelect", grados, gradoActual);
-cambiarGrado(gradoActual);
-hablar("Listo, ahora estamos en " + v + ", en " + gradoActual + ". Elige tu curso.");
-}
-function cambiarGrado(v){
-gradoActual = v;
-let cursos = CURSOS_POR_GRADO[v] || ["Comunicación"];
-cursoActual = cursos[0];
-llenarSelect("cursoSelect", cursos, cursoActual);
-cambiarCurso(cursoActual);
-}
-function cambiarCurso(v){
-cursoActual = v;
-let temas = obtenerTemas(v);
-temaActual = temas[0];
-llenarSelect("temaSelect", temas, temaActual);
-actualizarEstado();
-}
-function cambiarTema(v){
-temaActual = v;
-actualizarEstado();
-document.getElementById("feedback").innerText = "Tema elegido: " + v;
-hablar("Buena elección. Vamos con " + v + ". Presiona Iniciar Clase Larga para empezar.");
-}
 function hablar(texto){
-try{ speechSynthesis.cancel(); }catch(e){}
-let u = new SpeechSynthesisUtterance(texto);
-u.lang = "es-ES"; u.rate = 0.95; u.pitch = 1;
-u.onstart = function(){ hablandoTutor = true; };
-u.onend = function(){ hablandoTutor = false; };
-speechSynthesis.speak(u);
+  try{
+    document.getElementById("vozEstado").innerText = "🔊 Hablando: " + texto;
+    speechSynthesis.cancel();
+    let u = new SpeechSynthesisUtterance(texto);
+    u.lang="es-ES"; u.rate=0.9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function llenarSelect(id, lista){
+  let s=document.getElementById(id);
+  s.innerHTML="";
+  lista.forEach(function(x){ let o=document.createElement("option"); o.value=x; o.text=x; s.appendChild(o); });
+}
+function cambiarEtapa(){
+  etapaActual=document.getElementById("etapa").value;
+  nivelActual=etapaActual;
+  document.getElementById("nivel").value=etapaActual;
+  actualizarGrados();
+}
+function cambiarNivel(){
+  nivelActual=document.getElementById("nivel").value;
+  etapaActual=nivelActual;
+  document.getElementById("etapa").value=nivelActual;
+  actualizarGrados();
+}
+function actualizarGrados(){
+  let grados=Object.keys(MALLA[etapaActual]||{});
+  llenarSelect("grado", grados);
+  gradoActual=grados[0]||"";
+  actualizarCursos();
+}
+function cambiarGrado(){
+  gradoActual=document.getElementById("grado").value;
+  actualizarCursos();
+}
+function actualizarCursos(){
+  let cursos=Object.keys((MALLA[etapaActual]||{})[gradoActual]||{});
+  llenarSelect("curso", cursos);
+  cursoActual=cursos[0]||"";
+  actualizarTemas();
+}
+function cambiarCurso(){
+  cursoActual=document.getElementById("curso").value;
+  actualizarTemas();
+}
+function actualizarTemas(){
+  let temas=(((MALLA[etapaActual]||{})[gradoActual]||{})[cursoActual]||[]);
+  llenarSelect("tema", temas);
+  temaActual=temas[0]||"";
+}
+function cambiarTema(){
+  temaActual=document.getElementById("tema").value;
+  diapositivaActual=0;
+}
+function getClaseActual(){
+  if(CLASES_COMPLETAS[temaActual]) return CLASES_COMPLETAS[temaActual];
+  return [
+    {titulo: temaActual + " - ¿Qué es?", imagen:"📚", texto:"Hoy aprenderemos "+temaActual+" en "+cursoActual+". Es un tema importante de "+gradoActual+".", voz:"Hoy aprenderemos "+temaActual+" en "+cursoActual+". Es un tema importante de "+gradoActual+"."},
+    {titulo: temaActual + " - Idea principal", imagen:"💡", texto:"La idea principal de "+temaActual+" es entenderlo paso a paso, con ejemplos de tu vida diaria.", voz:"La idea principal de "+temaActual+" es entenderlo paso a paso, con ejemplos de tu vida diaria."},
+    {titulo: temaActual + " - Ejemplo", imagen:"✏️", texto:"Ejemplo de "+temaActual+": piensa en un ejemplo de tu casa o tu colegio y aplícalo.", voz:"Ejemplo de "+temaActual+": piensa en un ejemplo de tu casa o tu colegio y aplícalo."},
+    {titulo: temaActual + " - Practica", imagen:"✅", texto:"Ahora practica: ¿Qué aprendiste hoy de "+temaActual+"? Dímelo con tus palabras.", voz:"Ahora practica: ¿Qué aprendiste hoy de "+temaActual+"? Dímelo con tus palabras."}
+  ];
+}
+function mostrarDiapositivaSincronizada(){
+  let clase=getClaseActual();
+  let d=clase[diapositivaActual];
+  document.getElementById("diapositiva").innerHTML="<h3 class='font-bold text-teal-700 text-xl'>"+d.titulo+"</h3><div class='text-6xl text-center my-3'>"+d.imagen+"</div><p class='text-sm mt-2'>"+d.texto+"</p>";
+  document.getElementById("estadoClase").innerText="Tema: "+temaActual+" • Diapositiva "+(diapositivaActual+1)+" de "+clase.length+" • Imagen y voz sincronizadas";
+  let porc=Math.round(((diapositivaActual+1)/clase.length)*100);
+  document.getElementById("barraProgreso").style.width=porc+"%";
+  document.getElementById("progresoTexto").innerText="Progreso de clase: "+porc+"%";
+  hablar(d.voz);
 }
 function activarHolaTutor(){
-vozActiva = true;
-document.getElementById("vozEstado").innerText = "🎤 Voz en vivo: ENCENDIDA - Te estoy escuchando";
-hablar("Hola, soy tu profesor virtual. Elige tu tema y presiona Iniciar Clase Larga. Cuando quieras hablarme, solo dilo, te escucho.");
-iniciarVozViva();
+  cambiarTema();
+  let msg="Hola, soy tu Tutor IA. Hoy vamos a aprender "+temaActual+" en "+cursoActual+" de "+gradoActual+". ¿Estás listo? Presiona Iniciar Clase Larga.";
+  document.getElementById("feedback").innerText=msg;
+  hablar(msg);
 }
-function iniciarVozViva(){
-if(!("webkitSpeechRecognition" in window) && !("SpeechRecognition" in window)){
-document.getElementById("feedback").innerText = "Tu navegador no soporta voz, escribe en el cuadrito.";
-return;
-}
-let SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-try{ if(recVivo) recVivo.stop(); }catch(e){}
-recVivo = new SR();
-recVivo.lang = "es-ES";
-recVivo.continuous = true;
-recVivo.interimResults = false;
-recVivo.onresult = function(e){
-let r = e.results[e.results.length-1][0].transcript.trim();
-document.getElementById("respuestaInput").value = r;
-responderTextoInteligente();
-};
-recVivo.onend = function(){ if(vozActiva) { try{ recVivo.start(); }catch(e){} } };
-recVivo.onerror = function(){ if(vozActiva) { setTimeout(function(){ try{ recVivo.start(); }catch(e){} }, 1000); } };
-try{ recVivo.start(); }catch(e){}
-}
-function irAReposoManual(){
-vozActiva = false; enClaseLarga = false; modoExamen = false; modoTarea = false;
-try{ if(recVivo) recVivo.stop(); }catch(e){}
-try{ speechSynthesis.cancel(); }catch(e){}
-document.getElementById("vozEstado").innerText = "😴 Tutor dormido";
-mostrar("<h3>😴 Tutor en reposo</h3><p>Estoy durmiendo. Presiona Hola Tutor o Iniciar Clase Larga para despertarme.</p>");
-document.getElementById("feedback").innerText = "Tutor dormido.";
-}
-// ============ CLASE LARGA ============
 function iniciarClaseLarga(){
-enClaseLarga = true; modoExamen = false; modoTarea = false;
-if(CLASES_ESPECIALES[temaActual]) bloquesClase = CLASES_ESPECIALES[temaActual];
-else bloquesClase = crearClaseGenerica(temaActual, cursoActual);
-indiceBloque = 0;
-mostrarBloqueClase();
-}
-function mostrarBloqueClase(){
-let b = bloquesClase[indiceBloque];
-if(!b){ terminarClaseLarga(); return; }
-bloqueActualTexto = b.texto;
-preguntaClaseActual = b.pregunta || "";
-respuestaClaseActual = b.respuesta || "";
-mostrar("<h3>" + b.titulo + "</h3><img src='" + b.img + "' onerror=\"this.style.display='none'\"><div>" + b.texto + "</div>");
-actualizarProgreso();
-hablar(b.voz);
-document.getElementById("feedback").innerText = "Bloque " + (indiceBloque+1) + " de " + bloquesClase.length + " - " + temaActual;
+  cambiarTema(); diapositivaActual=0; modoExamen=false;
+  mostrarDiapositivaSincronizada();
 }
 function siguienteBloqueClase(){
-if(!enClaseLarga){ iniciarClaseLarga(); return; }
-indiceBloque++;
-if(indiceBloque >= bloquesClase.length){ terminarClaseLarga(); return; }
-mostrarBloqueClase();
+  let clase=getClaseActual();
+  if(diapositivaActual < clase.length-1){ diapositivaActual++; mostrarDiapositivaSincronizada(); }
+  else { hablar("Felicidades, terminaste la clase de "+temaActual+". Ahora puedes hacer el examen."); document.getElementById("feedback").innerText="🎉 Terminaste la clase. Ahora haz el Examen Final."; }
 }
-function repetirBloqueActual(){
-let b = bloquesClase[indiceBloque];
-if(b){ mostrar("<h3>" + b.titulo + " - Repaso</h3><img src='" + b.img + "' onerror=\"this.style.display='none'\"><div>" + b.texto + "</div>"); hablar("Te lo repaso de nuevo. " + b.voz); }
+function repetirBloqueActual(){ mostrarDiapositivaSincronizada(); }
+function irAReposoManual(){
+  speechSynthesis.cancel();
+  document.getElementById("feedback").innerText="😴 Tutor en reposo. Presiona Hola Tutor para despertar.";
+  hablar("Me voy a dormir un ratito. Cuando quieras, dime Hola Tutor.");
 }
-function darOtroEjemploTema(){
-hablar("Te doy otro ejemplo de " + temaActual + ". Imagina que tienes 10 manzanas y te comes 2. ¿Cuántas te quedan? 10 menos 2 es 8. Te quedan 8 manzanas.");
-mostrar("<h3>🍎 Otro ejemplo - " + temaActual + "</h3><img src='" + imagenPorTema(temaActual) + "'><p>Si tienes <b>10 manzanas</b> y te comes <b>2</b>, ¿cuántas te quedan?</p><p><b>10 - 2 = 8</b>. Te quedan 8 manzanas.</p><p>Di <b>sí</b> para seguir con la clase.</p>");
-}
-function terminarClaseLarga(){
-enClaseLarga = false;
-mostrar("<h3>🎉 ¡Clase terminada! - " + temaActual + "</h3><img src='" + imagenPorTema(temaActual) + "'><p>Ya aprendiste " + temaActual + ".</p><p>Ahora puedes hacer tu <b>Examen Final con A B C D E</b> o tu <b>Tarea con A B C D E</b>.</p><p>Presiona <b>Empezar Examen Final</b>.</p>");
-hablar("Clase terminada de " + temaActual + ". Ya aprendiste. Ahora puedes hacer tu examen final con alternativas A, B, C, D, E, o tu tarea. Presiona Empezar Examen Final.");
-document.getElementById("feedback").innerText = "Clase terminada. ¡Ahora a tu examen!";
-}
-
-// ============ GENERADOR DE EXAMEN / TAREA - CON NÚMEROS AL AZAR + A B C D E ============
-function mezclar(arr){ let a = arr.slice(); for(let i=a.length-1;i>0;i--){ let j=Math.floor(Math.random()*(i+1)); let t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
-function crearPregunta(pregunta, correcta, distractores, explicacion){
-let opciones = mezclar([String(correcta)].concat(distractores.map(String)));
-let letras = ["A","B","C","D","E"];
-let idx = opciones.indexOf(String(correcta));
-let opcionesTexto = opciones.map(function(op,i){ return "<p><b>" + letras[i] + ")</b> " + op + "</p>"; }).join("");
-return { pregunta:pregunta, correcta:String(correcta), opciones:opciones, opcionesTexto:opcionesTexto, letraCorrecta:letras[idx], explicacion:explicacion };
-}
-function generarExamenPorTema(tema, cant){
-let t = tema.toLowerCase();
-let lista = [];
-function rnd(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
-if(t.includes("porcentaje")){
-for(let i=0;i<cant;i++){ let total = rnd(100,500); let pct = [10,20,25,50,30,40][rnd(0,5)]; let corr = total*pct/100; lista.push(crearPregunta("¿Cuánto es el " + pct + "% de " + total + "?", corr, [corr+10, corr-10, corr+20, corr+5], "Multiplica " + total + " x " + pct + " y divide entre 100. " + total + " x " + pct + " = " + (total*pct) + ", entre 100 = " + corr + ".")); }
-} else if(t.includes("ecuacion") || t.includes("ecuación") || t.includes("resolver x")){
-for(let i=0;i<cant;i++){ let a = rnd(2,9); let b = rnd(1,20); let x = rnd(2,12); let c = a*x + b; lista.push(crearPregunta("Resuelve: " + a + "x + " + b + " = " + c + ". ¿Cuánto vale x?", x, [x+1, x-1, x+2, x+3], "Pasa " + b + " restando: " + a + "x = " + (c-b) + ". Luego divide: x = " + (c-b) + " / " + a + " = " + x + ".")); }
-} else if(t.includes("suma") || t.includes("resta") || t.includes("multiplic") || t.includes("divisi") || t.includes("fraccion") || t.includes("fracción")){
-for(let i=0;i<cant;i++){ let a = rnd(10,99); let b = rnd(2,20); let op = ["+","-","x"][rnd(0,2)]; let corr = op==="+" ? a+b : op==="-" ? a-b : a*b; lista.push(crearPregunta("¿Cuánto es " + a + " " + op + " " + b + "?", corr, [corr+2, corr-2, corr+10, corr-5], "Resuelve paso a paso: " + a + " " + op + " " + b + " = " + corr + ".")); }
-} else {
-for(let i=0;i<cant;i++){ let a = rnd(10,200); let b = rnd(5,50); let corr = a - b; lista.push(crearPregunta("Problema de " + tema + ": Si tienes " + a + " y le quitas " + b + ", ¿cuánto te queda?", corr, [corr+10, corr-10, corr+5, corr+20], "Resta: " + a + " - " + b + " = " + corr + ".")); }
-}
-return lista;
-}
-
-// ============ EXAMEN FINAL - CON A B C D E ============
 function preguntarCantidadExamen(){
-modoExamen = false; enClaseLarga = false; modoTarea = false;
-let cant = parseInt(document.getElementById("cantidadExamen").value) || 5;
-mostrar("<h3>📝 Examen Final - " + temaActual + "</h3><img src='" + imagenPorTema(temaActual) + "'><p>Tu examen tiene <b>" + cant + " preguntas</b> de <b>" + temaActual + "</b>.</p><p>Cada pregunta tiene alternativas <b>A) B) C) D) E)</b>.</p><p>Resuelve, marca la letra y dímela por voz.</p><p>Presiona <b>Iniciar Examen</b> para empezar.</p>");
-hablar("Tu examen final de " + temaActual + " tiene " + cant + " preguntas. Cada pregunta tiene alternativas A, B, C, D, E. Resuelve y dime la letra. Presiona Iniciar Examen para empezar.");
+  let c=document.getElementById("cantidadExamen").value||5;
+  document.getElementById("feedback").innerText="📝 Vas a hacer un examen de "+c+" preguntas de "+temaActual+". Presiona Iniciar Examen.";
+  hablar("Vas a hacer un examen de "+c+" preguntas de "+temaActual+". Presiona Iniciar Examen.");
 }
 function iniciarExamen(){
-modoExamen = true; modoTarea = false; enClaseLarga = false;
-examenTotal = parseInt(document.getElementById("cantidadExamen").value) || 5;
-examenPreguntas = generarExamenPorTema(temaActual, examenTotal);
-examenIndice = 0; examenCorrectas = 0; examenFallidas = [];
-mostrarPreguntaExamen();
+  let c=parseInt(document.getElementById("cantidadExamen").value||5);
+  modoExamen=true; preguntaActual=0; preguntasExamen=[];
+  for(let i=0;i<c;i++){ preguntasExamen.push({q:"Pregunta "+(i+1)+" de "+temaActual+": ¿Qué aprendiste de "+temaActual+"? Explica con tus palabras."}); }
+  mostrarPreguntaExamen();
 }
 function mostrarPreguntaExamen(){
-let p = examenPreguntas[examenIndice];
-if(!p){ terminarExamen(); return; }
-let html = "<h3>📝 Examen - Pregunta " + (examenIndice+1) + " de " + examenTotal + " - " + temaActual + "</h3>";
-html += "<img src='" + imagenPorTema(temaActual) + "' onerror=\"this.style.display='none'\">";
-html += "<p class='text-lg font-bold'>Resuelve y marca la alternativa correcta:</p>";
-html += "<p class='text-lg'>" + p.pregunta + "</p>";
-html += "<div class='mt-2 text-left'>" + p.opcionesTexto + "</div>";
-html += "<p class='text-sm mt-2'>🎙️ Di la letra: A, B, C, D o E. O escribe el número.</p>";
-mostrar(html);
-document.getElementById("feedback").innerText = "Examen: Pregunta " + (examenIndice+1) + " de " + examenTotal + " | Correctas: " + examenCorrectas;
-hablar("Pregunta " + (examenIndice+1) + " de " + examenTotal + ". " + p.pregunta + ". Alternativa A, " + p.opciones[0] + ". Alternativa B, " + p.opciones[1] + ". Alternativa C, " + p.opciones[2] + ". Alternativa D, " + p.opciones[3] + ". Alternativa E, " + p.opciones[4] + ". Di la letra de tu respuesta.");
+  let p=preguntasExamen[preguntaActual];
+  document.getElementById("diapositiva").innerHTML="<h3 class='font-bold'>📝 Examen - Pregunta "+(preguntaActual+1)+" de "+preguntasExamen.length+"</h3><p class='text-sm mt-2'>"+p.q+"</p><p class='text-xs mt-2'>Escribe tu respuesta abajo y dale Enviar.</p>";
+  hablar(p.q);
 }
-function evaluarRespuestaExamen(original){
-let p = examenPreguntas[examenIndice];
-if(!p) return;
-let r = original.trim().toLowerCase().replace(/[^a-z0-9]/g,"");
-let letra = "";
-if(["a","b","c","d","e"].includes(r)) letra = r.toUpperCase();
-let esCorrecta = false;
-if(letra) esCorrecta = (letra === p.letraCorrecta);
-else esCorrecta = (r === String(p.correcta).toLowerCase().replace(/[^a-z0-9]/g,""));
-if(esCorrecta){
-examenCorrectas++; sumarXP(20);
-document.getElementById("feedback").innerText = "✅ ¡Correcto! Letra " + p.letraCorrecta;
-hablar("Muy bien, correcto. La alternativa era " + p.letraCorrecta + ", " + p.correcta + ". Ganaste 20 puntos. Vamos con la siguiente pregunta.");
-} else {
-examenFallidas.push(p);
-document.getElementById("feedback").innerText = "❌ La correcta era " + p.letraCorrecta + ") " + p.correcta;
-hablar("Te equivocaste, pero no pasa nada, te repaso. La correcta era " + p.letraCorrecta + ", " + p.correcta + ". Te explico: " + p.explicacion + ". Vamos con la siguiente.");
-}
-examenIndice++;
-setTimeout(function(){ mostrarPreguntaExamen(); }, 3500);
-}
-function terminarExamen(){
-modoExamen = false;
-let nota = examenTotal ? Math.round((examenCorrectas/examenTotal)*20) : 0;
-let msg = "<h3>🎉 Examen Terminado - " + temaActual + "</h3><img src='" + imagenPorTema(temaActual) + "'><p class='text-2xl font-bold'>Nota: " + nota + " / 20</p><p>Correctas: " + examenCorrectas + " de " + examenTotal + "</p>";
-if(examenFallidas.length){
-msg += "<p><b>Repaso de tus errores:</b></p>";
-examenFallidas.forEach(function(f){ msg += "<p>❌ " + f.pregunta + " → Correcta: " + f.letraCorrecta + ") " + f.correcta + " - " + f.explicacion + "</p>"; });
-}
-msg += "<p>Si quieres, presiona <b>Ver Tarea</b> para practicar más con A B C D E.</p>";
-mostrar(msg);
-hablar("Examen terminado. Sacaste " + nota + " de 20. Correctas " + examenCorrectas + " de " + examenTotal + ". " + (nota>=11 ? "¡Felicidades, aprobaste!" : "No te rindas, repasa y vuelve a intentarlo."));
-document.getElementById("feedback").innerText = "Examen terminado. Nota " + nota + "/20";
-}
-// ============ RESPONDER V2 - SIN BUG DE "SI DAME" ============
-function responderTextoInteligente(){
-let input = document.getElementById("respuestaInput");
-let original = input.value.trim();
-let r = original.toLowerCase();
-if(!r){ document.getElementById("feedback").innerText = "Escribe primero tu respuesta"; return; }
-if(modoTarea){
-evaluarRespuestaTarea(original);
-input.value = "";
-return;
-}
-if(modoExamen){
-evaluarRespuestaExamen(original);
-input.value = "";
-return;
-}
-if(enClaseLarga && preguntaClaseActual){
-let ok = r.includes(String(respuestaClaseActual).toLowerCase()) || String(respuestaClaseActual).toLowerCase().includes(r);
-if(ok){
-document.getElementById("feedback").innerText = "✅ ¡Correcto! +10 XP";
-hablar("Muy bien, correcto. Ganaste 10 puntos. Seguimos con la clase.");
-sumarXP(10);
-} else {
-document.getElementById("feedback").innerText = "Te ayudo a repasar: la respuesta era " + respuestaClaseActual;
-hablar("Buen intento, no pasa nada. Te lo repaso: la respuesta era " + respuestaClaseActual + ". Ya lo aprendiste. Seguimos.");
-}
-preguntaClaseActual = "";
-input.value = "";
-setTimeout(function(){ siguienteBloqueClase(); }, 2000);
-return;
-}
-if(r === "sí" || r === "si" || r === "seguimos" || r === "dale" || r === "si quiero"){
-if(enClaseLarga){ siguienteBloqueClase(); }
-else if(modoTarea){ mostrarPreguntaTarea(); }
-else { iniciarClaseLarga(); }
-input.value = ""; return;
-}
-if(r === "no" || r === "no entendi" || r === "no entendí"){
-hablar("Tranquilo, te lo explico de nuevo, más despacio y con otro ejemplo.");
-repetirBloqueActual();
-input.value = ""; return;
-}
-if(r === "otro ejemplo" || r === "dame otro ejemplo"){
-darOtroEjemploTema();
-input.value = ""; return;
-}
-if(r === "examen" || r === "quiero examen" || r === "dame examen"){
-preguntarCantidadExamen();
-input.value = ""; return;
-}
-if(r === "tarea" || r === "quiero tarea" || r === "dame tarea"){
-darTareaTema();
-input.value = ""; return;
-}
-if((r.startsWith("enseñame") || r.startsWith("enséñame") || r.startsWith("explicame") || r.startsWith("quiero aprender")) && original.length > 15){
-let nuevoTema = original.replace(/enseñame|enséñame|explicame|explícame|quiero aprender/gi,"").trim();
-if(nuevoTema.length >= 3){
-temaActual = nuevoTema;
-actualizarEstado();
-iniciarClaseLarga();
-input.value = ""; return;
-}
-}
-document.getElementById("feedback").innerText = "Entendido: " + original;
-hablar("Entendido. ¿Seguimos con la clase de " + temaActual + "? Di sí para seguir, o di tarea para tu tarea con alternativas, o di examen.");
-input.value = "";
-}
-
-// ============ TAREA - SOLO AQUÍ VA EL FORMATO A) B) C) D) E) ============
 function darTareaTema(){
-modoTarea = true; modoExamen = false; enClaseLarga = false;
-let cant = parseInt(document.getElementById("cantidadExamen").value) || 5;
-tareaPreguntas = generarExamenPorTema(temaActual, cant);
-tareaIndice = 0; tareaCorrectas = 0;
-mostrar("<h3>📚 TAREA PARA TU CUADERNO - " + temaActual + "</h3><img src='" + imagenPorTema(temaActual) + "'><p>Tu profesor te deja <b>" + cant + " ejercicios</b> de <b>" + temaActual + "</b> para resolver en tu cuaderno.</p><p><b>¿Cómo se resuelve?</b><br>1. Copia cada ejercicio en tu cuaderno.<br>2. Resuélvelo paso a paso.<br>3. Marca la alternativa correcta: <b>A) B) C) D) E)</b><br>4. Dime la letra por voz y yo te digo si está bien.</p><p>Presiona <b>Siguiente</b> o di <b>sí</b> para ver el ejercicio 1.</p>");
-hablar("Te dejo tu tarea de " + temaActual + ". Son " + cant + " ejercicios para tu cuaderno. Copia cada ejercicio, resuélvelo paso a paso y marca la alternativa correcta A, B, C, D o E. Dime la letra por voz y yo te digo si está bien. Di sí para ver el ejercicio 1.");
-document.getElementById("feedback").innerText = "Tarea lista: " + cant + " ejercicios A-B-C-D-E de " + temaActual;
+  let c=document.getElementById("cantidadExamen").value||5;
+  let t="📚 TAREA de "+temaActual+" ("+cursoActual+"): 1. Escribe "+c+" ejemplos de "+temaActual+" en tu cuaderno. 2. Haz un dibujo que explique "+temaActual+". 3. Explica "+temaActual+" a un compañero como si fueras el profesor.";
+  document.getElementById("diapositiva").innerHTML="<h3 class='font-bold'>📚 Tarea</h3><p class='text-sm mt-2'>"+t+"</p>";
+  document.getElementById("feedback").innerText=t;
+  hablar("Te dejé una tarea de "+temaActual+". Revísala en pantalla.");
 }
-function mostrarPreguntaTarea(){
-let p = tareaPreguntas[tareaIndice];
-if(!p){ terminarTarea(); return; }
-let html = "<h3>📚 TAREA - Ejercicio " + (tareaIndice+1) + " de " + tareaPreguntas.length + " - " + temaActual + "</h3>";
-html += "<img src='" + imagenPorTema(temaActual) + "' onerror=\"this.style.display='none'\">";
-html += "<p class='text-lg font-bold'>Resuelve en tu cuaderno:</p>";
-html += "<p class='text-lg'>" + p.pregunta + "</p>";
-html += "<div class='mt-2 text-left'>" + p.opcionesTexto + "</div>";
-html += "<p class='text-sm mt-2'>✏️ Copia en tu cuaderno y marca con un círculo la alternativa correcta.<br>🎙️ Luego dime la letra: A, B, C, D o E.</p>";
-mostrar(html);
-document.getElementById("feedback").innerText = "Tarea: Ejercicio " + (tareaIndice+1) + " de " + tareaPreguntas.length + " | Correctas: " + tareaCorrectas;
-hablar("Tarea, ejercicio " + (tareaIndice+1) + " de " + tareaPreguntas.length + ". " + p.pregunta + ". Alternativa A, " + p.opciones[0] + ". Alternativa B, " + p.opciones[1] + ". Alternativa C, " + p.opciones[2] + ". Alternativa D, " + p.opciones[3] + ". Alternativa E, " + p.opciones[4] + ". Copia en tu cuaderno y dime la letra de tu respuesta.");
+function responderTextoInteligente(){
+  let r=document.getElementById("respuestaInput").value.trim();
+  if(!r){ document.getElementById("feedback").innerText="Escribe tu respuesta primero."; return; }
+  if(modoExamen){
+    xp+=10;
+    document.getElementById("xpTexto").innerText="⭐ XP: "+xp;
+    document.getElementById("feedback").innerText="✅ Muy bien, recibí tu respuesta: "+r+". ¡Sigue así!";
+    hablar("Muy bien, recibí tu respuesta. Sigue así.");
+    document.getElementById("respuestaInput").value="";
+    preguntaActual++;
+    if(preguntaActual < preguntasExamen.length) mostrarPreguntaExamen();
+    else { modoExamen=false; document.getElementById("feedback").innerText="🎉 Terminaste el examen de "+temaActual+". Ganaste "+xp+" XP. ¡Felicidades!"; hablar("Felicidades, terminaste el examen de "+temaActual+"."); }
+  } else {
+    document.getElementById("feedback").innerText="🤖 Entendido: "+r+". ¿Quieres que te explique de nuevo "+temaActual+"?";
+    hablar("Entendido. ¿Quieres que te explique de nuevo "+temaActual+"?");
+    document.getElementById("respuestaInput").value="";
+  }
 }
-function evaluarRespuestaTarea(original){
-let p = tareaPreguntas[tareaIndice];
-if(!p) return;
-let r = original.trim().toLowerCase().replace(/[^a-z0-9]/g,"");
-let letra = "";
-if(["a","b","c","d","e"].includes(r)) letra = r.toUpperCase();
-let esCorrecta = false;
-if(letra) esCorrecta = (letra === p.letraCorrecta);
-else esCorrecta = (r === String(p.correcta).toLowerCase().replace(/[^a-z0-9]/g,""));
-if(esCorrecta){
-tareaCorrectas++;
-sumarXP(15);
-document.getElementById("document.getElementById("feedback").innerText = "✅ ¡Correcto en tu tarea! Letra " + p.letraCorrecta;
-hablar("Muy bien, correcto en tu tarea. La alternativa era " + p.letraCorrecta + ", " + p.correcta + ". Ganaste 15 puntos. Vamos con el siguiente ejercicio de tu tarea.");
-} else {
-document.getElementById("feedback").innerText = "❌ En tu tarea, la correcta era " + p.letraCorrecta + ") " + p.correcta;
-hablar("En tu tarea te equivocaste, pero no pasa nada, te repaso. La correcta era " + p.letraCorrecta + ", " + p.correcta + ". Te explico: " + p.explicacion + ". Corrígela en tu cuaderno. Vamos con el siguiente.");
+function aprenderTemaNuevo(nombreTema){
+  document.getElementById("feedback").innerText="🤖 Buscando información real sobre: "+nombreTema+". Pronto aprenderé este tema para enseñártelo con imágenes y voz.";
+  hablar("Estoy aprendiendo sobre "+nombreTema+" para enseñártelo con imágenes y voz.");
 }
-tareaIndice++;
-setTimeout(function(){ mostrarPreguntaTarea(); }, 3500);
-}
-function terminarTarea(){
-modoTarea = false;
-let nota = tareaPreguntas.length ? Math.round((tareaCorrectas/tareaPreguntas.length)*20) : 0;
-mostrar("<h3>✅ TAREA TERMINADA - " + temaActual + "</h3><img src='" + imagenPorTema(temaActual) + "'><p class='text-2xl font-bold'>Nota de tarea: " + nota + " / 20</p><p>Correctas: " + tareaCorrectas + " de " + tareaPreguntas.length + "</p><p>🎉 ¡Buen trabajo! Ya cumpliste tu tarea de " + temaActual + ".</p><p>Si quieres, presiona <b>Ver Tarea</b> otra vez para una tarea nueva con ejercicios diferentes.</p>");
-hablar("Tarea terminada. Sacaste " + nota + " de 20. Correctas " + tareaCorrectas + " de " + tareaPreguntas.length + ". Buen trabajo, ya cumpliste tu tarea de " + temaActual + ". Si quieres otra tarea nueva con ejercicios diferentes, presiona Ver Tarea.");
-document.getElementById("feedback").innerText = "Tarea terminada. Nota " + nota + "/20";
-}
-
-// ============ INICIO AUTOMÁTICO ============
-window.onload = function(){
-llenarSelect("gradoSelect", GRADOS_POR_ETAPA["Primaria"], gradoActual);
-llenarSelect("cursoSelect", CURSOS_POR_GRADO[gradoActual], cursoActual);
-llenarSelect("temaSelect", obtenerTemas(cursoActual), temaActual);
-actualizarEstado();
-};
+actualizarGrados();
+document.getElementById("xpTexto").innerText="⭐ XP: 0";
+document.getElementById("nivelActualTexto").innerText="Nivel: Estudiante";
 </script>
 </body>
 </html>
